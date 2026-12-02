@@ -320,7 +320,6 @@ header.app-header .babyline{margin-top:9px}
   </div>
   <div class="header-date"><span class="date-dot"></span><span id="today" class="sub"></span></div>
  </div>
- <div id="babyline" class="babyline"></div>
 </header>
 <main>
 <section id="home" class="screen active">
@@ -511,7 +510,7 @@ async function copyDetailValue(id,button){
 function deleteDetail(id){if(!confirm('Delete this detail?'))return;state.details=state.details.filter(x=>x.id!==id);save();renderDetails()}
 
 function renderSettings(){$('babyname').value=state.baby.name||'';$('baby dob').value=state.baby.dateOfBirth||'';$('babyage').textContent=ageText(state.baby.dateOfBirth);$('timeformat').value=state.settings.timeFormat;$('dateformat').value=state.settings.dateFormat;$('threshold').value=state.settings.lowStockThreshold}
-function render(){let n=new Date();$('today').textContent=n.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short',year:'numeric'});$('babyline').textContent=[state.baby.name,ageText(state.baby.dateOfBirth)].filter(Boolean).join(' · ');renderHome();renderHistory();renderStock();renderEvents();renderSettings();if(activeCareTab==='details')renderDetails()}
+function render(){let n=new Date();$('today').textContent=n.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short',year:'numeric'});renderHome();renderHistory();renderStock();renderEvents();renderSettings();if(activeCareTab==='details')renderDetails()}
 state=loadState();render();
 </script>
 </body></html>
