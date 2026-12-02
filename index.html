@@ -344,6 +344,56 @@ header.app-header .babyline{margin-top:9px}
 }
 .brand-mark svg{width:27px;height:27px;overflow:visible}
 
+
+/* Compact icon-only History actions */
+#historylist .activity:has(.icon-action){gap:9px}
+#historylist .activity .icon-action{
+ width:36px;height:36px;min-width:36px;padding:8px;
+ display:grid;place-items:center;border-radius:12px;
+ background:#f0edf4;color:#8a8298;flex:0 0 36px;
+}
+#historylist .activity .icon-action svg{
+ width:18px;height:18px;fill:none;stroke:currentColor;
+ stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+#historylist .activity .icon-action.danger{background:#f8eded;color:#b9858d}
+#historylist .activity:has(.icon-action){display:flex}
+#historylist .activity .grow{flex:1;min-width:0}
+@media(max-width:390px){
+ #historylist .activity .icon-action{width:33px;height:33px;min-width:33px;flex-basis:33px}
+}
+/* Native-feeling bottom sheet: dismiss with the grab area or close control */
+.sheet{touch-action:pan-y;will-change:transform}
+.handle{height:5px;width:42px;border-radius:999px;background:#d7cbd5;cursor:grab}
+.sheet-backdrop{touch-action:pan-y}
+/* Subtle Material-inspired organic geometry in the header background */
+.app-header{position:relative;isolation:isolate;overflow:hidden}
+.app-header:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:116px;height:116px;right:-39px;top:-48px;
+ border-radius:38% 62% 58% 42% / 42% 38% 62% 58%;
+ background:linear-gradient(145deg,#e8dce9aa,#dce9e0a8);
+ transform:rotate(18deg);
+}
+.app-header .header-topline{position:relative;z-index:1}
+main .card{position:relative;isolation:isolate;overflow:hidden}
+main .card:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:72px;height:72px;right:-27px;bottom:-30px;
+ border-radius:28% 72% 45% 55% / 55% 35% 65% 45%;
+ background:#e9e2ef66;transform:rotate(-22deg);
+}
+main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65% 40%}
+
+
+/* Breast-pumping KPI: compact timing details beneath today's volume */
+.pump-kpi-meta{
+ margin-top:7px;padding:7px 9px;border-radius:10px;
+ background:linear-gradient(110deg,#f6eaf0 0%,#edf1eb 100%);
+ color:#827184;font-size:10px;line-height:1.45;font-weight:600;
+ white-space:normal;
+}
+
 </style>
 </head>
 <body>
@@ -368,7 +418,7 @@ header.app-header .babyline{margin-top:9px}
  <div class="stats">
   <div class="stat"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div></div>
   <div class="stat"><div class="label">MILK CONSUMED</div><div class="value" id="s-milk">0 <span class="unit">ml</span></div><div class="unit">bottle milk today</div></div>
-  <div class="stat"><div class="label">BREAST PUMPED</div><div class="value" id="s-pumped">0 <span class="unit">ml</span></div><div class="unit">pumped today</div></div>
+  <div class="stat"><div class="label">BREAST PUMPED</div><div class="value" id="s-pumped">0 <span class="unit">ml</span></div><div class="unit">pumped today</div><div class="pump-kpi-meta" id="pump-kpi-meta">Last pumped — · Expires —</div></div>
   <div class="stat"><div class="label">DIAPER CHANGES</div><div class="value" id="s-diapers">0</div><div class="unit">changes today</div></div>
   <div class="stat"><div class="label">DIAPER STOCK</div><div class="value" id="s-stock">0</div><div class="unit">available</div></div>
  </div>
@@ -429,7 +479,7 @@ header.app-header .babyline{margin-top:9px}
 <button data-page="care" aria-label="Care"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.2-7.5 10.2Z"/><path d="M8.5 12h7M12 8.5v7"/></svg></span><span class="navlabel">CARE</span></button>
 <button data-page="settings" aria-label="Settings"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 4l.6 2 1.8 1 2-.4 1.3 2.2-1.1 1.8v2l1.1 1.8-1.3 2.2-2-.4-1.8 1-.6 2-2 .8-2-.8-.6-2-1.8-1-2 .4-1.3-2.2 1.1-1.8v-2L4.4 8.8l1.3-2.2 2 .4 1.8-1 .6-2z"/><circle cx="12" cy="11.5" r="3"/></svg></span><span class="navlabel">SETTINGS</span></button>
 </nav>
-<div class="sheet-backdrop" id="backdrop" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="sheettitle">Add</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetbody"></div></div></div>
+<div class="sheet-backdrop" id="backdrop"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="sheettitle">Add</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetbody"></div></div></div>
 <script>
 'use strict';
 /* 1. CONFIGURATION AND CONSTANTS */
@@ -461,9 +511,9 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 function allActivities(){return [...state.feedingRecords.map(r=>({...r,kind:'feeding',when:r.type==='breast'?r.startAt:r.at})),...state.pumpRecords.map(r=>({...r,kind:'pump',when:r.at})),...state.diaperRecords.map(r=>({...r,kind:'diaper',when:r.at}))].sort((a,b)=>new Date(b.when)-new Date(a.when))}
 function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula':'Breast milk'} · ${r.consumed} ml consumed`:`${r.breast} breast`}
 function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
-function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action" onclick="editRecord('${a.kind}','${a.id}')">Edit</button><button class="small-action danger" onclick="deleteRecord('${a.kind}','${a.id}')">Delete</button>`:''}</div>`}
+function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action icon-action" aria-label="Edit record" title="Edit" onclick="editRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.6 8.6l-3.2-3.2L4 16.8Z"/><path d="m13.9 6.1 3.2 3.2M4 20h16"/></svg></button><button class="small-action icon-action danger" aria-label="Delete record" title="Delete" onclick="deleteRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></button>`:''}</div>`}
 function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
-function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),milk=f.filter(x=>x.type==='bottle').reduce((n,x)=>n+Number(x.consumed||0),0),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-milk').innerHTML=`${milk} <span class="unit">ml</span>`;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,2);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
+function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),milk=f.filter(x=>x.type==='bottle').reduce((n,x)=>n+Number(x.consumed||0),0),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-milk').innerHTML=`${milk} <span class="unit">ml</span>`;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('pump-kpi-meta').textContent=`Last pumped ${fmtTime(latestPump.at)} · Expires ${fmtTime(expiry.toISOString())}`}else $('pump-kpi-meta').textContent='Last pumped — · Expires —';$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,2);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
 /* 7. FEEDING TRACKER */
 function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
 function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
@@ -508,6 +558,23 @@ function clearAll(){if(!confirm('Clear ALL Baby Tracker data from this browser? 
 /* 13. MODAL AND BOTTOM SHEET HELPERS */
 function showSheet(){$('backdrop').classList.add('show');document.body.style.overflow='hidden'}
 function closeSheet(){$('backdrop').classList.remove('show');document.body.style.overflow='';activeEdit=null;if(timer){clearInterval(timer);timer=null}timerStart=null}
+// Swipe down from the sheet handle/header to dismiss, like a native Android bottom sheet.
+(()=>{
+ const sheet=document.querySelector('.sheet');
+ let startY=0,tracking=false;
+ sheet.addEventListener('touchstart',e=>{
+  const t=e.target;
+  tracking=!!t.closest('.handle,.sheet-head') && sheet.scrollTop<=0;
+  startY=tracking?e.touches[0].clientY:0;
+ },{passive:true});
+ sheet.addEventListener('touchend',e=>{
+  if(!tracking)return;
+  const distance=e.changedTouches[0].clientY-startY;
+  if(distance>85 && sheet.scrollTop<=0)closeSheet();
+  tracking=false;
+ },{passive:true});
+ sheet.addEventListener('touchcancel',()=>{tracking=false},{passive:true});
+})();
 /* 14. FORM VALIDATION is handled at each save boundary above. */
 /* 15. APPLICATION INITIALIZATION */
 /* FAMILY EVENTS */
