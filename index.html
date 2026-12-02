@@ -444,6 +444,257 @@ main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65
  #home .pump-timing-item strong{font-size:15px}
 }
 
+
+/* KOREAN SOFT-LIFE DESIGN LAYER — decorative only; keeps all app controls and data logic intact */
+:root{
+ --hanji:#fbf8f3;
+ --rosewood:#a77f78;
+ --warm-brown:#9b7655;
+ --sage-ink:#718579;
+ --lilac-ink:#897a9d;
+}
+html{background:#f7f3ef}
+body{
+ background:
+  radial-gradient(ellipse at 4% 9%,#eadfe766 0,transparent 29%),
+  radial-gradient(ellipse at 96% 27%,#dfe9df70 0,transparent 27%),
+  linear-gradient(180deg,#fffdfa 0%,#faf7f3 100%);
+}
+/* 1. Layered header wash and soft corner bloom */
+header.app-header{
+ background:
+  radial-gradient(ellipse at 100% 0%,#e7dce9a6 0,transparent 42%),
+  radial-gradient(ellipse at 0% 100%,#e2ebe2a6 0,transparent 46%),
+  linear-gradient(125deg,#faf3ef 0%,#f2f5ef 54%,#f4eff7 100%)!important;
+ border-bottom:1px solid #ebe3e4;
+ box-shadow:0 8px 24px #776b7110;
+}
+header.app-header:after{
+ content:"오늘도 사랑 가득  ♡";
+ position:absolute;right:18px;bottom:5px;
+ color:#b49aa2;font-family:Georgia,serif;font-size:8px;
+ letter-spacing:.12em;opacity:.8;pointer-events:none;
+}
+/* 2. Brand seal gains a porcelain-like inset and tiny highlight */
+.brand-mark{
+ position:relative;overflow:hidden;
+ box-shadow:0 5px 14px #8c77821a,inset 0 1px 0 #fff,inset 0 -3px 8px #e9e0e8!important;
+}
+.brand-mark:after{
+ content:"";position:absolute;inset:4px;border:1px solid #ffffffa8;
+ border-radius:11px;pointer-events:none;
+}
+/* 3. Home canvas gets a gentle paper texture and corner ornaments */
+#home{
+ background:
+  radial-gradient(ellipse at 100% 4%,#e6dced80 0,transparent 34%),
+  radial-gradient(ellipse at 0% 74%,#e1ecdf88 0,transparent 38%),
+  linear-gradient(145deg,#f1f6ef 0%,#faf8f0 57%,#f8f0ed 100%)!important;
+}
+#home:before{
+ content:"✿";right:4px;top:8px;font-size:78px;opacity:.075;
+ color:#b58e9d;filter:none;transform:rotate(14deg);
+}
+#home:after{
+ content:"별빛처럼";left:auto;right:15px;bottom:14px;
+ font-family:Georgia,serif;font-size:9px;letter-spacing:.18em;
+ color:#a99aa8;opacity:.48;transform:none;
+}
+/* 4. Baby card gets a soft ornamental seal and layered edge */
+.baby-home-card{
+ border:1px solid #fff!important;
+ box-shadow:0 10px 26px #8b788015,inset 0 0 0 4px #ffffff45!important;
+ background:
+  radial-gradient(circle at 95% 5%,#ffffffc9 0 11%,transparent 11.5%),
+  linear-gradient(118deg,#fffaf2 0%,#f8e9e5 53%,#efebf7 100%)!important;
+}
+.baby-home-card:before{
+ content:"아기 천사";position:absolute;right:15px;top:13px;
+ padding:5px 8px;border-radius:20px;background:#ffffff9c;
+ color:#aa8e99;font-size:8px;font-weight:750;letter-spacing:.08em;
+ border:1px solid #ffffffb8;
+}
+/* 5. KPI cards: inset rim, soft upper-corner bloom and tiny label emblems */
+#home .stats>.stat{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #ffffffd9!important;
+ box-shadow:0 5px 15px #756b7210,inset 0 1px 0 #ffffffd9!important;
+}
+#home .stats>.stat:before{
+ content:"";position:absolute;z-index:-1;right:-27px;top:-34px;
+ width:88px;height:88px;border-radius:38% 62% 55% 45% / 44% 38% 62% 56%;
+ background:#ffffff78;transform:rotate(24deg);pointer-events:none;
+}
+#home .stats>.stat:after{
+ content:"";position:absolute;z-index:-1;right:12px;bottom:10px;
+ width:17px;height:17px;border:1px solid #ffffff9c;
+ border-radius:50%;box-shadow:0 0 0 5px #ffffff25;pointer-events:none;
+}
+#home .stats>.stat .label{
+ display:flex;align-items:center;gap:6px;position:relative;z-index:1;
+ font-size:10px!important;letter-spacing:.09em!important;font-weight:800!important;
+}
+#home .kpi-feeding .label:before,
+#home .kpi-pumped .label:before,
+#home .kpi-diapers .label:before,
+#home .kpi-stock .label:before,
+#home .kpi-pump-timing>.label:before{
+ display:inline-grid;place-items:center;width:19px;height:19px;
+ border-radius:7px;background:#ffffffa8;font-size:12px;line-height:1;
+}
+#home .kpi-feeding .label:before{content:"♡";color:#8b9e8e}
+#home .kpi-pumped .label:before{content:"◌";color:#8196ad}
+#home .kpi-diapers .label:before{content:"✿";color:#b58b7c}
+#home .kpi-stock .label:before{content:"▤";color:#9686ad}
+#home .kpi-pump-timing>.label:before{content:"◷";color:#a18b5d}
+/* 6. KPI numerals use stable tabular alignment and a gentle baseline */
+#home .stats>.stat .value{
+ position:relative;z-index:1;font-variant-numeric:tabular-nums;
+ letter-spacing:-.045em!important;text-shadow:0 1px 0 #ffffff9c;
+}
+#home .stats>.stat .unit{position:relative;z-index:1;font-size:10px!important;letter-spacing:.025em}
+/* 7. Pump timing becomes a quiet inset ribbon */
+#home .kpi-pump-timing{
+ border-radius:18px!important;
+ background:
+  radial-gradient(circle at 100% 0%,#fff9e6 0,transparent 42%),
+  linear-gradient(110deg,#f5efdc 0%,#f1eee2 55%,#f4e9e5 100%)!important;
+}
+#home .pump-timing-grid{
+ padding:8px 11px 2px!important;border-radius:12px;
+ background:#ffffff70;border:1px solid #ffffffa8;
+}
+#home .pump-timing-item strong{letter-spacing:-.02em}
+/* 8. Section headings receive a small Korean stationery-style marker */
+#home .section-head h2,
+#history .section-head h2,
+#care .section-head h2,
+#settings .section-head h2{
+ position:relative;padding-left:13px;
+}
+#home .section-head h2:before,
+#history .section-head h2:before,
+#care .section-head h2:before,
+#settings .section-head h2:before{
+ content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;
+ border-radius:5px;background:linear-gradient(180deg,#d6b8c4,#b9cbb9);
+}
+/* 9. Quick actions become tactile porcelain buttons with subtle icon medallions */
+#home .actions{gap:10px}
+#home .actions button{
+ position:relative;overflow:hidden;border:1px solid #ffffffd9;
+ border-radius:16px;box-shadow:0 5px 13px #7c718014,inset 0 1px 0 #ffffffa8;
+}
+#home .actions button:after{
+ content:"";position:absolute;right:-16px;top:-24px;width:62px;height:62px;
+ border-radius:50%;background:#ffffff36;pointer-events:none;
+}
+#home .actions .primary{background:linear-gradient(135deg,#dce9e0,#e8eee8)!important;color:#637a6b!important}
+#home .actions .secondary{background:linear-gradient(135deg,#f4e5df,#f2eaf0)!important;color:#92777c!important}
+/* 10. Recent activity panel: frosted paper with a fine double rim */
+#home #recent{
+ border:1px solid #ffffff!important;
+ background:linear-gradient(145deg,#fffdfbdc,#f8f4f3e8)!important;
+ box-shadow:0 7px 20px #756b720d,inset 0 0 0 4px #ffffff60!important;
+ border-radius:19px!important;
+}
+/* 11. Navigation active state gets a restrained flower-dot marker */
+nav[aria-label="Main navigation"]{
+ background:#fffdfbf2!important;backdrop-filter:blur(22px);
+ border-top:1px solid #eee5e6!important;
+ box-shadow:0 -8px 28px #74697512!important;
+}
+nav[aria-label="Main navigation"]>button.active{
+ background:linear-gradient(145deg,#eef3ed,#f1edf5)!important;
+ box-shadow:inset 0 0 0 1px #ffffff,0 3px 9px #756b720d;
+}
+nav[aria-label="Main navigation"]>button.active:after{
+ content:"";position:absolute;bottom:4px;width:4px;height:4px;
+ border-radius:50%;background:#b89eaa;
+}
+nav[aria-label="Main navigation"]>button{position:relative}
+/* 12. Care tabs use a soft selected gradient and inset highlight */
+.care-tabs{
+ background:#ffffff8c!important;border:1px solid #ffffffd9!important;
+ box-shadow:0 5px 15px #7469750a,inset 0 1px 0 #fff;
+}
+.care-tab.active{
+ background:linear-gradient(135deg,#fff 0%,#f2eef6 55%,#edf3ed 100%)!important;
+ box-shadow:0 3px 10px #6d627313,inset 0 0 0 1px #ffffff!important;
+ color:#758a7d!important;
+}
+/* 13. Diaper Stock: force the main count to the same warm brown on mobile and desktop */
+#stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{
+ color:#9b7655!important;
+ text-shadow:0 1px 0 #ffffffb8;
+ font-variant-numeric:tabular-nums;
+}
+/* 14. Stock overview card gains a warm cream overlay and softly framed metrics */
+#stock>.card:first-of-type{
+ position:relative;overflow:hidden;
+ background:
+  radial-gradient(circle at 100% 0%,#f2e5d8 0,transparent 38%),
+  linear-gradient(140deg,#fffaf4 0%,#f7f1e9 100%)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 8px 22px #8c76640e,inset 0 0 0 4px #ffffff70!important;
+}
+#stock>.card:first-of-type>.sub{
+ color:#9a806b!important;font-size:10px;font-weight:800;letter-spacing:.1em;
+}
+#stock .stockgrid .mini{
+ background:#ffffff82;border:1px solid #ffffffb8!important;
+ border-top:1px solid #ffffffb8!important;border-radius:13px;
+ box-shadow:0 2px 8px #927a6410;
+}
+#stock .stockgrid .mini b{color:#927153!important;font-variant-numeric:tabular-nums}
+#stock .stockgrid .mini span{color:#9a8b80!important;font-size:10px}
+/* 15. Stock action buttons use a gentle two-tone Korean stationery palette */
+#stock .actions button{
+ border:1px solid #ffffffc9;border-radius:14px;
+ box-shadow:0 4px 12px #8a756510,inset 0 1px 0 #ffffffa8;
+}
+#stock .actions .primary{background:linear-gradient(135deg,#e8d9ca,#efe5d9)!important;color:#80664f!important}
+#stock .actions .secondary{background:linear-gradient(135deg,#eee8f2,#e8eee8)!important;color:#777286!important}
+/* 16. Transactions, event lists and detail panels get gentle layered surfaces */
+#transactions,#upcoming-events,#past-events,#details-list{
+ background:linear-gradient(145deg,#ffffffd9,#faf7f5e8)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 6px 18px #7469750b,inset 0 0 0 3px #ffffff55!important;
+}
+#transactions .activity{border-bottom-color:#eee5df}
+#transactions .activity .ico{background:#f2e9e1;color:#9c816b}
+#events .event-datebox{
+ background:linear-gradient(145deg,#f0e9f6,#e9f0e9)!important;
+ border:1px solid #ffffff;color:#83758f;
+ box-shadow:0 3px 8px #7469750b;
+}
+#details .detail-row{border-bottom-color:#eee6e5}
+#details .detail-actions .copy-detail-btn{box-shadow:inset 0 1px 0 #ffffff}
+/* 17. Search and form controls feel like inset paper fields */
+.field input,.field select,.field textarea{
+ background:#fffdfc!important;border-color:#ece3e2!important;
+ box-shadow:inset 0 1px 3px #76666a08;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#c9b5c4!important;box-shadow:0 0 0 3px #e9e0eb66!important;
+}
+/* 18. Decorative separators and badges stay non-interactive and never affect layout */
+.pill{border:1px solid #ffffffd9;box-shadow:0 2px 6px #756b7209}
+.toolbar button{box-shadow:0 2px 6px #756b7208}
+.toolbar button.sel{background:linear-gradient(135deg,#e8edf4,#eee9f4)!important;border-color:#e8edf4!important}
+@media(max-width:390px){
+ header.app-header:after{right:14px;bottom:3px;font-size:7px}
+ #home .stats>.stat{border-radius:15px!important}
+ #home .stats>.stat:before{width:72px;height:72px;right:-24px;top:-28px}
+ #home .stats>.stat:after{width:13px;height:13px;right:9px;bottom:8px}
+ #home .stats>.stat .label{font-size:9px!important}
+ #stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{color:#9b7655!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .actions button{transition:transform .16s ease,box-shadow .16s ease}
+ #home .actions button:active{transform:translateY(1px) scale(.99)}
+}
+
 </style>
 </head>
 <body>
