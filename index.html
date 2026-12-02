@@ -591,13 +591,6 @@ header.app-header:after{
 }
 #home .actions .primary{background:linear-gradient(135deg,#dce9e0,#e8eee8)!important;color:#637a6b!important}
 #home .actions .secondary{background:linear-gradient(135deg,#f4e5df,#f2eaf0)!important;color:#92777c!important}
-/* 10. Recent activity panel: frosted paper with a fine double rim */
-#home #recent{
- border:1px solid #ffffff!important;
- background:linear-gradient(145deg,#fffdfbdc,#f8f4f3e8)!important;
- box-shadow:0 7px 20px #756b720d,inset 0 0 0 4px #ffffff60!important;
- border-radius:19px!important;
-}
 /* 11. Navigation active state gets a restrained flower-dot marker */
 nav[aria-label="Main navigation"]{
  background:#fffdfbf2!important;backdrop-filter:blur(22px);
@@ -761,7 +754,6 @@ header.app-header .header-date .sub{color:#695d68!important}
 #home .actions .secondary{
  background:linear-gradient(135deg,#f0d4d1,#eedfeb)!important;color:#855d70!important;
 }
-#home #recent{background:linear-gradient(145deg,#fffaf5,#f5edf4)!important}
 #history{
  background:linear-gradient(145deg,#e7eff8 0%,#eee8f7 100%)!important;
 }
@@ -812,6 +804,16 @@ nav[aria-label="Main navigation"]>button.active{
  #stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{color:#89552f!important}
 }
 
+
+/* Care action controls use consistent, accessible icon-only buttons */
+#events .event-actions,#details .detail-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#events .event-actions button,#details .detail-actions button{width:34px;height:34px;min-width:34px;padding:0;display:grid;place-items:center;border:1px solid #ffffffd9;border-radius:11px;background:#f0edf5;color:#7c7890;box-shadow:0 2px 6px #51455b0a;font-size:0;line-height:1}
+#events .event-actions button.danger,#details .detail-actions button:last-child{background:#f8e9e7;color:#b07878}
+#details .detail-actions .copy-detail-btn{background:#e8f0eb;color:#668271}
+#details .detail-actions .copy-detail-btn.copied{background:#dcebe2;color:#54735e}
+#events .event-actions button svg,#details .detail-actions button svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:390px){#events .event-actions,#details .detail-actions{gap:5px}#events .event-actions button,#details .detail-actions button{width:32px;height:32px;min-width:32px}}
+
 </style>
 </head>
 <body>
@@ -849,8 +851,6 @@ nav[aria-label="Main navigation"]>button.active{
  </div>
  <div class="section-head"><h2>Quick actions</h2></div>
  <div class="actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
- <div class="section-head"><h2>Recent activity</h2><button class="textbtn" onclick="navigate('history')">View All</button></div>
- <div class="card" id="recent"></div>
 </section>
 <section id="history" class="screen">
  <div class="section-head"><h2>History</h2></div>
@@ -938,7 +938,7 @@ function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula
 function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
 function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action icon-action" aria-label="Edit record" title="Edit" onclick="editRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.6 8.6l-3.2-3.2L4 16.8Z"/><path d="m13.9 6.1 3.2 3.2M4 20h16"/></svg></button><button class="small-action icon-action danger" aria-label="Delete record" title="Delete" onclick="deleteRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></button>`:''}</div>`}
 function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
-function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,2);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
+function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
 /* 7. FEEDING TRACKER */
 function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
 function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
@@ -1008,7 +1008,7 @@ function openEvent(id=null){activeEdit=id;let r=id?state.events.find(x=>x.id===i
 function syncEventOther(){let other=$('eventtype').value==='Other';$('eventotherwrap').classList.toggle('hidden',!other);}
 function saveEvent(){let type=$('eventtype').value,date=$('eventdate').value,time=$('eventtime').value;if(!date)return alert('Choose an event date.');let title=type==='Other'?$('eventother').value.trim():$('eventtitle').value.trim();if(type==='Other'&&!title)return alert('Enter an event name.');let r={id:activeEdit||uid(),type,title,date,time,notes:$('eventnotes').value.trim(),createdAt:state.events.find(x=>x.id===activeEdit)?.createdAt||isoNow()};let i=state.events.findIndex(x=>x.id===r.id);if(i>=0)state.events[i]=r;else state.events.push(r);save();closeSheet();renderEvents();}
 function eventDateObj(e){return new Date(`${e.date}T${e.time||'23:59'}`)}
-function eventRow(e){let d=new Date(`${e.date}T00:00:00`),past=eventDateObj(e)<new Date(),title=e.type==='Other'?e.title:[e.type,e.title].filter(Boolean).join(' · ');return `<div class="event-row"><div class="event-datebox"><b>${d.getDate()}</b><span>${d.toLocaleDateString([], {month:'short'})}</span></div><div class="grow"><div class="event-title">${esc(title)}</div><div class="event-meta">${fmtDate(e.date)}${e.time?' · '+fmtTime(dateTime(e.date,e.time)):''}</div>${e.notes?`<div class="event-meta">${esc(e.notes)}</div>`:''}<span class="event-kind">${esc(e.type)}</span></div><div class="event-actions"><button onclick="openEvent('${e.id}')">Edit</button><button class="danger" onclick="deleteEvent('${e.id}')">Delete</button></div></div>`}
+function eventRow(e){let d=new Date(`${e.date}T00:00:00`),past=eventDateObj(e)<new Date(),title=e.type==='Other'?e.title:[e.type,e.title].filter(Boolean).join(' · ');return `<div class="event-row"><div class="event-datebox"><b>${d.getDate()}</b><span>${d.toLocaleDateString([], {month:'short'})}</span></div><div class="grow"><div class="event-title">${esc(title)}</div><div class="event-meta">${fmtDate(e.date)}${e.time?' · '+fmtTime(dateTime(e.date,e.time)):''}</div>${e.notes?`<div class="event-meta">${esc(e.notes)}</div>`:''}<span class="event-kind">${esc(e.type)}</span></div><div class="event-actions"><button type="button" onclick="openEvent('${e.id}')" aria-label="Edit event" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button type="button" class="danger" onclick="deleteEvent('${e.id}')" aria-label="Delete event" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></div>`}
 function renderEvents(){let now=new Date(),sorted=[...state.events].sort((a,b)=>eventDateObj(a)-eventDateObj(b)),up=sorted.filter(e=>eventDateObj(e)>=now),past=sorted.filter(e=>eventDateObj(e)<now).reverse();$('event-count').textContent=`${up.length} upcoming`;$('upcoming-events').innerHTML=up.length?up.map(eventRow).join(''):'<div class="empty">No upcoming events yet. Tap “Create event” to add one ♡</div>';$('past-events').innerHTML=past.length?past.map(eventRow).join(''):'<div class="empty">Your past events will appear here</div>'}
 function deleteEvent(id){if(!confirm('Delete this event?'))return;state.events=state.events.filter(x=>x.id!==id);save();renderEvents()}
 
@@ -1030,7 +1030,7 @@ function saveDetail(){
 function renderDetails(){
  let q=($('detail-search')?.value||'').trim().toLowerCase();
  let arr=[...state.details].filter(x=>`${x.key} ${x.value}`.toLowerCase().includes(q)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
- $('details-list').innerHTML=arr.length?arr.map(x=>`<div class="detail-row"><div class="detail-copy"><div class="detail-key">${esc(x.key)}</div><div class="detail-value">${esc(x.value)}</div></div><div class="detail-actions"><button class="copy-detail-btn" onclick="copyDetailValue('${x.id}',this)" aria-label="Copy value">Copy</button><button onclick="openDetail('${x.id}')" aria-label="Edit detail">Edit</button><button onclick="deleteDetail('${x.id}')" aria-label="Delete detail">Delete</button></div></div>`).join(''):`<div class="empty">${q?'No matching details found':'No details yet. Tap “Add detail” to save your first key and value ♡'}</div>`;
+ $('details-list').innerHTML=arr.length?arr.map(x=>`<div class="detail-row"><div class="detail-copy"><div class="detail-key">${esc(x.key)}</div><div class="detail-value">${esc(x.value)}</div></div><div class="detail-actions"><button type="button" class="copy-detail-btn" onclick="copyDetailValue('${x.id}',this)" aria-label="Copy value" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button type="button" onclick="openDetail('${x.id}')" aria-label="Edit detail" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button type="button" onclick="deleteDetail('${x.id}')" aria-label="Delete detail" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></div>`).join(''):`<div class="empty">${q?'No matching details found':'No details yet. Tap “Add detail” to save your first key and value ♡'}</div>`;
 }
 async function copyDetailValue(id,button){
  let r=state.details.find(x=>x.id===id);if(!r)return;
@@ -1038,7 +1038,7 @@ async function copyDetailValue(id,button){
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(r.value));copied=true;}}
  catch(e){}
  if(!copied){let ta=document.createElement('textarea');ta.value=String(r.value);ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{copied=document.execCommand('copy')}catch(e){}ta.remove();}
- if(button){let old=button.textContent;button.textContent=copied?'Copied':'Try again';button.classList.toggle('copied',copied);setTimeout(()=>{if(button.isConnected){button.textContent=old;button.classList.remove('copied')}},1400);}
+ if(button){let old=button.innerHTML;button.innerHTML=copied?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3h.01"/><circle cx="12" cy="12" r="9"/></svg>';button.classList.toggle('copied',copied);button.title=copied?'Copied':'Copy';setTimeout(()=>{if(button.isConnected){button.innerHTML=old;button.classList.remove('copied');button.title='Copy'}},1400);}
 }
 function deleteDetail(id){if(!confirm('Delete this detail?'))return;state.details=state.details.filter(x=>x.id!==id);save();renderDetails()}
 
