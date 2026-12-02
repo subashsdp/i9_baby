@@ -128,12 +128,42 @@ input:focus,select:focus,textarea:focus{border-color:#aabbd1!important}
 .stat:nth-child(4) .value{color:#8979a1}
 .stat:last-child .value{color:#9b8756}
 
+
+/* Premium mobile navigation: identical icon geometry on every device */
+nav{height:calc(78px + env(safe-area-inset-bottom));padding:8px 7px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -8px 28px #4c43500b}
+nav button{width:100%;min-width:0;min-height:54px;gap:5px;padding:5px 2px;border-radius:15px;font-size:9px;letter-spacing:.055em;font-weight:750;justify-content:center}
+nav button .navico{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;font-size:0;line-height:1}
+nav button .navico svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+nav button .navlabel{display:block;white-space:nowrap;font-size:9px;line-height:1.1}
+nav button.active{color:#657f9f;background:#edf1f5}
+nav button.active .navico svg{stroke-width:2}
+@media(max-width:390px){nav{padding-left:5px;padding-right:5px}nav button{font-size:8px;letter-spacing:.025em}nav button .navlabel{font-size:8px}nav button .navico{width:27px;height:27px;flex-basis:27px}nav button .navico svg{width:23px;height:23px}}
+/* Soft Korean stationery-inspired page atmospheres and floating illustrations */
+.screen{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:10px 10px 22px;margin:0 0 12px;min-height:55vh}
+.screen>*{position:relative;z-index:1}
+.screen::before{position:absolute;z-index:0;right:-12px;top:24px;font-size:100px;line-height:1;opacity:.105;pointer-events:none;transform:rotate(12deg);filter:saturate(.7)}
+.screen::after{position:absolute;z-index:0;left:-16px;bottom:40px;font-size:62px;opacity:.10;pointer-events:none;transform:rotate(-13deg)}
+#home{background:linear-gradient(145deg,#f0f6ef 0%,#f8f8f0 58%,#f8f1ec 100%)}#home::before{content:'🍼'}#home::after{content:'☁️'}
+#history{background:linear-gradient(145deg,#edf4fa 0%,#f4f3fa 100%)}#history::before{content:'📔'}#history::after{content:'✿'}
+#stock{background:linear-gradient(145deg,#fbf0e9 0%,#f8f3e8 100%)}#stock::before{content:'🧷'}#stock::after{content:'🧸'}
+#settings{background:linear-gradient(145deg,#f2eef9 0%,#f8f0f4 100%)}#settings::before{content:'🧸'}#settings::after{content:'🍼'}
+.screen .card{background:#ffffffc9;backdrop-filter:blur(8px);border-color:#ffffffa8;box-shadow:0 8px 24px #51455b08}
+.screen .stat{box-shadow:0 5px 18px #51455b08;border:1px solid #ffffff9c}
+.baby-home-card{position:relative;overflow:hidden;margin:2px 0 15px;padding:17px 18px 14px;border:1px solid #ffffffc9;border-radius:23px;background:linear-gradient(120deg,#fffaf0 0%,#f8e9e2 52%,#eeeaf7 100%);box-shadow:0 10px 25px #8a777318}
+.baby-home-card::after{content:'✿';position:absolute;right:68px;top:18px;font-size:30px;color:#c6a9a7;opacity:.45;transform:rotate(18deg)}
+.baby-card-top{display:flex;align-items:center;gap:10px}.baby-sparkle{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#ffffffa8;color:#b58b83;font-size:19px}.baby-eyebrow{font-size:9px;font-weight:800;letter-spacing:.14em;color:#9b8886}.baby-card-name{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:-.3px;color:#5b5158;margin-top:1px}.baby-illustration{margin-left:auto;font-size:35px;filter:drop-shadow(0 3px 3px #74606a18)}
+.baby-age-main{font-family:Georgia,serif;font-size:32px;font-weight:700;line-height:1.1;color:#6b7770;margin:15px 0 10px}.baby-age-main span{font-family:inherit;font-size:15px;font-weight:500;color:#837b80}
+.baby-age-units{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#7d7279;font-size:11px}.baby-age-units span{background:#ffffffa8;border:1px solid #ffffffc9;border-radius:20px;padding:6px 10px}.baby-age-units b{color:#6c7f75;font-size:13px;margin-right:2px}.baby-age-units i{display:none}
+.baby-card-foot{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#a18a8b;margin-top:12px}
+@media(min-width:521px){body{max-width:520px}.screen{padding-left:10px;padding-right:10px}}
+
 </style>
 </head>
 <body>
 <header><h1>Baby Tracker</h1><div id="today" class="sub"></div><div id="babyline" class="babyline"></div></header>
 <main>
 <section id="home" class="screen active">
+ <div id="baby-home-card" class="baby-home-card hidden"></div>
  <div class="stats">
   <div class="stat"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div></div>
   <div class="stat"><div class="label">MILK CONSUMED</div><div class="value" id="s-milk">0 <span class="unit">ml</span></div><div class="unit">bottle milk today</div></div>
@@ -172,7 +202,12 @@ input:focus,select:focus,textarea:focus{border-color:#aabbd1!important}
  <div class="footer-note">Your records are stored in this browser on this device. LocalStorage is not encrypted and is not backed up to the cloud. Export a JSON backup regularly.</div>
 </section>
 </main>
-<nav><button class="active" data-page="home"><span class="navico">⌂</span>HOME</button><button data-page="history"><span class="navico">◷</span>HISTORY</button><button data-page="stock"><span class="navico">▣</span>DIAPER STOCK</button><button data-page="settings"><span class="navico">⚙</span>SETTINGS</button></nav>
+<nav aria-label="Main navigation">
+<button class="active" data-page="home" aria-label="Home"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19.5z"/><path d="M9 21v-7h6v7"/></svg></span><span class="navlabel">HOME</span></button>
+<button data-page="history" aria-label="History"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6"/></svg></span><span class="navlabel">HISTORY</span></button>
+<button data-page="stock" aria-label="Diaper stock"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5c2.1 1.1 4.4 1.6 7 1.6s4.9-.5 7-1.6l1.5 12.2c-2.3 1.6-5.1 2.4-8.5 2.4s-6.2-.8-8.5-2.4z"/><path d="M5 5.5 8 3.8l4 1.4 4-1.4 3 1.7M8 12c1.1 1.2 2.4 1.8 4 1.8s2.9-.6 4-1.8"/></svg></span><span class="navlabel">DIAPER STOCK</span></button>
+<button data-page="settings" aria-label="Settings"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 4l.6 2 1.8 1 2-.4 1.3 2.2-1.1 1.8v2l1.1 1.8-1.3 2.2-2-.4-1.8 1-.6 2-2 .8-2-.8-.6-2-1.8-1-2 .4-1.3-2.2 1.1-1.8v-2L4.4 8.8l1.3-2.2 2 .4 1.8-1 .6-2z"/><circle cx="12" cy="11.5" r="3"/></svg></span><span class="navlabel">SETTINGS</span></button>
+</nav>
 <div class="sheet-backdrop" id="backdrop" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="sheettitle">Add</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetbody"></div></div></div>
 <script>
 'use strict';
@@ -204,7 +239,8 @@ function allActivities(){return [...state.feedingRecords.map(r=>({...r,kind:'fee
 function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula':'Breast milk'} · ${r.consumed} ml consumed`:`${r.breast} breast`}
 function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
 function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action" onclick="editRecord('${a.kind}','${a.id}')">Edit</button><button class="small-action danger" onclick="deleteRecord('${a.kind}','${a.id}')">Delete</button>`:''}</div>`}
-function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),milk=f.filter(x=>x.type==='bottle').reduce((n,x)=>n+Number(x.consumed||0),0),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-milk').innerHTML=`${milk} <span class="unit">ml</span>`;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,5);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)'}
+function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
+function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),milk=f.filter(x=>x.type==='bottle').reduce((n,x)=>n+Number(x.consumed||0),0),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-milk').innerHTML=`${milk} <span class="unit">ml</span>`;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,5);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
 /* 7. FEEDING TRACKER */
 function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
 function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
