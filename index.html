@@ -417,31 +417,31 @@ main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65
 #home .stats>.kpi-stock{background:#eee8f5!important}
 #home .stats>.kpi-pump-timing{
  grid-column:1 / -1!important;
- min-height:82px!important;
- padding:12px 15px!important;
+ min-height:104px!important;
+ padding:14px 15px!important;
  background:#f5efda!important;
 }
 #home .kpi-pump-timing .label{color:#8f8060!important}
 #home .pump-timing-grid{
- display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;
- gap:14px;flex:1;padding-top:8px;min-width:0;
+ display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;
+ gap:18px;flex:1;padding-top:10px;min-width:0;
 }
-#home .pump-timing-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#home .pump-timing-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0}
 #home .pump-timing-item span{
- color:#95896d;font-size:9px;font-weight:800;letter-spacing:.06em;white-space:nowrap;
+ color:#95896d;font-size:9px;font-weight:800;letter-spacing:.07em;white-space:nowrap;
 }
 #home .pump-timing-item strong{
- color:#88764f;font-size:17px;line-height:1.15;font-weight:750;
+ color:#88764f;font-size:18px;line-height:1.15;font-weight:750;
  font-variant-numeric:tabular-nums;white-space:nowrap;
 }
-#home .pump-timing-divider{width:1px;height:28px;background:#e0d7bd}
+#home .pump-timing-divider{width:1px;height:38px;background:#e0d7bd}
 @media(max-width:370px){
  #home .stats{gap:8px!important}
  #home .stats>.stat{padding:12px!important;min-height:98px!important}
- #home .stats>.kpi-pump-timing{min-height:78px!important}
- #home .pump-timing-grid{gap:9px}
+ #home .stats>.kpi-pump-timing{min-height:98px!important}
+ #home .pump-timing-grid{gap:12px;padding-top:8px}
  #home .pump-timing-item span{font-size:8px}
- #home .pump-timing-item strong{font-size:15px}
+ #home .pump-timing-item strong{font-size:16px}
 }
 
 
@@ -695,6 +695,123 @@ nav[aria-label="Main navigation"]>button{position:relative}
  #home .actions button:active{transform:translateY(1px) scale(.99)}
 }
 
+
+/* Vivid pastel colour pass: richer pigments, clearer text contrast, same geometry */
+:root{
+ --ink:#403641;--muted:#786f79;--line:#e8dfe3;
+}
+body{
+ background:
+  radial-gradient(ellipse at 0% 8%,#e8cddd88 0,transparent 31%),
+  radial-gradient(ellipse at 100% 24%,#cfe5d688 0,transparent 30%),
+  linear-gradient(180deg,#fffaf8 0%,#f8f5fa 100%)!important;
+}
+header.app-header{
+ background:
+  radial-gradient(ellipse at 100% 0%,#d9c6e9b8 0,transparent 43%),
+  radial-gradient(ellipse at 0% 100%,#cce3d2c2 0,transparent 48%),
+  linear-gradient(125deg,#f8e9ed 0%,#e8f1e8 53%,#eee7f7 100%)!important;
+}
+header.app-header .brand-eyebrow{color:#98717f!important}
+header.app-header h1{color:#433944!important}
+header.app-header .header-date{background:#fffaf0d9;border-color:#fff!important}
+header.app-header .header-date .sub{color:#695d68!important}
+#home{
+ background:
+  radial-gradient(ellipse at 100% 3%,#d9c9eb99 0,transparent 35%),
+  radial-gradient(ellipse at 0% 78%,#cce5d399 0,transparent 40%),
+  linear-gradient(145deg,#eaf3e9 0%,#faf2df 54%,#f7e8e8 100%)!important;
+}
+#home:before{color:#a66e91!important;opacity:.11!important}
+#home .stats>.kpi-feeding{
+ background:linear-gradient(145deg,#d9eadb 0%,#c9e2d1 100%)!important;
+}
+#home .stats>.kpi-pumped{
+ background:linear-gradient(145deg,#d8e6f6 0%,#cbdcf0 100%)!important;
+}
+#home .stats>.kpi-diapers{
+ background:linear-gradient(145deg,#f5dfd3 0%,#efcfc3 100%)!important;
+}
+#home .stats>.kpi-stock{
+ background:linear-gradient(145deg,#e8def3 0%,#d9cdec 100%)!important;
+}
+#home .stats>.kpi-feeding .label{color:#55735d!important}
+#home .stats>.kpi-pumped .label{color:#526d8c!important}
+#home .stats>.kpi-diapers .label{color:#956451!important}
+#home .stats>.kpi-stock .label{color:#75628f!important}
+#home .stats>.kpi-feeding .value{color:#466c51!important}
+#home .stats>.kpi-pumped .value{color:#4c6c91!important}
+#home .stats>.kpi-diapers .value{color:#9a604d!important}
+#home .stats>.kpi-stock .value{color:#735b91!important}
+#home .stats>.stat .unit{color:#665d68!important}
+#home .kpi-pump-timing{
+ background:linear-gradient(115deg,#f2e7c8 0%,#f0dfd4 52%,#eadfed 100%)!important;
+}
+#home .kpi-pump-timing .label{color:#80633e!important}
+#home .pump-timing-grid{background:#fffdf4a8!important;border-color:#ffffff!important}
+#home .pump-timing-item span{color:#856d50!important}
+#home .pump-timing-item strong{color:#755333!important}
+#home .section-head h2,#history .section-head h2,#care .section-head h2,#settings .section-head h2{color:#4e4350}
+#home .section-head h2:before,#history .section-head h2:before,#care .section-head h2:before,#settings .section-head h2:before{
+ background:linear-gradient(180deg,#c78da8,#83aa91)!important;
+}
+#home .actions .primary{
+ background:linear-gradient(135deg,#c8dfce,#d8eadb)!important;color:#3f634b!important;
+}
+#home .actions .secondary{
+ background:linear-gradient(135deg,#f0d4d1,#eedfeb)!important;color:#855d70!important;
+}
+#home #recent{background:linear-gradient(145deg,#fffaf5,#f5edf4)!important}
+#history{
+ background:linear-gradient(145deg,#e7eff8 0%,#eee8f7 100%)!important;
+}
+#care{
+ background:linear-gradient(145deg,#f7e9e2 0%,#eee8f7 52%,#e5f0e8 100%)!important;
+}
+#stock,#events,#details{color:#4a414b}
+#stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{
+ color:#89552f!important;text-shadow:0 1px 0 #fff!important;
+}
+#stock>.card:first-of-type{
+ background:
+  radial-gradient(circle at 100% 0%,#f1d8bc 0,transparent 40%),
+  linear-gradient(140deg,#fff4e6 0%,#f5e5d3 100%)!important;
+}
+#stock>.card:first-of-type>.sub{color:#805c3c!important}
+#stock .stockgrid .mini{
+ background:linear-gradient(145deg,#fffaf1,#f7ebdd)!important;
+ border-color:#f2dfca!important;
+}
+#stock .stockgrid .mini b{color:#875a36!important}
+#stock .stockgrid .mini span{color:#806f62!important}
+#stock .actions .primary{
+ background:linear-gradient(135deg,#e9c9a8,#f0d9bf)!important;color:#754c2d!important;
+}
+#stock .actions .secondary{
+ background:linear-gradient(135deg,#e5d9ef,#dce9df)!important;color:#675d78!important;
+}
+#events{background:linear-gradient(145deg,#eee5f6,#e4f0ec)!important}
+#details{background:linear-gradient(145deg,#e6f0e4,#f4e5ed)!important}
+.care-tabs{background:#fffaf4d9!important;border-color:#fff!important}
+.care-tab{color:#766b78!important}
+.care-tab.active{
+ background:linear-gradient(135deg,#fff8ee,#eee5f5)!important;
+ color:#705b83!important;
+}
+.care-panel .section-head h2{color:#514454!important}
+#transactions,#upcoming-events,#past-events,#details-list{
+ background:linear-gradient(145deg,#fffdf9,#f7f0f4)!important;
+}
+nav[aria-label="Main navigation"]{background:#fffaf7f5!important}
+nav[aria-label="Main navigation"]>button.active{
+ background:linear-gradient(145deg,#e6efe5,#eee5f2)!important;color:#526f5d!important;
+}
+.pill{background:#e7dff0!important;color:#705c87!important}
+.toolbar button.sel{background:linear-gradient(135deg,#dce8f3,#e9def0)!important;color:#5c6e8b!important}
+@media(max-width:390px){
+ #stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{color:#89552f!important}
+}
+
 </style>
 </head>
 <body>
@@ -752,7 +869,7 @@ nav[aria-label="Main navigation"]>button{position:relative}
  <div class="section-head care-section-title"><h2>Diaper Stock</h2></div>
  <div class="card">
   <div class="sub">AVAILABLE DIAPERS</div><div class="stockbig" id="stock-current">0</div><div id="stock-warning"></div>
-  <div class="stockgrid"><div class="mini"><b id="stock-purchased">0</b><span>Total purchased</span></div><div class="mini"><b id="stock-used">0</b><span>Total used</span></div><div class="mini"><b id="stock-today">0</b><span>Today's usage</span></div><div class="mini"><b id="stock-days">Not enough data</b><span>Estimated remaining days</span></div></div>
+  <div class="stockgrid"><div class="mini"><b id="stock-purchased">0</b><span>Total purchased</span></div><div class="mini"><b id="stock-used">0</b><span>Total used</span></div><div class="mini"><b id="stock-today">0</b><span>Today's usage</span></div></div>
  </div>
  <div class="actions"><button class="primary" onclick="openStock()">Add Stock</button><button class="secondary" onclick="openAdjust()">Adjust Stock</button></div>
  <div class="section-head"><h2>Transactions</h2></div><div class="card" id="transactions"></div>
@@ -841,7 +958,7 @@ function saveStock(){let q=Number($('pqty').value);if(!Number.isInteger(q)||q<=0
 function openAdjust(){$('sheettitle').textContent='Adjust stock';$('sheetbody').innerHTML=`<div class="segment"><button class="sel" id="adjadd" onclick="adjMode('add')">Add quantity</button><button id="adjremove" onclick="adjMode('remove')">Remove quantity</button></div><input type="hidden" id="adjmode" value="add"><div class="field"><label>Quantity</label><input id="adjqty" type="number" min="1" step="1"></div><div class="field"><label>Reason</label><select id="adjreason"><option>Stock correction</option><option>Damaged diapers</option><option>Wastage</option><option>Other</option></select></div><button class="primary" style="width:100%" onclick="saveAdjust()">Save adjustment</button>`;showSheet()}
 function adjMode(m){$('adjmode').value=m;$('adjadd').classList.toggle('sel',m==='add');$('adjremove').classList.toggle('sel',m==='remove')}
 function saveAdjust(){let q=Number($('adjqty').value),m=$('adjmode').value;if(!Number.isInteger(q)||q<=0)return alert('Enter a positive whole number.');if(m==='remove'&&q>state.diaperInventory.currentStock)return alert('Adjustment cannot make stock negative.');let delta=m==='add'?q:-q;state.diaperInventory.currentStock+=delta;if(delta<0)state.diaperInventory.totalUsed+=q;addTransaction('adjustment',delta,{description:$('adjreason').value});save();closeSheet();render()}
-function renderStock(){let inv=state.diaperInventory,used=todayRecords(state.diaperRecords).length;$('stock-current').textContent=inv.currentStock;$('stock-purchased').textContent=inv.totalPurchased;$('stock-used').textContent=inv.totalUsed;$('stock-today').textContent=used;let daily=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-i);return state.diaperRecords.filter(x=>x.date===localDate(d)).length});let total=daily.reduce((a,b)=>a+b,0),avg=total/7;$('stock-days').textContent=total?`${(inv.currentStock/avg).toFixed(1)} days`:'Not enough data';$('stock-warning').innerHTML=inv.currentStock<=state.settings.lowStockThreshold?`<div class="notice">Low stock · ${inv.currentStock} diapers remaining</div>`:'';let tx=[...state.stockTransactions].sort((a,b)=>new Date(b.at)-new Date(a.at));$('transactions').innerHTML=tx.length?tx.map(x=>`<div class="activity"><div class="grow"><div class="activity-title">${esc(x.description||x.type)}</div><div class="activity-time">${fmtDate(x.date||localDate(new Date(x.at)))} · ${fmtTime(x.at)}</div></div><b style="color:${x.qty<0?'var(--red)':'var(--green)'}">${x.qty>0?'+':''}${x.qty}</b></div>`).join(''):'<div class="empty">No stock transactions yet</div>'}
+function renderStock(){let inv=state.diaperInventory,used=todayRecords(state.diaperRecords).length;$('stock-current').textContent=inv.currentStock;$('stock-purchased').textContent=inv.totalPurchased;$('stock-used').textContent=inv.totalUsed;$('stock-today').textContent=used;$('stock-warning').innerHTML=inv.currentStock<=state.settings.lowStockThreshold?`<div class="notice">Low stock · ${inv.currentStock} diapers remaining</div>`:'';let tx=[...state.stockTransactions].sort((a,b)=>new Date(b.at)-new Date(a.at));$('transactions').innerHTML=tx.length?tx.map(x=>`<div class="activity"><div class="grow"><div class="activity-title">${esc(x.description||x.type)}</div><div class="activity-time">${fmtDate(x.date||localDate(new Date(x.at)))} · ${fmtTime(x.at)}</div></div><b style="color:${x.qty<0?'var(--red)':'var(--green)'}">${x.qty>0?'+':''}${x.qty}</b></div>`).join(''):'<div class="empty">No stock transactions yet</div>'}
 /* 10. HISTORY */
 $('datefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-range]');if(!b)return;histRange=b.dataset.range;document.querySelectorAll('#datefilters button').forEach(x=>x.classList.toggle('sel',x===b));$('customrange').classList.toggle('hidden',histRange!=='custom');renderHistory()});
 $('typefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-type]');if(!b)return;histType=b.dataset.type;document.querySelectorAll('#typefilters button').forEach(x=>x.classList.toggle('sel',x===b));renderHistory()});
