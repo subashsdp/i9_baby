@@ -394,6 +394,56 @@ main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65
  white-space:normal;
 }
 
+
+/* Home KPI refresh: separate pumping volume from the last-pumped/use-by times */
+#home .stats{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+#home .stats>.stat{
+ grid-column:auto!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ min-width:0!important;
+ min-height:104px!important;
+ padding:14px 15px!important;
+ border-radius:17px!important;
+}
+#home .stats>.kpi-feeding{background:#e7eee7!important}
+#home .stats>.kpi-pumped{background:#e5edf5!important}
+#home .stats>.kpi-diapers{background:#f5e5dc!important}
+#home .stats>.kpi-stock{background:#eee8f5!important}
+#home .stats>.kpi-pump-timing{
+ grid-column:1 / -1!important;
+ min-height:82px!important;
+ padding:12px 15px!important;
+ background:#f5efda!important;
+}
+#home .kpi-pump-timing .label{color:#8f8060!important}
+#home .pump-timing-grid{
+ display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;
+ gap:14px;flex:1;padding-top:8px;min-width:0;
+}
+#home .pump-timing-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#home .pump-timing-item span{
+ color:#95896d;font-size:9px;font-weight:800;letter-spacing:.06em;white-space:nowrap;
+}
+#home .pump-timing-item strong{
+ color:#88764f;font-size:17px;line-height:1.15;font-weight:750;
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#home .pump-timing-divider{width:1px;height:28px;background:#e0d7bd}
+@media(max-width:370px){
+ #home .stats{gap:8px!important}
+ #home .stats>.stat{padding:12px!important;min-height:98px!important}
+ #home .stats>.kpi-pump-timing{min-height:78px!important}
+ #home .pump-timing-grid{gap:9px}
+ #home .pump-timing-item span{font-size:8px}
+ #home .pump-timing-item strong{font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -416,11 +466,18 @@ main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65
 <section id="home" class="screen active">
  <div id="baby-home-card" class="baby-home-card hidden"></div>
  <div class="stats">
-  <div class="stat"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div></div>
-  <div class="stat"><div class="label">MILK CONSUMED</div><div class="value" id="s-milk">0 <span class="unit">ml</span></div><div class="unit">bottle milk today</div></div>
-  <div class="stat"><div class="label">BREAST PUMPED</div><div class="value" id="s-pumped">0 <span class="unit">ml</span></div><div class="unit">pumped today</div><div class="pump-kpi-meta" id="pump-kpi-meta">Last pumped — · Expires —</div></div>
-  <div class="stat"><div class="label">DIAPER CHANGES</div><div class="value" id="s-diapers">0</div><div class="unit">changes today</div></div>
-  <div class="stat"><div class="label">DIAPER STOCK</div><div class="value" id="s-stock">0</div><div class="unit">available</div></div>
+  <div class="stat kpi-feeding"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div></div>
+  <div class="stat kpi-pumped"><div class="label">BREAST PUMPED</div><div class="value" id="s-pumped">0 <span class="unit">ml</span></div><div class="unit">pumped today</div></div>
+  <div class="stat kpi-diapers"><div class="label">DIAPER CHANGES</div><div class="value" id="s-diapers">0</div><div class="unit">changes today</div></div>
+  <div class="stat kpi-stock"><div class="label">DIAPER STOCK</div><div class="value" id="s-stock">0</div><div class="unit">available</div></div>
+  <div class="stat kpi-pump-timing">
+   <div class="label">PUMPING TIME</div>
+   <div class="pump-timing-grid">
+    <div class="pump-timing-item"><span>LAST PUMPED</span><strong id="s-last-pumped">—</strong></div>
+    <div class="pump-timing-divider" aria-hidden="true"></div>
+    <div class="pump-timing-item"><span>USE BY</span><strong id="s-pump-expires">—</strong></div>
+   </div>
+  </div>
  </div>
  <div class="section-head"><h2>Quick actions</h2></div>
  <div class="actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
@@ -513,7 +570,7 @@ function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula
 function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
 function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action icon-action" aria-label="Edit record" title="Edit" onclick="editRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.6 8.6l-3.2-3.2L4 16.8Z"/><path d="m13.9 6.1 3.2 3.2M4 20h16"/></svg></button><button class="small-action icon-action danger" aria-label="Delete record" title="Delete" onclick="deleteRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></button>`:''}</div>`}
 function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
-function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),milk=f.filter(x=>x.type==='bottle').reduce((n,x)=>n+Number(x.consumed||0),0),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-milk').innerHTML=`${milk} <span class="unit">ml</span>`;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('pump-kpi-meta').textContent=`Last pumped ${fmtTime(latestPump.at)} · Expires ${fmtTime(expiry.toISOString())}`}else $('pump-kpi-meta').textContent='Last pumped — · Expires —';$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,2);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
+function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;let list=allActivities().slice(0,2);$('recent').innerHTML=list.length?list.map(x=>activityHTML(x)).join(''):'<div class="empty">No activity recorded yet</div>';if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
 /* 7. FEEDING TRACKER */
 function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
 function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
