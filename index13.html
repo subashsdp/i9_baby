@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff8f6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9eee7%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22heart%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d9aebc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9bcae%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2219%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%3Cpath%20d%3D%22M32%2049S12%2037%2012%2023.8C12%2013.8%2025%2010.5%2032%2021c7-10.5%2020-7.2%2020%202.8C52%2037%2032%2049%2032%2049Z%22%20fill%3D%22url%28%23heart%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M47%208v8M43%2012h8%22%20stroke%3D%22%23c6a9c0%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2214%22%20cy%3D%2247%22%20r%3D%222.2%22%20fill%3D%22%23d7c6a6%22%2F%3E%0A%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff8f6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9eee7%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22heart%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d9aebc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9bcae%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2219%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%3Cpath%20d%3D%22M32%2049S12%2037%2012%2023.8C12%2013.8%2025%2010.5%2032%2021c7-10.5%2020-7.2%2020%202.8C52%2037%2032%2049%2032%2049Z%22%20fill%3D%22url%28%23heart%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M47%208v8M43%2012h8%22%20stroke%3D%22%23c6a9c0%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2214%22%20cy%3D%2247%22%20r%3D%222.2%22%20fill%3D%22%23d7c6a6%22%2F%3E%0A%3C%2Fsvg%3E">
+<meta name="apple-mobile-web-app-title" content="Baby Tracker">
+<meta name="theme-color" content="#f8f4f1">
+<title>Baby Tracker</title>
+<style>
+:root{--bg:#fffdfb;--soft:#f7f3f0;--ink:#39363d;--muted:#928b91;--line:#ece4e2;--blue:#91a9c9;--green:#9bbba8;--orange:#d6b27d;--red:#c98287;--lavender:#dcd5ed;--peach:#f4ddd2;--mint:#dcebe2;--sky:#dce8f2;--butter:#f4edcf;--radius:20px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{max-width:520px;margin:auto;padding-bottom:calc(86px + env(safe-area-inset-bottom));font-size:15px}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:22px 20px 12px;position:relative}h1{font-size:29px;letter-spacing:-.8px;margin:0 0 5px;font-weight:750}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}.babyline{font-size:13px;color:var(--muted);margin-top:5px}
+main{padding:8px 16px 24px}.screen{display:none}.screen.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.section-head h2{margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--soft);border-radius:16px;padding:15px;min-height:100px}.stat .label{font-size:12px;color:var(--muted);font-weight:600}.stat .value{font-size:27px;font-weight:700;letter-spacing:-.8px;margin-top:9px}.stat .unit{font-size:12px;color:var(--muted);font-weight:500}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{background:var(--blue);color:#fff;border:0;border-radius:15px;padding:16px 12px;font-weight:650;min-height:54px}.secondary{background:var(--soft);color:var(--ink);border:0;border-radius:14px;padding:12px 14px;font-weight:600;min-height:46px}.textbtn{border:0;background:none;color:#7893b8;font-weight:600;padding:8px}
+.card{background:var(--soft);border-radius:var(--radius);padding:16px;margin:10px 0}.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.activity{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.ico{width:40px;height:40px;display:grid;place-items:center;background:var(--soft);border-radius:13px;font-size:19px;flex:none}.activity-title{font-weight:650}.activity-desc,.activity-time{font-size:12px;color:var(--muted);margin-top:3px}.small-action{border:0;background:none;color:#7893b8;font-size:13px;font-weight:600;padding:8px}
+nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);height:calc(70px + env(safe-area-inset-bottom));padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}nav button .navico{font-size:20px}nav button.active{color:#7893b8}
+.field{margin:13px 0}.field label{display:block;font-size:13px;color:#55555a;font-weight:600;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;color:var(--ink);min-height:48px;outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7893b8}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.segment{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:13px}.segment button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 5px;color:var(--muted);font-size:13px;font-weight:600}.segment button.sel{background:#fff;color:#7893b8;box-shadow:0 1px 4px #00000012}
+.sheet-backdrop{position:fixed;inset:0;background:#0006;z-index:10;display:none;align-items:flex-end;justify-content:center}.sheet-backdrop.show{display:flex}.sheet{width:min(100%,520px);max-height:92dvh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));animation:rise .18s ease-out}.handle{height:4px;width:38px;border-radius:4px;background:#d1d1d6;margin:0 auto 16px}.sheet-head{display:flex;align-items:center;justify-content:space-between}.sheet-head h2{margin:0}.close{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:18px}.sheet-actions{display:flex;gap:10px;margin-top:18px}.sheet-actions button{flex:1}@keyframes rise{from{transform:translateY(20px);opacity:.7}to{transform:none;opacity:1}}
+.notice{padding:12px 14px;border-radius:13px;background:#fff4df;color:#8a5700;font-size:13px;margin:10px 0}.danger{color:var(--red)}.muted{color:var(--muted)}.pill{font-size:11px;border-radius:20px;padding:5px 8px;background:#e4ebf4;color:#7893b8;font-weight:650}.empty{text-align:center;color:var(--muted);padding:26px 8px;font-size:14px}
+.toolbar{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}.toolbar button{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:8px 12px;background:#fff;color:var(--muted);font-size:12px}.toolbar button.sel{background:#e4ebf4;color:#7893b8;border-color:#e4ebf4}
+.stockbig{font-size:38px;font-weight:750;letter-spacing:-1.4px}.stockgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.stockgrid .mini{border-top:1px solid var(--line);padding-top:10px}.mini b{display:block;font-size:19px}.mini span{font-size:12px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}.hidden{display:none!important}.right{margin-left:auto}.checkrow{display:flex;align-items:center;gap:8px}.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}
+@media(min-width:521px){body{border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;min-height:100dvh}}
+
+/* UI POLISH: consistent spacing, alignment and mobile touch ergonomics */
+:root{--radius:20px}
+body{width:100%;overflow-x:hidden;line-height:1.4}
+header{padding:26px 20px 14px}
+h1{font-size:30px;line-height:1.08}
+main{padding:10px 16px 30px}
+.section-head{margin:24px 2px 13px;min-height:28px}
+.section-head h2{font-size:20px;line-height:1.2}
+.stats{gap:11px}
+.stat{min-width:0;padding:15px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .label{letter-spacing:.045em;font-size:11px;line-height:1.25}
+.stat .value{font-size:28px;line-height:1.05;margin-top:8px;white-space:nowrap}
+.stat .unit{font-size:12px;line-height:1.25}
+.stat:last-child{grid-column:1/-1;min-height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:12px}
+.stat:last-child .label{grid-column:1;grid-row:1}
+.stat:last-child .value{grid-column:2;grid-row:1/3;margin:0;font-size:30px}
+.stat:last-child .unit{grid-column:1;grid-row:2}
+.actions{gap:11px}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.2;letter-spacing:-.01em;transition:transform .12s ease,background .12s ease}
+.primary:active,.secondary:active,.textbtn:active{transform:scale(.985)}
+.primary{min-height:56px;box-shadow:0 2px 5px #91a9c920}
+.secondary{min-height:50px}
+.card{padding:17px;margin:11px 0;border:1px solid #f0f0f2}
+.activity{gap:11px;padding:14px 1px;min-width:0}
+.activity .grow{min-width:0}
+.activity-title,.activity-desc{overflow-wrap:anywhere}
+.activity-title{font-size:14px;line-height:1.25}
+.activity-desc,.activity-time{line-height:1.35}
+.ico{width:42px;height:42px;border-radius:14px}
+.small-action{padding:8px 5px;white-space:nowrap}
+nav{height:calc(74px + env(safe-area-inset-bottom));padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{min-width:0;gap:3px;letter-spacing:.025em}
+nav button .navico{font-size:21px;line-height:1.1}
+.field{margin:15px 0;min-width:0}
+.field label{line-height:1.25}
+.field input,.field select,.field textarea{min-width:0;width:100%;font-size:16px;line-height:1.25;padding:13px 14px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.segment{gap:4px;min-width:0}
+.segment button{min-width:0;padding:12px 4px;line-height:1.2}
+.sheet{padding-left:20px;padding-right:20px;max-height: min(92dvh,900px);overscroll-behavior:contain}
+.sheet-head{position:sticky;top:-1px;background:#fff;padding:3px 0 12px;z-index:1}
+.sheet-head h2{font-size:21px}
+.sheet .primary{margin-top:8px}
+.notice{line-height:1.45}
+.toolbar{scrollbar-width:none;padding-bottom:12px}
+.toolbar::-webkit-scrollbar{display:none}
+.stockgrid{gap:14px}
+.stockgrid .mini{min-width:0}
+.mini b{line-height:1.25}
+.empty{line-height:1.5}
+input,select,textarea,button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a8b9d166;outline-offset:2px}
+@media(max-width:370px){
+ header{padding-left:16px;padding-right:16px}
+ main{padding-left:12px;padding-right:12px}
+ .stats{gap:8px}
+ .stat{padding:13px;min-height:98px}
+ .stat .value{font-size:25px}
+ .two{gap:8px}
+ .sheet{padding-left:16px;padding-right:16px}
+ .activity:has(.small-action){display:grid;grid-template-columns:40px minmax(0,1fr)}
+ .activity:has(.small-action) .ico{grid-column:1;grid-row:1}
+ .activity:has(.small-action) .grow{grid-column:2;grid-row:1}
+ .activity:has(.small-action) .small-action:first-of-type{grid-column:1;grid-row:2}
+ .activity:has(.small-action) .small-action:last-of-type{grid-column:2;grid-row:2;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Soft Korean stationery-inspired pastel theme */
+body{background:var(--bg)}
+header{background:linear-gradient(180deg,#f7f0ed 0%,#fffdfb 100%);border-bottom:1px solid #f0e8e5}header:after{content:'✿  작은 순간들  ·  little moments';display:block;margin-top:12px;color:#b19aa1;font-size:11px;letter-spacing:.08em}
+h1{color:#48424a;letter-spacing:-1px}
+.stat:nth-child(1){background:#e7eee7}
+.stat:nth-child(2){background:#e5edf5}
+.stat:nth-child(3){background:#f5e5dc}
+.stat:nth-child(4){background:#eee8f5}
+.stat:last-child{background:#f5efda}
+.stat .label{color:#827b83}
+.primary{background:#a9b9d0;color:#343d4b;box-shadow:0 2px 5px #91a9c920}
+.secondary{background:#eee9ef;color:#514b55}
+.actions .primary:nth-child(1){background:#dce8df;color:#465c50}
+.actions .secondary:nth-child(2){background:#f3e1d8;color:#755b55}
+.card{background:#fbf8f6;border-color:#f0e9e5}
+.ico{background:#eee8f2}
+.segment button.sel{color:#647d9f;background:#fff;box-shadow:0 1px 5px #766b771a}
+.toolbar button.sel{background:#e6edf4;color:#647d9f;border-color:#e6edf4}
+nav button.active{color:#7188a8}
+nav{background:rgba(255,253,251,.96);border-top-color:#eee6e3}
+.notice{background:#f5efda;color:#806b3f}
+.pill{background:#e6edf4;color:#647d9f}
+input:focus,select:focus,textarea:focus{border-color:#aabbd1!important}
+.sheet{background:#fffdfb}
+.sheet-head{background:#fffdfb}
+.close{background:#f1ecef;color:#6b626b}
+.activity{border-bottom-color:#eee7e4}
+.stockbig{color:#55505a}
+.stat:nth-child(1) .value{color:#617d6d}
+.stat:nth-child(2) .value{color:#667f9d}
+.stat:nth-child(3) .value{color:#a77969}
+.stat:nth-child(4) .value{color:#8979a1}
+.stat:last-child .value{color:#9b8756}
+
+
+/* Premium mobile navigation: identical icon geometry on every device */
+nav{height:calc(78px + env(safe-area-inset-bottom));padding:8px 7px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -8px 28px #4c43500b}
+nav button{width:100%;min-width:0;min-height:54px;gap:5px;padding:5px 2px;border-radius:15px;font-size:9px;letter-spacing:.055em;font-weight:750;justify-content:center}
+nav button .navico{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;font-size:0;line-height:1}
+nav button .navico svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+nav button .navlabel{display:block;white-space:nowrap;font-size:9px;line-height:1.1}
+nav button.active{color:#657f9f;background:#edf1f5}
+nav button.active .navico svg{stroke-width:2}
+@media(max-width:390px){nav{padding-left:5px;padding-right:5px}nav button{font-size:8px;letter-spacing:.025em}nav button .navlabel{font-size:8px}nav button .navico{width:27px;height:27px;flex-basis:27px}nav button .navico svg{width:23px;height:23px}}
+/* Soft Korean stationery-inspired page atmospheres and floating illustrations */
+.screen{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:10px 10px 22px;margin:0 0 12px;min-height:55vh}
+.screen>*{position:relative;z-index:1}
+.screen::before{position:absolute;z-index:0;right:-12px;top:24px;font-size:100px;line-height:1;opacity:.105;pointer-events:none;transform:rotate(12deg);filter:saturate(.7)}
+.screen::after{position:absolute;z-index:0;left:-16px;bottom:40px;font-size:62px;opacity:.10;pointer-events:none;transform:rotate(-13deg)}
+#home{background:linear-gradient(145deg,#f0f6ef 0%,#f8f8f0 58%,#f8f1ec 100%)}#home::before{content:'🍼'}#home::after{content:'☁️'}
+#history{background:linear-gradient(145deg,#edf4fa 0%,#f4f3fa 100%)}#history::before{content:'📔'}#history::after{content:'✿'}
+#stock{background:linear-gradient(145deg,#fbf0e9 0%,#f8f3e8 100%)}#stock::before{content:'🧷'}#stock::after{content:'🧸'}
+#settings{background:linear-gradient(145deg,#f2eef9 0%,#f8f0f4 100%)}
+#events{background:linear-gradient(145deg,#f4f0fa 0%,#eef5f4 100%)}#events::before{content:"🗓️"}#events::after{content:"🌷"}#settings::before{content:'🧸'}#settings::after{content:'🍼'}
+.event-intro{display:flex;align-items:center;gap:12px;padding:15px 16px;margin:12px 0 18px;border:1px solid #ffffffc9;border-radius:18px;background:linear-gradient(115deg,#fffaf1,#f0edf9);box-shadow:0 7px 20px #51455b08}.event-deco{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffffb8;font-size:23px}.event-intro b{font-size:13px;color:#62596a}.event-row{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.event-row:last-child{border:0}.event-datebox{width:48px;min-width:48px;padding:7px 3px;border-radius:13px;background:#eeeaf7;text-align:center;color:#776b91}.event-datebox b{display:block;font-size:19px;line-height:1.1}.event-datebox span{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.event-title{font-size:14px;font-weight:700}.event-meta{font-size:12px;color:var(--muted);margin-top:4px}.event-actions{display:flex;gap:2px;margin-left:auto}.event-actions button{border:0;background:none;color:#8290a6;font-size:12px;font-weight:650;padding:7px 5px}.event-kind{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:20px;background:#f3eef8;color:#87799b;font-size:10px;font-weight:700}
+.screen .card{background:#ffffffc9;backdrop-filter:blur(8px);border-color:#ffffffa8;box-shadow:0 8px 24px #51455b08}
+.screen .stat{box-shadow:0 5px 18px #51455b08;border:1px solid #ffffff9c}
+.baby-home-card{position:relative;overflow:hidden;margin:2px 0 15px;padding:17px 18px 14px;border:1px solid #ffffffc9;border-radius:23px;background:linear-gradient(120deg,#fffaf0 0%,#f8e9e2 52%,#eeeaf7 100%);box-shadow:0 10px 25px #8a777318}
+.baby-home-card::after{content:'✿';position:absolute;right:68px;top:18px;font-size:30px;color:#c6a9a7;opacity:.45;transform:rotate(18deg)}
+.baby-card-top{display:flex;align-items:center;gap:10px}.baby-sparkle{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#ffffffa8;color:#b58b83;font-size:19px}.baby-eyebrow{font-size:9px;font-weight:800;letter-spacing:.14em;color:#9b8886}.baby-card-name{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:-.3px;color:#5b5158;margin-top:1px}.baby-illustration{margin-left:auto;font-size:35px;filter:drop-shadow(0 3px 3px #74606a18)}
+.baby-age-main{font-family:Georgia,serif;font-size:32px;font-weight:700;line-height:1.1;color:#6b7770;margin:15px 0 10px}.baby-age-main span{font-family:inherit;font-size:15px;font-weight:500;color:#837b80}
+.baby-age-units{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#7d7279;font-size:11px}.baby-age-units span{background:#ffffffa8;border:1px solid #ffffffc9;border-radius:20px;padding:6px 10px}.baby-age-units b{color:#6c7f75;font-size:13px;margin-right:2px}.baby-age-units i{display:none}
+.baby-card-foot{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#a18a8b;margin-top:12px}
+@media(min-width:521px){body{max-width:520px}.screen{padding-left:10px;padding-right:10px}}
+
+
+/* Mobile app feel: prevent accidental long-press text selection */
+html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+button,a,svg{-webkit-user-select:none!important;user-select:none!important}
+.care-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0 17px;padding:5px;border-radius:17px;background:#ffffffa8;border:1px solid #ffffffc9}
+.care-tab{min-width:0;border:0;border-radius:12px;padding:10px 5px;background:transparent;color:#8a818b;font-size:11px;font-weight:750;white-space:nowrap}
+.care-tab.active{background:#fff;color:#7188a8;box-shadow:0 3px 12px #51455b12}
+.care-panel{display:none}.care-panel.active{display:block}
+#care{background:linear-gradient(145deg,#fbf0e9 0%,#f4f0fa 55%,#eef5f1 100%)}
+#stock{background:linear-gradient(145deg,#fbf0e9 0%,#f8f3e8 100%);border-radius:22px;padding:10px 8px}
+#events{background:linear-gradient(145deg,#f4f0fa 0%,#eef5f4 100%);border-radius:22px;padding:10px 8px}
+#details{background:linear-gradient(145deg,#eff5ef 0%,#f7f0f4 100%);border-radius:22px;padding:10px 8px;min-height:42vh}
+.detail-search input{border-radius:15px;background:#ffffffd9}
+.detail-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #eee7e4}
+.detail-row:last-child{border-bottom:0}
+.detail-copy{min-width:0;flex:1}
+.detail-key{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a8992;font-weight:800;margin-bottom:4px}
+.detail-value{font-size:15px;font-weight:650;color:#55505a;overflow-wrap:anywhere}
+.detail-actions{display:flex;gap:5px}
+.detail-actions button{border:0;border-radius:10px;padding:7px 9px;background:#f0edf4;color:#777087;font-size:10px;font-weight:700}
+.detail-actions button:last-child{background:#f8e9e7;color:#a87979}
+.detail-hint{padding:12px 5px;color:#948991;font-size:11px}
+@media(max-width:390px){.care-tab{font-size:10px;padding:9px 2px}}
+
+
+/* Refined premium masthead */
+header.app-header{padding:17px 20px 15px;margin:0 0 5px;background:linear-gradient(125deg,#f7f3ee 0%,#f1f4ef 54%,#f3eff7 100%);border-bottom:1px solid #ebe7e4;position:relative;overflow:hidden}
+header.app-header:after{content:none!important}
+header.app-header:before{content:"";position:absolute;right:-38px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffffffa8 0%,#ffffff00 70%);pointer-events:none}
+.header-topline{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff,#e9eee8);box-shadow:0 4px 13px #4c5c4c12;border:1px solid #ffffffd9}
+.brand-mark svg{width:24px;height:24px;fill:none;stroke:#829a89;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand-copy{min-width:0}
+.brand-eyebrow{font-size:8px;line-height:1.3;font-weight:800;letter-spacing:.17em;color:#9b8b8d;margin-bottom:3px;white-space:nowrap}
+header.app-header h1{font-size:24px;line-height:1.08;letter-spacing:-.75px;margin:0;color:#48434a;font-weight:780}
+.header-date{display:flex;align-items:center;gap:6px;max-width:48%;padding:7px 10px;border:1px solid #ffffffd9;border-radius:30px;background:#ffffffa6;box-shadow:0 2px 8px #554d4a08}
+.header-date .sub{font-size:10px;line-height:1.25;font-weight:650;color:#80777d;text-align:right}
+.date-dot{width:6px;height:6px;border-radius:50%;background:#a4b9a8;flex:0 0 6px}
+header.app-header .babyline{position:relative;z-index:1;margin:11px 0 0 54px;padding-left:10px;border-left:2px solid #d7e1d7;font-size:11px;line-height:1.4;color:#8b8389;min-height:14px}
+header.app-header .babyline:empty{display:none}
+@media(max-width:390px){header.app-header{padding:14px 15px 13px}.brand-mark{width:39px;height:39px;flex-basis:39px;border-radius:14px}.header-date{padding:6px 8px;max-width:45%}.header-date .sub{font-size:9px}header.app-header h1{font-size:22px}.brand-eyebrow{font-size:7px;letter-spacing:.14em}header.app-header .babyline{margin-left:50px}}
+/* Four-item navigation: override the legacy five-column grid explicitly */
+nav[aria-label="Main navigation"]{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row;align-items:stretch;justify-items:stretch;gap:4px;width:min(100%,520px);padding-left:10px;padding-right:10px}
+nav[aria-label="Main navigation"]>button{width:100%;min-width:0;max-width:none;flex:initial;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 2px;margin:0;overflow:hidden}
+nav[aria-label="Main navigation"]>button .navico{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;font-size:0;line-height:1}
+nav[aria-label="Main navigation"]>button .navico svg{display:block;width:23px;height:23px;max-width:23px;max-height:23px}
+nav[aria-label="Main navigation"]>button .navlabel{display:block;max-width:100%;white-space:nowrap;font-size:9px;line-height:1.1;letter-spacing:.04em}
+nav[aria-label="Main navigation"]>button.active{border-radius:15px;background:#edf1f0;color:#657f75}
+@media(max-width:390px){nav[aria-label="Main navigation"]{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding-left:7px;padding-right:7px;gap:3px}nav[aria-label="Main navigation"]>button .navlabel{font-size:8px;letter-spacing:.02em}}
+/* Details actions: consistent compact controls */
+.detail-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.detail-actions button{min-width:42px;padding:8px 9px;background:#f0edf4;color:#777087;border:0;border-radius:10px;font-size:10px;font-weight:750}
+.detail-actions .copy-detail-btn{background:#e8f0eb;color:#668271}
+.detail-actions .copy-detail-btn.copied{background:#dcebe2;color:#54735e}
+@media(max-width:390px){.detail-actions{gap:3px}.detail-actions button{min-width:38px;padding:7px 7px;font-size:9px}}
+
+
+/* Final alignment pass: compact, intentional header and clean Care panels */
+header.app-header{padding:15px 18px 14px}
+header.app-header .brand-eyebrow{font-size:9px;letter-spacing:.045em;color:#9b858e;font-weight:750;margin-bottom:4px}
+header.app-header h1{font-size:25px;letter-spacing:-.8px}
+.header-topline{align-items:center;gap:8px}
+.brand-lockup{gap:10px}
+.header-date{flex:0 0 auto;max-width:none;white-space:nowrap;padding:7px 10px}
+.header-date .sub{font-size:11px;white-space:nowrap}
+header.app-header .babyline{margin-top:9px}
+@media(max-width:390px){
+ header.app-header{padding:13px 14px 12px}
+ .brand-lockup{gap:8px}
+ .brand-mark{width:36px;height:36px;flex-basis:36px}
+ .brand-mark svg{width:21px;height:21px}
+ header.app-header .brand-eyebrow{font-size:8px;letter-spacing:.025em}
+ header.app-header h1{font-size:21px}
+ .header-date{padding:6px 7px;gap:4px}
+ .header-date .sub{font-size:10px}
+ header.app-header .babyline{margin-left:44px;font-size:10px}
+}
+/* Care sub-pages share a consistent content grid and restrained decoration */
+#care{padding:9px 9px 22px;border-radius:25px}
+.care-tabs{margin:3px 0 14px;padding:4px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.care-tab{min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;line-height:1.1}
+.care-panel{width:100%;min-width:0}
+.care-panel::before,.care-panel::after{content:none!important;display:none!important}
+.care-panel .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 2px 12px;min-height:38px}
+.care-panel .section-head h2{font-size:19px;line-height:1.2;margin:0}
+.care-panel .section-head .textbtn{flex:0 0 auto;padding:9px 12px;border-radius:12px;background:#ffffffa8;font-size:12px;white-space:nowrap}
+#stock,#events,#details{padding:2px 1px 12px;border-radius:18px;min-width:0}
+#stock .card,#events .card,#details .card{margin:10px 0;padding:15px 14px;border-radius:18px}
+#stock .stockbig{font-size:42px;line-height:1.05;margin:9px 0 12px}
+#stock .stockgrid{gap:8px}
+#stock .mini{min-width:0;padding:11px 8px;border-radius:13px;text-align:center}
+#stock .mini span{display:block;line-height:1.25}
+#stock .actions{gap:9px;margin:12px 0 18px}
+#stock .actions button{min-width:0;padding:13px 8px;min-height:48px;font-size:12px;white-space:nowrap}
+#stock .section-head:not(.care-section-title){margin-top:18px}
+#transactions .activity{gap:10px;align-items:center;padding:12px 2px}
+#transactions .activity .grow{min-width:0}
+#transactions .activity-title{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+#transactions .activity-time{font-size:11px;line-height:1.3}
+#transactions .activity>b{flex:0 0 auto;font-size:14px}
+#transactions .ico{width:34px;height:34px;flex:0 0 34px;border-radius:11px;font-size:16px}
+#events .section-head{margin-top:8px}
+#events .event-row{display:flex;align-items:center;gap:10px;padding:13px 0;min-width:0}
+#events .event-datebox{width:45px;min-width:45px;padding:8px 3px;border-radius:12px}
+#events .event-datebox b{font-size:18px}
+#events .grow{min-width:0;overflow-wrap:anywhere}
+#events .event-title{font-size:13px;line-height:1.3}
+#events .event-meta{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+#events .event-actions{display:flex;flex:0 0 auto;gap:3px;margin-left:auto}
+#events .event-actions button{padding:7px 8px;font-size:10px}
+#details .section-head{margin-top:8px}
+#details .detail-search{margin:10px 0 12px}
+#details .detail-row{display:flex;align-items:center;gap:9px;padding:13px 0;min-width:0}
+#details .detail-copy{min-width:0;flex:1}
+#details .detail-value{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#details .detail-actions{flex:0 0 auto;gap:4px}
+#details .detail-actions button{min-width:40px;padding:8px 7px;font-size:10px;white-space:nowrap}
+@media(max-width:390px){
+ #care{padding-left:7px;padding-right:7px}
+ .care-tab{font-size:10px;padding:8px 2px}
+ #stock .actions button{font-size:11px}
+ #events .event-row{gap:7px}
+ #events .event-datebox{width:40px;min-width:40px}
+ #events .event-actions button{padding:6px 6px;font-size:9px}
+ #details .detail-row{gap:6px}
+ #details .detail-actions{gap:3px}
+ #details .detail-actions button{min-width:35px;padding:7px 5px;font-size:9px}
+}
+/* No inherited teddy/emoji decoration on Care panels */
+#stock::before,#stock::after,#events::before,#events::after,#details::before,#details::after{content:none!important;display:none!important}
+
+
+/* Match Events and Details add actions to the aligned pastel stock controls */
+.care-add-action{display:grid;grid-template-columns:minmax(0,1fr);margin:10px 0 16px;gap:9px}
+.care-add-action .primary{
+  width:100%;min-height:48px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#dce8f2 0%,#e8e1f2 100%);
+  color:#687d99;border:1px solid #ffffffd9;box-shadow:0 3px 10px #8e91ad12;
+  font-size:13px;font-weight:700;
+}
+#events .care-add-action .primary{background:linear-gradient(135deg,#e8e0f2 0%,#e0ece8 100%);color:#796d91}
+#details .care-add-action .primary{background:linear-gradient(135deg,#e2eee4 0%,#f1e5eb 100%);color:#718779}
+#events .care-section-title,#details .care-section-title{margin:8px 2px 8px}
+#events .care-add-action,#details .care-add-action{margin:8px 0 16px}
+@media(max-width:390px){
+ .care-add-action .primary{min-height:46px;font-size:12px}
+}
+
+
+/* History records stay in a fixed-height, independently scrollable area */
+#historylist{
+  height:52vh;
+  min-height:280px;
+  max-height:520px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 8px;
+  border-radius:18px;
+  background:#ffffffa6;
+  border:1px solid #ffffffc9;
+  scrollbar-width:thin;
+  scrollbar-color:#c9c4d8 transparent;
+}
+#historylist::-webkit-scrollbar{width:5px}
+#historylist::-webkit-scrollbar-track{background:transparent}
+#historylist::-webkit-scrollbar-thumb{background:#c9c4d8;border-radius:10px}
+#historylist .activity:last-child{border-bottom:0}
+@media(max-width:390px){#historylist{height:50vh;min-height:250px}}
+
+
+/* Matching pastel baby-heart identity */
+.brand-mark{
+  background:linear-gradient(145deg,#fff9f7 0%,#f0e9f0 52%,#e8efe8 100%);
+  border:1px solid #fff;
+  box-shadow:0 4px 14px #9b87951c,inset 0 1px 0 #ffffff;
+  border-radius:15px;
+}
+.brand-mark svg{width:27px;height:27px;overflow:visible}
+
+
+/* Compact icon-only History actions */
+#historylist .activity:has(.icon-action){gap:9px}
+#historylist .activity .icon-action{
+ width:36px;height:36px;min-width:36px;padding:8px;
+ display:grid;place-items:center;border-radius:12px;
+ background:#f0edf4;color:#8a8298;flex:0 0 36px;
+}
+#historylist .activity .icon-action svg{
+ width:18px;height:18px;fill:none;stroke:currentColor;
+ stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+#historylist .activity .icon-action.danger{background:#f8eded;color:#b9858d}
+#historylist .activity:has(.icon-action){display:flex}
+#historylist .activity .grow{flex:1;min-width:0}
+@media(max-width:390px){
+ #historylist .activity .icon-action{width:33px;height:33px;min-width:33px;flex-basis:33px}
+}
+/* Native-feeling bottom sheet: dismiss with the grab area or close control */
+.sheet{touch-action:pan-y;will-change:transform}
+.handle{height:5px;width:42px;border-radius:999px;background:#d7cbd5;cursor:grab}
+.sheet-backdrop{touch-action:pan-y}
+/* Subtle Material-inspired organic geometry in the header background */
+.app-header{position:relative;isolation:isolate;overflow:hidden}
+.app-header:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:116px;height:116px;right:-39px;top:-48px;
+ border-radius:38% 62% 58% 42% / 42% 38% 62% 58%;
+ background:linear-gradient(145deg,#e8dce9aa,#dce9e0a8);
+ transform:rotate(18deg);
+}
+.app-header .header-topline{position:relative;z-index:1}
+main .card{position:relative;isolation:isolate;overflow:hidden}
+main .card:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:72px;height:72px;right:-27px;bottom:-30px;
+ border-radius:28% 72% 45% 55% / 55% 35% 65% 45%;
+ background:#e9e2ef66;transform:rotate(-22deg);
+}
+main .card:nth-of-type(even):after{background:#e0ebe266;border-radius:50% 35% 65% 40%}
+
+
+/* Breast-pumping KPI: compact timing details beneath today's volume */
+.pump-kpi-meta{
+ margin-top:7px;padding:7px 9px;border-radius:10px;
+ background:linear-gradient(110deg,#f6eaf0 0%,#edf1eb 100%);
+ color:#827184;font-size:10px;line-height:1.45;font-weight:600;
+ white-space:normal;
+}
+
+
+/* Home KPI refresh: separate pumping volume from the last-pumped/use-by times */
+#home .stats{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+#home .stats>.stat{
+ grid-column:auto!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ min-width:0!important;
+ min-height:104px!important;
+ padding:14px 15px!important;
+ border-radius:17px!important;
+}
+#home .stats>.kpi-feeding{background:#e7eee7!important}
+#home .stats>.kpi-pumped{background:#e5edf5!important}
+#home .stats>.kpi-diapers{background:#f5e5dc!important}
+#home .stats>.kpi-stock{background:#eee8f5!important}
+#home .stats>.kpi-pump-timing{
+ grid-column:1 / -1!important;
+ min-height:104px!important;
+ padding:14px 15px!important;
+ background:#f5efda!important;
+}
+#home .kpi-pump-timing .label{color:#8f8060!important}
+#home .pump-timing-grid{
+ display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;
+ gap:18px;flex:1;padding-top:10px;min-width:0;
+}
+#home .pump-timing-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0}
+#home .pump-timing-item span{
+ color:#95896d;font-size:9px;font-weight:800;letter-spacing:.07em;white-space:nowrap;
+}
+#home .pump-timing-item strong{
+ color:#88764f;font-size:18px;line-height:1.15;font-weight:750;
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#home .pump-timing-divider{width:1px;height:38px;background:#e0d7bd}
+@media(max-width:370px){
+ #home .stats{gap:8px!important}
+ #home .stats>.stat{padding:12px!important;min-height:98px!important}
+ #home .stats>.kpi-pump-timing{min-height:98px!important}
+ #home .pump-timing-grid{gap:12px;padding-top:8px}
+ #home .pump-timing-item span{font-size:8px}
+ #home .pump-timing-item strong{font-size:16px}
+}
+
+
+/* KOREAN SOFT-LIFE DESIGN LAYER — decorative only; keeps all app controls and data logic intact */
+:root{
+ --hanji:#fbf8f3;
+ --rosewood:#a77f78;
+ --warm-brown:#9b7655;
+ --sage-ink:#718579;
+ --lilac-ink:#897a9d;
+}
+html{background:#f7f3ef}
+body{
+ background:
+  radial-gradient(ellipse at 4% 9%,#eadfe766 0,transparent 29%),
+  radial-gradient(ellipse at 96% 27%,#dfe9df70 0,transparent 27%),
+  linear-gradient(180deg,#fffdfa 0%,#faf7f3 100%);
+}
+/* 1. Layered header wash and soft corner bloom */
+header.app-header{
+ background:
+  radial-gradient(ellipse at 100% 0%,#e7dce9a6 0,transparent 42%),
+  radial-gradient(ellipse at 0% 100%,#e2ebe2a6 0,transparent 46%),
+  linear-gradient(125deg,#faf3ef 0%,#f2f5ef 54%,#f4eff7 100%)!important;
+ border-bottom:1px solid #ebe3e4;
+ box-shadow:0 8px 24px #776b7110;
+}
+header.app-header:after{
+ content:"오늘도 사랑 가득  ♡";
+ position:absolute;right:18px;bottom:5px;
+ color:#b49aa2;font-family:Georgia,serif;font-size:8px;
+ letter-spacing:.12em;opacity:.8;pointer-events:none;
+}
+/* 2. Brand seal gains a porcelain-like inset and tiny highlight */
+.brand-mark{
+ position:relative;overflow:hidden;
+ box-shadow:0 5px 14px #8c77821a,inset 0 1px 0 #fff,inset 0 -3px 8px #e9e0e8!important;
+}
+.brand-mark:after{
+ content:"";position:absolute;inset:4px;border:1px solid #ffffffa8;
+ border-radius:11px;pointer-events:none;
+}
+/* 3. Home canvas gets a gentle paper texture and corner ornaments */
+#home{
+ background:
+  radial-gradient(ellipse at 100% 4%,#e6dced80 0,transparent 34%),
+  radial-gradient(ellipse at 0% 74%,#e1ecdf88 0,transparent 38%),
+  linear-gradient(145deg,#f1f6ef 0%,#faf8f0 57%,#f8f0ed 100%)!important;
+}
+#home:before{
+ content:"✿";right:4px;top:8px;font-size:78px;opacity:.075;
+ color:#b58e9d;filter:none;transform:rotate(14deg);
+}
+#home:after{
+ content:"별빛처럼";left:auto;right:15px;bottom:14px;
+ font-family:Georgia,serif;font-size:9px;letter-spacing:.18em;
+ color:#a99aa8;opacity:.48;transform:none;
+}
+/* 4. Baby card gets a soft ornamental seal and layered edge */
+.baby-home-card{
+ border:1px solid #fff!important;
+ box-shadow:0 10px 26px #8b788015,inset 0 0 0 4px #ffffff45!important;
+ background:
+  radial-gradient(circle at 95% 5%,#ffffffc9 0 11%,transparent 11.5%),
+  linear-gradient(118deg,#fffaf2 0%,#f8e9e5 53%,#efebf7 100%)!important;
+}
+.baby-home-card:before{
+ content:"아기 천사";position:absolute;right:15px;top:13px;
+ padding:5px 8px;border-radius:20px;background:#ffffff9c;
+ color:#aa8e99;font-size:8px;font-weight:750;letter-spacing:.08em;
+ border:1px solid #ffffffb8;
+}
+/* 5. KPI cards: inset rim, soft upper-corner bloom and tiny label emblems */
+#home .stats>.stat{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #ffffffd9!important;
+ box-shadow:0 5px 15px #756b7210,inset 0 1px 0 #ffffffd9!important;
+}
+#home .stats>.stat:before{
+ content:"";position:absolute;z-index:-1;right:-27px;top:-34px;
+ width:88px;height:88px;border-radius:38% 62% 55% 45% / 44% 38% 62% 56%;
+ background:#ffffff78;transform:rotate(24deg);pointer-events:none;
+}
+#home .stats>.stat:after{
+ content:"";position:absolute;z-index:-1;right:12px;bottom:10px;
+ width:17px;height:17px;border:1px solid #ffffff9c;
+ border-radius:50%;box-shadow:0 0 0 5px #ffffff25;pointer-events:none;
+}
+#home .stats>.stat .label{
+ display:flex;align-items:center;gap:6px;position:relative;z-index:1;
+ font-size:10px!important;letter-spacing:.09em!important;font-weight:800!important;
+}
+#home .kpi-feeding .label:before,
+#home .kpi-pumped .label:before,
+#home .kpi-diapers .label:before,
+#home .kpi-stock .label:before,
+#home .kpi-pump-timing>.label:before{
+ display:inline-grid;place-items:center;width:19px;height:19px;
+ border-radius:7px;background:#ffffffa8;font-size:12px;line-height:1;
+}
+#home .kpi-feeding .label:before{content:"♡";color:#8b9e8e}
+#home .kpi-pumped .label:before{content:"◌";color:#8196ad}
+#home .kpi-diapers .label:before{content:"✿";color:#b58b7c}
+#home .kpi-stock .label:before{content:"▤";color:#9686ad}
+#home .kpi-pump-timing>.label:before{content:"◷";color:#a18b5d}
+/* 6. KPI numerals use stable tabular alignment and a gentle baseline */
+#home .stats>.stat .value{
+ position:relative;z-index:1;font-variant-numeric:tabular-nums;
+ letter-spacing:-.045em!important;text-shadow:0 1px 0 #ffffff9c;
+}
+#home .stats>.stat .unit{position:relative;z-index:1;font-size:10px!important;letter-spacing:.025em}
+/* 7. Pump timing becomes a quiet inset ribbon */
+#home .kpi-pump-timing{
+ border-radius:18px!important;
+ background:
+  radial-gradient(circle at 100% 0%,#fff9e6 0,transparent 42%),
+  linear-gradient(110deg,#f5efdc 0%,#f1eee2 55%,#f4e9e5 100%)!important;
+}
+#home .pump-timing-grid{
+ padding:8px 11px 2px!important;border-radius:12px;
+ background:#ffffff70;border:1px solid #ffffffa8;
+}
+#home .pump-timing-item strong{letter-spacing:-.02em}
+/* 8. Section headings receive a small Korean stationery-style marker */
+#home .section-head h2,
+#history .section-head h2,
+#care .section-head h2,
+#settings .section-head h2{
+ position:relative;padding-left:13px;
+}
+#home .section-head h2:before,
+#history .section-head h2:before,
+#care .section-head h2:before,
+#settings .section-head h2:before{
+ content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;
+ border-radius:5px;background:linear-gradient(180deg,#d6b8c4,#b9cbb9);
+}
+/* 9. Quick actions become tactile porcelain buttons with subtle icon medallions */
+#home .actions{gap:10px}
+#home .actions button{
+ position:relative;overflow:hidden;border:1px solid #ffffffd9;
+ border-radius:16px;box-shadow:0 5px 13px #7c718014,inset 0 1px 0 #ffffffa8;
+}
+#home .actions button:after{
+ content:"";position:absolute;right:-16px;top:-24px;width:62px;height:62px;
+ border-radius:50%;background:#ffffff36;pointer-events:none;
+}
+#home .actions .primary{background:linear-gradient(135deg,#dce9e0,#e8eee8)!important;color:#637a6b!important}
+#home .actions .secondary{background:linear-gradient(135deg,#f4e5df,#f2eaf0)!important;color:#92777c!important}
+/* 11. Navigation active state gets a restrained flower-dot marker */
+nav[aria-label="Main navigation"]{
+ background:#fffdfbf2!important;backdrop-filter:blur(22px);
+ border-top:1px solid #eee5e6!important;
+ box-shadow:0 -8px 28px #74697512!important;
+}
+nav[aria-label="Main navigation"]>button.active{
+ background:linear-gradient(145deg,#eef3ed,#f1edf5)!important;
+ box-shadow:inset 0 0 0 1px #ffffff,0 3px 9px #756b720d;
+}
+nav[aria-label="Main navigation"]>button.active:after{
+ content:"";position:absolute;bottom:4px;width:4px;height:4px;
+ border-radius:50%;background:#b89eaa;
+}
+nav[aria-label="Main navigation"]>button{position:relative}
+/* 12. Care tabs use a soft selected gradient and inset highlight */
+.care-tabs{
+ background:#ffffff8c!important;border:1px solid #ffffffd9!important;
+ box-shadow:0 5px 15px #7469750a,inset 0 1px 0 #fff;
+}
+.care-tab.active{
+ background:linear-gradient(135deg,#fff 0%,#f2eef6 55%,#edf3ed 100%)!important;
+ box-shadow:0 3px 10px #6d627313,inset 0 0 0 1px #ffffff!important;
+ color:#758a7d!important;
+}
+/* 13. Diaper Stock: force the main count to the same warm brown on mobile and desktop */
+#stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{
+ color:#9b7655!important;
+ text-shadow:0 1px 0 #ffffffb8;
+ font-variant-numeric:tabular-nums;
+}
+/* 14. Stock overview card gains a warm cream overlay and softly framed metrics */
+#stock>.card:first-of-type{
+ position:relative;overflow:hidden;
+ background:
+  radial-gradient(circle at 100% 0%,#f2e5d8 0,transparent 38%),
+  linear-gradient(140deg,#fffaf4 0%,#f7f1e9 100%)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 8px 22px #8c76640e,inset 0 0 0 4px #ffffff70!important;
+}
+#stock>.card:first-of-type>.sub{
+ color:#9a806b!important;font-size:10px;font-weight:800;letter-spacing:.1em;
+}
+#stock .stockgrid .mini{
+ background:#ffffff82;border:1px solid #ffffffb8!important;
+ border-top:1px solid #ffffffb8!important;border-radius:13px;
+ box-shadow:0 2px 8px #927a6410;
+}
+#stock .stockgrid .mini b{color:#927153!important;font-variant-numeric:tabular-nums}
+#stock .stockgrid .mini span{color:#9a8b80!important;font-size:10px}
+/* 15. Stock action buttons use a gentle two-tone Korean stationery palette */
+#stock .actions button{
+ border:1px solid #ffffffc9;border-radius:14px;
+ box-shadow:0 4px 12px #8a756510,inset 0 1px 0 #ffffffa8;
+}
+#stock .actions .primary{background:linear-gradient(135deg,#e8d9ca,#efe5d9)!important;color:#80664f!important}
+#stock .actions .secondary{background:linear-gradient(135deg,#eee8f2,#e8eee8)!important;color:#777286!important}
+/* 16. Transactions, event lists and detail panels get gentle layered surfaces */
+#transactions,#upcoming-events,#past-events,#details-list{
+ background:linear-gradient(145deg,#ffffffd9,#faf7f5e8)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 6px 18px #7469750b,inset 0 0 0 3px #ffffff55!important;
+}
+#transactions .activity{border-bottom-color:#eee5df}
+#transactions .activity .ico{background:#f2e9e1;color:#9c816b}
+#events .event-datebox{
+ background:linear-gradient(145deg,#f0e9f6,#e9f0e9)!important;
+ border:1px solid #ffffff;color:#83758f;
+ box-shadow:0 3px 8px #7469750b;
+}
+#details .detail-row{border-bottom-color:#eee6e5}
+#details .detail-actions .copy-detail-btn{box-shadow:inset 0 1px 0 #ffffff}
+/* 17. Search and form controls feel like inset paper fields */
+.field input,.field select,.field textarea{
+ background:#fffdfc!important;border-color:#ece3e2!important;
+ box-shadow:inset 0 1px 3px #76666a08;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#c9b5c4!important;box-shadow:0 0 0 3px #e9e0eb66!important;
+}
+/* 18. Decorative separators and badges stay non-interactive and never affect layout */
+.pill{border:1px solid #ffffffd9;box-shadow:0 2px 6px #756b7209}
+.toolbar button{box-shadow:0 2px 6px #756b7208}
+.toolbar button.sel{background:linear-gradient(135deg,#e8edf4,#eee9f4)!important;border-color:#e8edf4!important}
+@media(max-width:390px){
+ header.app-header:after{right:14px;bottom:3px;font-size:7px}
+ #home .stats>.stat{border-radius:15px!important}
+ #home .stats>.stat:before{width:72px;height:72px;right:-24px;top:-28px}
+ #home .stats>.stat:after{width:13px;height:13px;right:9px;bottom:8px}
+ #home .stats>.stat .label{font-size:9px!important}
+ #stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{color:#9b7655!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .actions button{transition:transform .16s ease,box-shadow .16s ease}
+ #home .actions button:active{transform:translateY(1px) scale(.99)}
+}
+
+
+/* Vivid pastel colour pass: richer pigments, clearer text contrast, same geometry */
+:root{
+ --ink:#403641;--muted:#786f79;--line:#e8dfe3;
+}
+body{
+ background:
+  radial-gradient(ellipse at 0% 8%,#e8cddd88 0,transparent 31%),
+  radial-gradient(ellipse at 100% 24%,#cfe5d688 0,transparent 30%),
+  linear-gradient(180deg,#fffaf8 0%,#f8f5fa 100%)!important;
+}
+header.app-header{
+ background:
+  radial-gradient(ellipse at 100% 0%,#d9c6e9b8 0,transparent 43%),
+  radial-gradient(ellipse at 0% 100%,#cce3d2c2 0,transparent 48%),
+  linear-gradient(125deg,#f8e9ed 0%,#e8f1e8 53%,#eee7f7 100%)!important;
+}
+header.app-header .brand-eyebrow{color:#98717f!important}
+header.app-header h1{color:#433944!important}
+header.app-header .header-date{background:#fffaf0d9;border-color:#fff!important}
+header.app-header .header-date .sub{color:#695d68!important}
+#home{
+ background:
+  radial-gradient(ellipse at 100% 3%,#d9c9eb99 0,transparent 35%),
+  radial-gradient(ellipse at 0% 78%,#cce5d399 0,transparent 40%),
+  linear-gradient(145deg,#eaf3e9 0%,#faf2df 54%,#f7e8e8 100%)!important;
+}
+#home:before{color:#a66e91!important;opacity:.11!important}
+#home .stats>.kpi-feeding{
+ background:linear-gradient(145deg,#d9eadb 0%,#c9e2d1 100%)!important;
+}
+#home .stats>.kpi-pumped{
+ background:linear-gradient(145deg,#d8e6f6 0%,#cbdcf0 100%)!important;
+}
+#home .stats>.kpi-diapers{
+ background:linear-gradient(145deg,#f5dfd3 0%,#efcfc3 100%)!important;
+}
+#home .stats>.kpi-stock{
+ background:linear-gradient(145deg,#e8def3 0%,#d9cdec 100%)!important;
+}
+#home .stats>.kpi-feeding .label{color:#55735d!important}
+#home .stats>.kpi-pumped .label{color:#526d8c!important}
+#home .stats>.kpi-diapers .label{color:#956451!important}
+#home .stats>.kpi-stock .label{color:#75628f!important}
+#home .stats>.kpi-feeding .value{color:#466c51!important}
+#home .stats>.kpi-pumped .value{color:#4c6c91!important}
+#home .stats>.kpi-diapers .value{color:#9a604d!important}
+#home .stats>.kpi-stock .value{color:#735b91!important}
+#home .stats>.stat .unit{color:#665d68!important}
+#home .kpi-pump-timing{
+ background:linear-gradient(115deg,#f2e7c8 0%,#f0dfd4 52%,#eadfed 100%)!important;
+}
+#home .kpi-pump-timing .label{color:#80633e!important}
+#home .pump-timing-grid{background:#fffdf4a8!important;border-color:#ffffff!important}
+#home .pump-timing-item span{color:#856d50!important}
+#home .pump-timing-item strong{color:#755333!important}
+#home .section-head h2,#history .section-head h2,#care .section-head h2,#settings .section-head h2{color:#4e4350}
+#home .section-head h2:before,#history .section-head h2:before,#care .section-head h2:before,#settings .section-head h2:before{
+ background:linear-gradient(180deg,#c78da8,#83aa91)!important;
+}
+#home .actions .primary{
+ background:linear-gradient(135deg,#c8dfce,#d8eadb)!important;color:#3f634b!important;
+}
+#home .actions .secondary{
+ background:linear-gradient(135deg,#f0d4d1,#eedfeb)!important;color:#855d70!important;
+}
+#history{
+ background:linear-gradient(145deg,#e7eff8 0%,#eee8f7 100%)!important;
+}
+#care{
+ background:linear-gradient(145deg,#f7e9e2 0%,#eee8f7 52%,#e5f0e8 100%)!important;
+}
+#stock,#events,#details{color:#4a414b}
+#stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{
+ color:#89552f!important;text-shadow:0 1px 0 #fff!important;
+}
+#stock>.card:first-of-type{
+ background:
+  radial-gradient(circle at 100% 0%,#f1d8bc 0,transparent 40%),
+  linear-gradient(140deg,#fff4e6 0%,#f5e5d3 100%)!important;
+}
+#stock>.card:first-of-type>.sub{color:#805c3c!important}
+#stock .stockgrid .mini{
+ background:linear-gradient(145deg,#fffaf1,#f7ebdd)!important;
+ border-color:#f2dfca!important;
+}
+#stock .stockgrid .mini b{color:#875a36!important}
+#stock .stockgrid .mini span{color:#806f62!important}
+#stock .actions .primary{
+ background:linear-gradient(135deg,#e9c9a8,#f0d9bf)!important;color:#754c2d!important;
+}
+#stock .actions .secondary{
+ background:linear-gradient(135deg,#e5d9ef,#dce9df)!important;color:#675d78!important;
+}
+#events{background:linear-gradient(145deg,#eee5f6,#e4f0ec)!important}
+#details{background:linear-gradient(145deg,#e6f0e4,#f4e5ed)!important}
+.care-tabs{background:#fffaf4d9!important;border-color:#fff!important}
+.care-tab{color:#766b78!important}
+.care-tab.active{
+ background:linear-gradient(135deg,#fff8ee,#eee5f5)!important;
+ color:#705b83!important;
+}
+.care-panel .section-head h2{color:#514454!important}
+#transactions,#upcoming-events,#past-events,#details-list{
+ background:linear-gradient(145deg,#fffdf9,#f7f0f4)!important;
+}
+nav[aria-label="Main navigation"]{background:#fffaf7f5!important}
+nav[aria-label="Main navigation"]>button.active{
+ background:linear-gradient(145deg,#e6efe5,#eee5f2)!important;color:#526f5d!important;
+}
+.pill{background:#e7dff0!important;color:#705c87!important}
+.toolbar button.sel{background:linear-gradient(135deg,#dce8f3,#e9def0)!important;color:#5c6e8b!important}
+@media(max-width:390px){
+ #stock .stockbig,#stock #stock-current,.care-panel#stock .stockbig{color:#89552f!important}
+}
+
+
+/* Care action controls use consistent, accessible icon-only buttons */
+#events .event-actions,#details .detail-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#events .event-actions button,#details .detail-actions button{width:34px;height:34px;min-width:34px;padding:0;display:grid;place-items:center;border:1px solid #ffffffd9;border-radius:11px;background:#f0edf5;color:#7c7890;box-shadow:0 2px 6px #51455b0a;font-size:0;line-height:1}
+#events .event-actions button.danger,#details .detail-actions button:last-child{background:#f8e9e7;color:#b07878}
+#details .detail-actions .copy-detail-btn{background:#e8f0eb;color:#668271}
+#details .detail-actions .copy-detail-btn.copied{background:#dcebe2;color:#54735e}
+#events .event-actions button svg,#details .detail-actions button svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:390px){#events .event-actions,#details .detail-actions{gap:5px}#events .event-actions button,#details .detail-actions button{width:32px;height:32px;min-width:32px}}
+
+</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="header-topline">
+  <div class="brand-lockup">
+   <span class="brand-mark" aria-hidden="true">
+   <svg viewBox="0 0 32 32" role="img">
+    <path d="M16 27S4.5 20 4.5 12.8A6.4 6.4 0 0 1 16 9a6.4 6.4 0 0 1 11.5 3.8C27.5 20 16 27 16 27Z" fill="#e8cbd4" stroke="#b78f9d" stroke-width="1.15"/>
+    <path d="M22.5 3.8v5.4M19.8 6.5h5.4" stroke="#b9a6c6" stroke-width="1.35" stroke-linecap="round"/>
+    <circle cx="7" cy="24" r="1.25" fill="#c4b18d" stroke="none"/>
+   </svg>
+  </span>
+   <div class="brand-copy"><div class="brand-eyebrow">사랑해, 우리 아기 공주님 ♡</div><h1>Baby Tracker</h1></div>
+  </div>
+  <div class="header-date"><span class="date-dot"></span><span id="today" class="sub"></span></div>
+ </div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div id="baby-home-card" class="baby-home-card hidden"></div>
+ <div class="stats">
+  <div class="stat kpi-feeding"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div></div>
+  <div class="stat kpi-pumped"><div class="label">BREAST PUMPED</div><div class="value" id="s-pumped">0 <span class="unit">ml</span></div><div class="unit">pumped today</div></div>
+  <div class="stat kpi-diapers"><div class="label">DIAPER CHANGES</div><div class="value" id="s-diapers">0</div><div class="unit">changes today</div></div>
+  <div class="stat kpi-stock"><div class="label">DIAPER STOCK</div><div class="value" id="s-stock">0</div><div class="unit">available</div></div>
+  <div class="stat kpi-pump-timing">
+   <div class="label">PUMPING TIME</div>
+   <div class="pump-timing-grid">
+    <div class="pump-timing-item"><span>LAST PUMPED</span><strong id="s-last-pumped">—</strong></div>
+    <div class="pump-timing-divider" aria-hidden="true"></div>
+    <div class="pump-timing-item"><span>USE BY</span><strong id="s-pump-expires">—</strong></div>
+   </div>
+  </div>
+ </div>
+ <div class="section-head"><h2>Quick actions</h2></div>
+ <div class="actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
+</section>
+<section id="history" class="screen">
+ <div class="section-head"><h2>History</h2></div>
+ <div class="toolbar" id="datefilters"><button class="sel" data-range="today">Today</button><button data-range="yesterday">Yesterday</button><button data-range="7">Last 7 days</button><button data-range="30">Last 30 days</button><button data-range="custom">Custom</button></div>
+ <div id="customrange" class="two hidden"><div class="field"><label>From</label><input type="date" id="histfrom"></div><div class="field"><label>To</label><input type="date" id="histto"></div></div>
+ <div class="toolbar" id="typefilters"><button class="sel" data-type="all">All</button><button data-type="feeding">Feeding</button><button data-type="diaper">Diaper</button></div>
+ <div id="historylist"></div>
+</section>
+<section id="care" class="screen">
+ <div class="care-tabs" role="tablist" aria-label="Care sections">
+  <button class="care-tab active" data-care="stock" onclick="setCareTab('stock')">🧷 Diaper Stock</button>
+  <button class="care-tab" data-care="events" onclick="setCareTab('events')">🗓️ Events</button>
+  <button class="care-tab" data-care="details" onclick="setCareTab('details')">✿ Details</button>
+ </div>
+ <div id="stock" class="care-panel active">
+ <div class="section-head care-section-title"><h2>Diaper Stock</h2></div>
+ <div class="card">
+  <div class="sub">AVAILABLE DIAPERS</div><div class="stockbig" id="stock-current">0</div><div id="stock-warning"></div>
+  <div class="stockgrid"><div class="mini"><b id="stock-purchased">0</b><span>Total purchased</span></div><div class="mini"><b id="stock-used">0</b><span>Total used</span></div><div class="mini"><b id="stock-today">0</b><span>Today's usage</span></div></div>
+ </div>
+ <div class="actions"><button class="primary" onclick="openStock()">Add Stock</button><button class="secondary" onclick="openAdjust()">Adjust Stock</button></div>
+ <div class="section-head"><h2>Transactions</h2></div><div class="card" id="transactions"></div>
+</div>
+<div id="events" class="care-panel">
+ <div class="section-head care-section-title"><h2>Events</h2></div>
+ <div class="care-add-action"><button class="primary" onclick="openEvent()">＋ Create event</button></div>
+ <div class="section-head"><h2>Upcoming</h2><span class="pill" id="event-count">0 events</span></div><div class="card" id="upcoming-events"></div>
+ <div class="section-head"><h2>Past events</h2></div><div class="card" id="past-events"></div>
+</div>
+
+ <div id="details" class="care-panel">
+  <div class="section-head care-section-title"><h2>Details</h2></div>
+  <div class="care-add-action"><button class="primary" onclick="openDetail()">＋ Add detail</button></div>
+  <div class="field detail-search"><input id="detail-search" type="search" placeholder="⌕  Search your details..." oninput="renderDetails()"></div>
+  <div class="card" id="details-list"></div>
+ </div>
+</section>
+<section id="settings" class="screen">
+ <div class="section-head"><h2>Settings</h2></div>
+ <div class="card"><h3>Baby information</h3><div class="field"><label>Baby name (optional)</label><input id="babyname" placeholder="Baby's name"></div><div class="field"><label>Date of birth (optional)</label><input id="baby dob" type="date"></div><div id="babyage" class="sub"></div><button class="primary" style="width:100%" onclick="saveProfile()">Save information</button></div>
+ <div class="card"><h3>Preferences</h3><div class="field"><label>Time format</label><select id="timeformat"><option value="12h">12-hour</option><option value="24h">24-hour</option></select></div><div class="field"><label>Date format</label><select id="dateformat"><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div><div class="field"><label>Low-stock threshold</label><input id="threshold" type="number" min="0" step="1"></div><button class="primary" style="width:100%" onclick="savePrefs()">Save preferences</button></div>
+ <div class="card"><h3>Data Management</h3><div class="field"><label>Backup and restore</label><button class="secondary" style="width:100%" onclick="exportJSON()">Export JSON Backup</button></div><div class="field"><input type="file" id="importfile" accept="application/json,.json"><button class="secondary" style="width:100%;margin-top:8px" onclick="importJSON()">Import JSON Backup</button></div><hr>
+ <div class="field"><label>CSV exports</label><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('all')">Export All Records CSV</button><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('feeding')">Export Feeding CSV</button><button class="secondary" style="width:100%" onclick="exportCSV('diaper')">Export Diaper CSV</button><button class="secondary" style="width:100%;margin-top:7px" onclick="exportCSV('events')">Export Events CSV</button></div>
+ <div class="field"><label>Daily report</label><button class="secondary" style="width:100%" onclick="exportTXT()">Export Daily Summary TXT</button></div><hr><button class="secondary danger" style="width:100%" onclick="clearAll()">Clear All Data</button></div>
+ <div class="footer-note">Your records are stored in this browser on this device. LocalStorage is not encrypted and is not backed up to the cloud. Export a JSON backup regularly.</div>
+</section>
+</main>
+<nav aria-label="Main navigation">
+<button class="active" data-page="home" aria-label="Home"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19.5z"/><path d="M9 21v-7h6v7"/></svg></span><span class="navlabel">HOME</span></button>
+<button data-page="history" aria-label="History"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6"/></svg></span><span class="navlabel">HISTORY</span></button>
+<button data-page="care" aria-label="Care"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.2-7.5 10.2Z"/><path d="M8.5 12h7M12 8.5v7"/></svg></span><span class="navlabel">CARE</span></button>
+<button data-page="settings" aria-label="Settings"><span class="navico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 4l.6 2 1.8 1 2-.4 1.3 2.2-1.1 1.8v2l1.1 1.8-1.3 2.2-2-.4-1.8 1-.6 2-2 .8-2-.8-.6-2-1.8-1-2 .4-1.3-2.2 1.1-1.8v-2L4.4 8.8l1.3-2.2 2 .4 1.8-1 .6-2z"/><circle cx="12" cy="11.5" r="3"/></svg></span><span class="navlabel">SETTINGS</span></button>
+</nav>
+<div class="sheet-backdrop" id="backdrop"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="sheettitle">Add</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetbody"></div></div></div>
+<script>
+'use strict';
+/* 1. CONFIGURATION AND CONSTANTS */
+const KEY='babyTrackerData', VERSION='1.0';
+const $=id=>document.getElementById(id);
+const isoNow=()=>new Date().toISOString();
+const localDate=(d=new Date())=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({appVersion:VERSION,baby:{name:'',dateOfBirth:''},settings:{timeFormat:'12h',dateFormat:'DD/MM/YYYY',lowStockThreshold:20},feedingRecords:[],pumpRecords:[],diaperRecords:[],events:[],details:[],diaperInventory:{currentStock:0,totalPurchased:0,totalUsed:0},stockTransactions:[]});
+/* 2. GLOBAL APPLICATION STATE */
+let state,activeEdit=null,feedMode='breast',diaperMode='wet',histRange='today',histType='all',timer=null,timerStart=null;
+/* 3. LOCAL STORAGE MANAGER */
+function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return fresh();const p=JSON.parse(raw);if(!p||p.appVersion!=='1.0'||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!Array.isArray(p.stockTransactions)||!p.diaperInventory)throw Error('Invalid saved data');return {...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[],details:Array.isArray(p.details)?p.details:[],baby:{...fresh().baby,...p.baby},settings:{...fresh().settings,...p.settings},diaperInventory:{...fresh().diaperInventory,...p.diaperInventory}}}catch(e){alert('Saved data could not be read safely. Your browser data was not overwritten. Export or clear it from Settings if needed.');return fresh()}}
+function save(){try{const s=JSON.stringify(state);localStorage.setItem(KEY,s)}catch(e){alert('Could not save. Browser storage may be full. Export a backup and free storage space.');throw e}}
+/* 4. DATE AND TIME UTILITIES */
+function fmtDate(v){if(!v)return '';let [y,m,d]=v.slice(0,10).split('-');return state.settings.dateFormat==='MM/DD/YYYY'?`${m}/${d}/${y}`:state.settings.dateFormat==='YYYY-MM-DD'?`${y}-${m}-${d}`:`${d}/${m}/${y}`}
+function fmtTime(v){if(!v)return '';let d=new Date(v);return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:state.settings.timeFormat==='12h'})}
+function dateTime(date,time){return new Date(`${date}T${time||'00:00'}`).toISOString()}
+function todayRecords(arr){return arr.filter(x=>x.date===localDate())}
+function parseLocal(v){return new Date(v)}
+function ageText(dob){if(!dob)return '';let a=new Date(dob),n=new Date();if(a>n)return '';let months=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())months--;return months<12?`${months} month${months===1?'':'s'} old`:`${Math.floor(months/12)} year${Math.floor(months/12)===1?'':'s'}${months%12?` ${months%12} mo`:''} old`}
+/* 5. NAVIGATION */
+function navigate(page){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='care')setCareTab(activeCareTab,false);render()}
+let activeCareTab='stock';
+function setCareTab(tab,doRender=true){activeCareTab=tab;document.querySelectorAll('.care-panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.care-tab').forEach(x=>x.classList.toggle('active',x.dataset.care===tab));if(doRender){if(tab==='stock')renderStock();else if(tab==='events')renderEvents();else renderDetails()}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+/* 6. DASHBOARD */
+function allActivities(){return [...state.feedingRecords.map(r=>({...r,kind:'feeding',when:r.type==='breast'?r.startAt:r.at})),...state.pumpRecords.map(r=>({...r,kind:'pump',when:r.at})),...state.diaperRecords.map(r=>({...r,kind:'diaper',when:r.at}))].sort((a,b)=>new Date(b.when)-new Date(a.when))}
+function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula':'Breast milk'} · ${r.consumed} ml consumed`:`${r.breast} breast`}
+function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
+function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action icon-action" aria-label="Edit record" title="Edit" onclick="editRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.6 8.6l-3.2-3.2L4 16.8Z"/><path d="m13.9 6.1 3.2 3.2M4 20h16"/></svg></button><button class="small-action icon-action danger" aria-label="Delete record" title="Delete" onclick="deleteRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></button>`:''}</div>`}
+function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
+function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
+/* 7. FEEDING TRACKER */
+function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
+function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
+function renderFeedFields(r){let d=r?.date||localDate(),at=r?.at||isoNow(),t=new Date(at),time=`${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;if(feedMode==='breast'){$('feedfields').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="fdate" type="date" value="${d}"></div><div class="field"><label>Breast used</label><select id="fbreast"><option ${r?.breast==='Left'?'selected':''}>Left</option><option ${r?.breast==='Right'?'selected':''}>Right</option><option ${r?.breast==='Both'?'selected':''}>Both</option></select></div></div><div class="field"><label>Start time</label><input id="fstart" type="time" value="${r?.startTime||time}"></div><div class="sub">Only the start time is needed. Add the session when feeding begins.</div><div class="field"><label>Notes (optional)</label><textarea id="fnotes">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%;margin-top:14px" onclick="saveFeeding()">Save Feeding</button>`;}else if(feedMode==='pump'){$('feedfields').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="fdate" type="date" value="${d}"></div><div class="field"><label>Pumping time</label><input id="ptime" type="time" value="${time}"></div></div><div class="two"><div class="field"><label>End time (optional)</label><input id="pend" type="time" value="${r?.endTime||''}"></div><div class="field"><label>Amount pumped (ml)</label><input id="pamount" type="number" min="0" step="1" value="${r?.amount??''}"></div></div><div class="field"><label>Breast side</label><select id="pside"><option ${r?.side==='Left'?'selected':''}>Left</option><option ${r?.side==='Right'?'selected':''}>Right</option><option ${r?.side==='Both'?'selected':''}>Both</option></select></div></div><div class="notice" id="pumpstorage">Breast milk storage reminder: use within 4 hours of pumping. Use-by time: ${fmtTime(r?.useBy||new Date(new Date(at).getTime()+4*60*60*1000).toISOString())}.</div><div class="field"><label>Notes (optional)</label><textarea id="fnotes">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%" onclick="saveFeeding()">Save Pump Record</button>`;$('ptime').addEventListener('change',updatePumpDeadline);$('fdate').addEventListener('change',updatePumpDeadline)}else{$('feedfields').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="fdate" type="date" value="${d}"></div><div class="field"><label>Time</label><input id="ftime" type="time" value="${time}"></div></div><div class="field"><label>Milk type</label><select id="fmilk"><option value="breast milk" ${r?.milkType==='breast milk'?'selected':''}>Breast milk</option><option value="formula" ${r?.milkType==='formula'?'selected':''}>Formula</option></select></div><div class="two"><div class="field"><label>Quantity offered (ml)</label><input id="foffer" type="number" min="0" step="1" value="${r?.offered??''}"></div><div class="field"><label>Quantity consumed (ml)</label><input id="fconsume" type="number" min="0" step="1" value="${r?.consumed??''}"></div></div><div class="field"><label>Notes (optional)</label><textarea id="fnotes">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%" onclick="saveFeeding()">Save Feeding</button>`}}
+function updatePumpDeadline(){if(!$('ptime')||!$('fdate'))return;let at=dateTime($('fdate').value,$('ptime').value),deadline=new Date(new Date(at).getTime()+4*60*60*1000);$('pumpstorage').textContent=`Breast milk storage reminder: use within 4 hours of pumping. Use-by time: ${fmtTime(deadline.toISOString())}.`}
+function updateDuration(){let a=$('fstart').value,b=$('fend').value;if(!a||!b)return;let x=new Date(`2000-01-01T${a}`),y=new Date(`2000-01-01T${b}`);if(y<x)y.setDate(y.getDate()+1);$('durationpreview').textContent=`Duration: ${Math.round((y-x)/60000)} min`}
+function saveFeeding(){let d=$('fdate').value;if(!d)return alert('Choose a date.');let r={id:activeEdit||uid(),date:d,notes:$('fnotes').value.trim()};if(feedMode==='breast'){let s=$('fstart').value;if(!s)return alert('Enter the feeding start time.');let start=new Date(`${d}T${s}`);Object.assign(r,{type:'breast',breast:$('fbreast').value,startTime:s,endTime:'',startAt:start.toISOString(),endAt:'',duration:null,at:start.toISOString()})}else if(feedMode==='pump'){let amount=Number($('pamount').value);if($('pamount').value===''||!Number.isFinite(amount)||amount<0)return alert('Enter a valid non-negative pumped quantity.');let at=dateTime(d,$('ptime').value),useBy=new Date(new Date(at).getTime()+4*60*60*1000).toISOString();let endTime=$('pend')?.value||'',endAt=endTime?dateTime(d,endTime):'';let pumpRecord={id:activeEdit||uid(),date:d,at,amount,side:$('pside').value,endTime,endAt,useBy,notes:$('fnotes').value.trim()};let i=state.pumpRecords.findIndex(x=>x.id===pumpRecord.id);if(i>=0)state.pumpRecords[i]=pumpRecord;else state.pumpRecords.push(pumpRecord);save();closeSheet();render();return}else{let offered=Number($('foffer').value),consumed=Number($('fconsume').value);if($('foffer').value===''||$('fconsume').value===''||!Number.isFinite(offered)||!Number.isFinite(consumed)||offered<0||consumed<0||consumed>offered)return alert('Enter valid quantities. Consumed cannot exceed offered.');let at=dateTime(d,$('ftime').value);Object.assign(r,{type:'bottle',date:d,at,milkType:$('fmilk').value,offered,consumed})}let i=state.feedingRecords.findIndex(x=>x.id===r.id);if(i>=0)state.feedingRecords[i]=r;else state.feedingRecords.push(r);save();closeSheet();render()}
+ /* 8. DIAPER TRACKER */
+function openDiaper(id=null){activeEdit=id;let r=id?state.diaperRecords.find(x=>x.id===id):null;diaperMode=r?.type||'wet';$('sheettitle').textContent=r?'Edit diaper change':'Add diaper change';$('sheetbody').innerHTML=`<div class="segment" id="diapersegments">${[['wet','Wet'],['dirty','Dirty'],['both','Both'],['dry','Dry']].map(([v,l])=>`<button class="${diaperMode===v?'sel':''}" onclick="setDiaperMode('${v}')">${l}</button>`).join('')}</div><div id="diaperfields"></div>`;renderDiaperFields(r);showSheet()}
+function setDiaperMode(m){diaperMode=m;document.querySelectorAll('#diapersegments button').forEach((b,i)=>b.classList.toggle('sel',['wet','dirty','both','dry'][i]===m));renderDiaperFields(null)}
+function renderDiaperFields(r){let d=r?.date||localDate(),t=r?.at?new Date(r.at):new Date(),tm=`${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;let urine=['wet','both'].includes(diaperMode),stool=['dirty','both'].includes(diaperMode);$('diaperfields').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="ddate" type="date" value="${d}"></div><div class="field"><label>Time</label><input id="dtime" type="time" value="${tm}"></div></div>${urine?`<h3>Urine details</h3><div class="two"><div class="field"><label>Quantity</label><select id="uqty"><option>Small</option><option ${r?.urineQty==='Medium'?'selected':''}>Medium</option><option ${r?.urineQty==='Large'?'selected':''}>Large</option></select></div><div class="field"><label>Color (optional)</label><select id="ucolor"><option value="">Not specified</option>${['Pale yellow','Yellow','Dark yellow','Other'].map(x=>`<option ${r?.urineColor===x?'selected':''}>${x}</option>`).join('')}</select></div></div>`:''}${stool?`<h3>Stool details</h3><div class="two"><div class="field"><label>Quantity</label><select id="sqty"><option>Small</option><option ${r?.stoolQty==='Medium'?'selected':''}>Medium</option><option ${r?.stoolQty==='Large'?'selected':''}>Large</option></select></div><div class="field"><label>Consistency</label><select id="scons">${['Watery','Soft','Mushy','Formed','Hard'].map(x=>`<option ${r?.consistency===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="field"><label>Color (optional)</label><input id="scolor" value="${esc(r?.stoolColor||'')}" placeholder="Enter color"></div>`:''}<div class="field"><label>Rash observed?</label><select id="rash"><option value="no">No</option><option value="yes" ${r?.rash?'selected':''}>Yes</option></select></div><div class="field"><label>Notes (optional)</label><textarea id="dnotes">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%" onclick="saveDiaper()">Save Diaper Change</button>`}
+function addTransaction(type,qty,details={},ref=null){let tx={id:uid(),type,qty,at:isoNow(),ref,...details};state.stockTransactions.push(tx);return tx}
+function saveDiaper(){let d=$('ddate').value;if(!d)return alert('Choose a date.');let old=activeEdit?state.diaperRecords.find(x=>x.id===activeEdit):null;let at=dateTime(d,$('dtime').value),r={id:activeEdit||uid(),date:d,at,type:diaperMode,rash:$('rash').value==='yes',notes:$('dnotes').value.trim(),deductionTxId:old?.deductionTxId||null};if(['wet','both'].includes(diaperMode)){r.urineQty=$('uqty').value;r.urineColor=$('ucolor').value}if(['dirty','both'].includes(diaperMode)){r.stoolQty=$('sqty').value;r.consistency=$('scons').value;r.stoolColor=$('scolor').value.trim()}if(!old&&state.diaperInventory.currentStock>0){let tx=addTransaction('used',-1,{description:'Diaper used'},r.id);r.deductionTxId=tx.id;state.diaperInventory.currentStock--;state.diaperInventory.totalUsed++}else if(!old){alert('Out of stock: record saved without a stock deduction. Adding stock later will not deduct for this record.')}let i=state.diaperRecords.findIndex(x=>x.id===r.id);if(i>=0)state.diaperRecords[i]=r;else state.diaperRecords.push(r);save();closeSheet();render()}
+/* 9. DIAPER INVENTORY */
+function openStock(){ $('sheettitle').textContent='Add diaper stock';$('sheetbody').innerHTML=`<div class="field"><label>Quantity purchased</label><input id="pqty" type="number" min="1" step="1"></div><div class="field"><label>Purchase date</label><input id="pdate" type="date" value="${localDate()}"></div><div class="field"><label>Brand name (optional)</label><input id="pbrand"></div><div class="field"><label>Pack price (optional)</label><input id="pprice" type="number" min="0" step=".01"></div><div class="field"><label>Notes (optional)</label><textarea id="pnotes"></textarea></div><button class="primary" style="width:100%" onclick="saveStock()">Save purchase</button>`;showSheet()}
+function saveStock(){let q=Number($('pqty').value);if(!Number.isInteger(q)||q<=0)return alert('Enter a positive whole number.');let d=$('pdate').value;if(!d)return alert('Choose a purchase date.');state.diaperInventory.currentStock+=q;state.diaperInventory.totalPurchased+=q;addTransaction('purchase',q,{description:'Purchase',date:d,brand:$('pbrand').value.trim(),price:$('pprice').value,notes:$('pnotes').value.trim()});save();closeSheet();render()}
+function openAdjust(){$('sheettitle').textContent='Adjust stock';$('sheetbody').innerHTML=`<div class="segment"><button class="sel" id="adjadd" onclick="adjMode('add')">Add quantity</button><button id="adjremove" onclick="adjMode('remove')">Remove quantity</button></div><input type="hidden" id="adjmode" value="add"><div class="field"><label>Quantity</label><input id="adjqty" type="number" min="1" step="1"></div><div class="field"><label>Reason</label><select id="adjreason"><option>Stock correction</option><option>Damaged diapers</option><option>Wastage</option><option>Other</option></select></div><button class="primary" style="width:100%" onclick="saveAdjust()">Save adjustment</button>`;showSheet()}
+function adjMode(m){$('adjmode').value=m;$('adjadd').classList.toggle('sel',m==='add');$('adjremove').classList.toggle('sel',m==='remove')}
+function saveAdjust(){let q=Number($('adjqty').value),m=$('adjmode').value;if(!Number.isInteger(q)||q<=0)return alert('Enter a positive whole number.');if(m==='remove'&&q>state.diaperInventory.currentStock)return alert('Adjustment cannot make stock negative.');let delta=m==='add'?q:-q;state.diaperInventory.currentStock+=delta;if(delta<0)state.diaperInventory.totalUsed+=q;addTransaction('adjustment',delta,{description:$('adjreason').value});save();closeSheet();render()}
+function renderStock(){let inv=state.diaperInventory,used=todayRecords(state.diaperRecords).length;$('stock-current').textContent=inv.currentStock;$('stock-purchased').textContent=inv.totalPurchased;$('stock-used').textContent=inv.totalUsed;$('stock-today').textContent=used;$('stock-warning').innerHTML=inv.currentStock<=state.settings.lowStockThreshold?`<div class="notice">Low stock · ${inv.currentStock} diapers remaining</div>`:'';let tx=[...state.stockTransactions].sort((a,b)=>new Date(b.at)-new Date(a.at));$('transactions').innerHTML=tx.length?tx.map(x=>`<div class="activity"><div class="grow"><div class="activity-title">${esc(x.description||x.type)}</div><div class="activity-time">${fmtDate(x.date||localDate(new Date(x.at)))} · ${fmtTime(x.at)}</div></div><b style="color:${x.qty<0?'var(--red)':'var(--green)'}">${x.qty>0?'+':''}${x.qty}</b></div>`).join(''):'<div class="empty">No stock transactions yet</div>'}
+/* 10. HISTORY */
+$('datefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-range]');if(!b)return;histRange=b.dataset.range;document.querySelectorAll('#datefilters button').forEach(x=>x.classList.toggle('sel',x===b));$('customrange').classList.toggle('hidden',histRange!=='custom');renderHistory()});
+$('typefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-type]');if(!b)return;histType=b.dataset.type;document.querySelectorAll('#typefilters button').forEach(x=>x.classList.toggle('sel',x===b));renderHistory()});
+['histfrom','histto'].forEach(id=>$(id).addEventListener('change',renderHistory));
+function renderHistory(){let arr=allActivities();let now=new Date(),start=null,end=new Date();if(histRange==='today')start=localDate();else if(histRange==='yesterday'){let y=new Date();y.setDate(y.getDate()-1);start=localDate(y);end=new Date(y);end.setHours(23,59,59)}else if(histRange==='7'||histRange==='30'){let x=new Date();x.setDate(x.getDate()-(Number(histRange)-1));start=localDate(x)}else if(histRange==='custom'){start=$('histfrom').value||'0000-01-01';end=new Date(($('histto').value||'9999-12-31')+'T23:59:59')}arr=arr.filter(a=>(histType==='all'||(histType==='feeding'&&(a.kind==='feeding'||a.kind==='pump'))||a.kind===histType)&& (histRange==='yesterday'?a.date===start:(a.date>=start&&new Date(a.when)<=end)));$('historylist').innerHTML=arr.length?arr.map(a=>activityHTML(a,true)).join(''):'<div class="empty">No records for this period</div>'}
+function editRecord(kind,id){if(kind==='feeding')openFeeding(id);else if(kind==='pump')openPump(id);else openDiaper(id)}
+function openPump(id){let r=state.pumpRecords.find(x=>x.id===id);if(!r)return;activeEdit=id;feedMode='pump';$('sheettitle').textContent='Edit pump record';let dt=new Date(r.at),tm=`${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;$('sheetbody').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="fdate" type="date" value="${r.date}"></div><div class="field"><label>Pumping time</label><input id="ptime" type="time" value="${tm}"></div></div><div class="two"><div class="field"><label>End time (optional)</label><input id="pend" type="time" value="${r.endTime||''}"></div><div class="field"><label>Amount pumped (ml)</label><input id="pamount" type="number" min="0" step="1" value="${r.amount}"></div></div><div class="field"><label>Breast side</label><select id="pside"><option ${r.side==='Left'?'selected':''}>Left</option><option ${r.side==='Right'?'selected':''}>Right</option><option ${r.side==='Both'?'selected':''}>Both</option></select></div></div><div class="notice" id="pumpstorage"></div><div class="field"><label>Notes (optional)</label><textarea id="fnotes">${esc(r.notes||'')}</textarea></div><button class="primary" style="width:100%" onclick="saveFeeding()">Save Pump Record</button>`;$('ptime').addEventListener('change',updatePumpDeadline);$('fdate').addEventListener('change',updatePumpDeadline);updatePumpDeadline();showSheet()}
+function deleteRecord(kind,id){if(!confirm('Delete this record? This cannot be undone.'))return;if(kind==='feeding')state.feedingRecords=state.feedingRecords.filter(x=>x.id!==id);else if(kind==='pump')state.pumpRecords=state.pumpRecords.filter(x=>x.id!==id);else{let r=state.diaperRecords.find(x=>x.id===id);if(r?.deductionTxId){let tx=state.stockTransactions.find(x=>x.id===r.deductionTxId);if(tx){state.diaperInventory.currentStock+=1;state.diaperInventory.totalUsed=Math.max(0,state.diaperInventory.totalUsed-1);state.stockTransactions=state.stockTransactions.filter(x=>x.id!==tx.id)}}state.diaperRecords=state.diaperRecords.filter(x=>x.id!==id)}save();render()}
+/* 11. SETTINGS */
+function saveProfile(){state.baby.name=$('babyname').value.trim();state.baby.dateOfBirth=$('baby dob').value;save();render();alert('Baby information saved.')}
+function savePrefs(){let t=Number($('threshold').value);if(!Number.isInteger(t)||t<0)return alert('Enter a valid non-negative threshold.');state.settings.timeFormat=$('timeformat').value;state.settings.dateFormat=$('dateformat').value;state.settings.lowStockThreshold=t;save();render();alert('Preferences saved.')}
+/* 12. EXPORT AND IMPORT */
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function stamp(){return localDate()}
+function exportJSON(){download(`baby-tracker-backup-${stamp()}.json`,JSON.stringify({...state,exportedAt:isoNow()},null,2),'application/json')}
+function csvCell(v){let s=String(v??'');return `"${s.replace(/"/g,'""')}"`}
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
+function exportCSV(which){let rows=[];if(which==='events'){rows=[['Event ID','Type','Title','Date','Time','Notes'],...state.events.map(e=>[e.id,e.type,e.title,e.date,e.time,e.notes])];download(`baby-tracker-events-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8');return}if(which!=='diaper')rows.push(['Record ID','Type','Date','Start/Time','End','Duration (min)','Breast','Milk type','Offered (ml)','Consumed (ml)','Pumped (ml)','Side','Use by','Notes'],...state.feedingRecords.map(r=>[r.id,r.type,r.date,r.startTime||r.at,r.endTime||'',r.duration||'',r.breast||'',r.milkType||'',r.offered??'',r.consumed??'','','','',r.notes]),...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]));if(which==='diaper')rows=[['Record ID','Type','Date','Time','Urine quantity','Urine color','Stool quantity','Consistency','Stool color','Rash','Notes'],...state.diaperRecords.map(r=>[r.id,r.type,r.date,r.at,r.urineQty,r.urineColor,r.stoolQty,r.consistency,r.stoolColor,r.rash?'Yes':'No',r.notes])];else if(which==='all')rows.push(...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]),...state.diaperRecords.map(r=>[r.id,'diaper',r.date,r.at,'','','','','','',`${r.type}; ${r.notes||''}`]));download(`baby-tracker-${which==='all'?'all-records':which}-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8')}
+function exportTXT(){let d=localDate(),f=todayRecords(state.feedingRecords),pr=todayRecords(state.pumpRecords),di=todayRecords(state.diaperRecords),b=f.filter(x=>x.type==='breast').length,bo=f.filter(x=>x.type==='bottle'),milk=bo.reduce((n,x)=>n+Number(x.consumed||0),0),pumped=pr.reduce((n,x)=>n+Number(x.amount||0),0),count=t=>di.filter(x=>x.type===t).length;let lines=['BABY TRACKER','DAILY SUMMARY','',`Date: ${fmtDate(d)}`,'','FEEDING',`Total sessions: ${f.length}`,`Breastfeeding: ${b}`,`Bottle feeding: ${bo.length}`,`Bottle milk consumed: ${milk} ml`,`Breast milk pumped: ${pumped} ml`,'','DIAPERS',`Total changes: ${di.length}`,`Wet only: ${count('wet')}`,`Dirty only: ${count('dirty')}`,`Both: ${count('both')}`,`Dry: ${count('dry')}`,'','DIAPER STOCK',`Remaining: ${state.diaperInventory.currentStock}`,'','EVENTS',...state.events.filter(x=>x.date===d).map(x=>`${x.time||'Time not set'} - ${x.type==='Other'?x.title:[x.type,x.title].filter(Boolean).join(' · ')}`),'','RECENT ACTIVITIES',...allActivities().filter(x=>x.date===d).slice(0,10).map(x=>`${fmtTime(x.when)} - ${x.kind==='pump'?`Breast pumped - ${x.amount} ml (${x.side})`:x.kind==='feeding'?(x.type==='bottle'?`Bottle feeding - ${x.consumed} ml`:`Breastfeeding - ${x.breast}`):diaperDesc(x)}`)];download(`baby-tracker-daily-summary-${d}.txt`,lines.join('\n'),'text/plain;charset=utf-8')}
+function importJSON(){let file=$('importfile').files[0];if(!file)return alert('Choose a JSON backup file first.');let reader=new FileReader();reader.onload=()=>{try{let p=JSON.parse(reader.result);if(p.appVersion!==VERSION||!p.baby||!p.settings||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!p.diaperInventory||!Array.isArray(p.stockTransactions)||(p.pumpRecords!==undefined&&!Array.isArray(p.pumpRecords)))throw Error('Unsupported or incomplete backup');if(!confirm('Replace all current Baby Tracker data with this backup?'))return;let candidate={...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[]};if(candidate.events.some(x=>!x.id||!x.type||!x.date||!EVENT_TYPES.includes(x.type)||(x.type==='Other'&&!x.title)))throw Error('Invalid events');if(candidate.pumpRecords.some(x=>!x.id||!x.date||!x.at||!Number.isFinite(Number(x.amount))||Number(x.amount)<0||!['Left','Right','Both'].includes(x.side)))throw Error('Invalid pump records');if(candidate.feedingRecords.some(x=>!x.id||!x.date||!['breast','bottle'].includes(x.type))||candidate.diaperRecords.some(x=>!x.id||!x.date||!['wet','dirty','both','dry'].includes(x.type))||!Number.isFinite(candidate.diaperInventory.currentStock)||candidate.diaperInventory.currentStock<0)throw Error('Invalid records');let previous=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(candidate));state=candidate;render();alert('Backup restored.')}catch(e){if(previous===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previous);throw e}}catch(e){alert('Import failed: '+e.message+'. Existing data was not changed.')}};reader.readAsText(file)}
+function clearAll(){if(!confirm('Clear ALL Baby Tracker data from this browser? Export a backup first if needed.'))return;if(!confirm('This permanently deletes all feeding, diaper, stock, and event records. Continue?'))return;state=fresh();save();render();alert('All data cleared.')}
+/* 13. MODAL AND BOTTOM SHEET HELPERS */
+function showSheet(){$('backdrop').classList.add('show');document.body.style.overflow='hidden'}
+function closeSheet(){$('backdrop').classList.remove('show');document.body.style.overflow='';activeEdit=null;if(timer){clearInterval(timer);timer=null}timerStart=null}
+// Swipe down from the sheet handle/header to dismiss, like a native Android bottom sheet.
+(()=>{
+ const sheet=document.querySelector('.sheet');
+ let startY=0,tracking=false;
+ sheet.addEventListener('touchstart',e=>{
+  const t=e.target;
+  tracking=!!t.closest('.handle,.sheet-head') && sheet.scrollTop<=0;
+  startY=tracking?e.touches[0].clientY:0;
+ },{passive:true});
+ sheet.addEventListener('touchend',e=>{
+  if(!tracking)return;
+  const distance=e.changedTouches[0].clientY-startY;
+  if(distance>85 && sheet.scrollTop<=0)closeSheet();
+  tracking=false;
+ },{passive:true});
+ sheet.addEventListener('touchcancel',()=>{tracking=false},{passive:true});
+})();
+/* 14. FORM VALIDATION is handled at each save boundary above. */
+/* 15. APPLICATION INITIALIZATION */
+/* FAMILY EVENTS */
+const EVENT_TYPES=["Mother's doctor visit","Baby's doctor visit","Baby vaccination","Mother's vaccination","Other"];
+function openEvent(id=null){activeEdit=id;let r=id?state.events.find(x=>x.id===id):null;$('sheettitle').textContent=r?'Edit event':'Create event';$('sheetbody').innerHTML=`<div class="field"><label>Event type</label><select id="eventtype" onchange="syncEventOther()">${EVENT_TYPES.map(x=>`<option ${r?.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field ${r?.type==='Other'?'':'hidden'}" id="eventotherwrap"><label>Event name</label><input id="eventother" maxlength="80" value="${esc(r?.title||'')}" placeholder="e.g. Family check-up"></div><div class="field"><label>Title / details (optional)</label><input id="eventtitle" maxlength="100" value="${esc(r?.type==='Other'?'':r?.title||'')}" placeholder="e.g. 6-week check-up"></div><div class="two"><div class="field"><label>Date</label><input id="eventdate" type="date" value="${r?.date||localDate()}" required></div><div class="field"><label>Time (optional)</label><input id="eventtime" type="time" value="${r?.time||''}"></div></div><div class="field"><label>Notes (optional)</label><textarea id="eventnotes" maxlength="1000" placeholder="Clinic, doctor, things to bring...">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%;margin-top:8px" onclick="saveEvent()">${r?'Save changes':'Save event'}</button>`;showSheet()}
+function syncEventOther(){let other=$('eventtype').value==='Other';$('eventotherwrap').classList.toggle('hidden',!other);}
+function saveEvent(){let type=$('eventtype').value,date=$('eventdate').value,time=$('eventtime').value;if(!date)return alert('Choose an event date.');let title=type==='Other'?$('eventother').value.trim():$('eventtitle').value.trim();if(type==='Other'&&!title)return alert('Enter an event name.');let r={id:activeEdit||uid(),type,title,date,time,notes:$('eventnotes').value.trim(),createdAt:state.events.find(x=>x.id===activeEdit)?.createdAt||isoNow()};let i=state.events.findIndex(x=>x.id===r.id);if(i>=0)state.events[i]=r;else state.events.push(r);save();closeSheet();renderEvents();}
+function eventDateObj(e){return new Date(`${e.date}T${e.time||'23:59'}`)}
+function eventRow(e){let d=new Date(`${e.date}T00:00:00`),past=eventDateObj(e)<new Date(),title=e.type==='Other'?e.title:[e.type,e.title].filter(Boolean).join(' · ');return `<div class="event-row"><div class="event-datebox"><b>${d.getDate()}</b><span>${d.toLocaleDateString([], {month:'short'})}</span></div><div class="grow"><div class="event-title">${esc(title)}</div><div class="event-meta">${fmtDate(e.date)}${e.time?' · '+fmtTime(dateTime(e.date,e.time)):''}</div>${e.notes?`<div class="event-meta">${esc(e.notes)}</div>`:''}<span class="event-kind">${esc(e.type)}</span></div><div class="event-actions"><button type="button" onclick="openEvent('${e.id}')" aria-label="Edit event" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button type="button" class="danger" onclick="deleteEvent('${e.id}')" aria-label="Delete event" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></div>`}
+function renderEvents(){let now=new Date(),sorted=[...state.events].sort((a,b)=>eventDateObj(a)-eventDateObj(b)),up=sorted.filter(e=>eventDateObj(e)>=now),past=sorted.filter(e=>eventDateObj(e)<now).reverse();$('event-count').textContent=`${up.length} upcoming`;$('upcoming-events').innerHTML=up.length?up.map(eventRow).join(''):'<div class="empty">No upcoming events yet. Tap “Create event” to add one ♡</div>';$('past-events').innerHTML=past.length?past.map(eventRow).join(''):'<div class="empty">Your past events will appear here</div>'}
+function deleteEvent(id){if(!confirm('Delete this event?'))return;state.events=state.events.filter(x=>x.id!==id);save();renderEvents()}
+
+/* 12. FAMILY DETAILS */
+function openDetail(id=null){
+ let r=id?state.details.find(x=>x.id===id):null;activeEdit=id;
+ $('sheettitle').textContent=r?'Edit detail':'Add detail';
+ $('sheetbody').innerHTML=`<div class="field"><label>Key</label><input id="detailkey" maxlength="80" value="${esc(r?.key||'')}" placeholder="e.g. COS"></div><div class="field"><label>Value</label><input id="detailvalue" maxlength="300" value="${esc(r?.value||'')}" placeholder="e.g. MOS"></div><button class="primary" style="width:100%;margin-top:10px" onclick="saveDetail()">${r?'Save changes':'Save detail'}</button>`;
+ showSheet();
+}
+function saveDetail(){
+ let key=$('detailkey').value.trim(),value=$('detailvalue').value.trim();
+ if(!key||!value)return alert('Please enter both a key and a value.');
+ let r={id:activeEdit||uid(),key,value,updatedAt:isoNow()};
+ let i=state.details.findIndex(x=>x.id===r.id);
+ if(i>=0)state.details[i]=r;else state.details.unshift(r);
+ save();closeSheet();renderDetails();
+}
+function renderDetails(){
+ let q=($('detail-search')?.value||'').trim().toLowerCase();
+ let arr=[...state.details].filter(x=>`${x.key} ${x.value}`.toLowerCase().includes(q)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+ $('details-list').innerHTML=arr.length?arr.map(x=>`<div class="detail-row"><div class="detail-copy"><div class="detail-key">${esc(x.key)}</div><div class="detail-value">${esc(x.value)}</div></div><div class="detail-actions"><button type="button" class="copy-detail-btn" onclick="copyDetailValue('${x.id}',this)" aria-label="Copy value" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button type="button" onclick="openDetail('${x.id}')" aria-label="Edit detail" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button type="button" onclick="deleteDetail('${x.id}')" aria-label="Delete detail" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></div>`).join(''):`<div class="empty">${q?'No matching details found':'No details yet. Tap “Add detail” to save your first key and value ♡'}</div>`;
+}
+async function copyDetailValue(id,button){
+ let r=state.details.find(x=>x.id===id);if(!r)return;
+ let copied=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(r.value));copied=true;}}
+ catch(e){}
+ if(!copied){let ta=document.createElement('textarea');ta.value=String(r.value);ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{copied=document.execCommand('copy')}catch(e){}ta.remove();}
+ if(button){let old=button.innerHTML;button.innerHTML=copied?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3h.01"/><circle cx="12" cy="12" r="9"/></svg>';button.classList.toggle('copied',copied);button.title=copied?'Copied':'Copy';setTimeout(()=>{if(button.isConnected){button.innerHTML=old;button.classList.remove('copied');button.title='Copy'}},1400);}
+}
+function deleteDetail(id){if(!confirm('Delete this detail?'))return;state.details=state.details.filter(x=>x.id!==id);save();renderDetails()}
+
+function renderSettings(){$('babyname').value=state.baby.name||'';$('baby dob').value=state.baby.dateOfBirth||'';$('babyage').textContent=ageText(state.baby.dateOfBirth);$('timeformat').value=state.settings.timeFormat;$('dateformat').value=state.settings.dateFormat;$('threshold').value=state.settings.lowStockThreshold}
+function render(){let n=new Date();$('today').textContent=n.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short',year:'numeric'});renderHome();renderHistory();renderStock();renderEvents();renderSettings();if(activeCareTab==='details')renderDetails()}
+state=loadState();render();
+</script>
+</body></html>

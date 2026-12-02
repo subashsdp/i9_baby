@@ -814,6 +814,102 @@ nav[aria-label="Main navigation"]>button.active{
 #events .event-actions button svg,#details .detail-actions button svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:390px){#events .event-actions,#details .detail-actions{gap:5px}#events .event-actions button,#details .detail-actions button{width:32px;height:32px;min-width:32px}}
 
+
+/* Pumping Time KPI: use the full two-column width with balanced key/value panels */
+#home .stats>.kpi-pump-timing{
+  min-height:116px!important;
+  padding:13px 15px!important;
+  border:1px solid #ffffffd9!important;
+  border-radius:19px!important;
+  background:
+    radial-gradient(circle at 96% 0%,#fff9e8 0,transparent 38%),
+    linear-gradient(118deg,#f3e7c8 0%,#f0dfd5 53%,#eae0f0 100%)!important;
+  box-shadow:0 5px 18px #51455b08!important;
+  position:relative;
+  overflow:hidden;
+}
+#home .kpi-pump-timing>.label{
+  display:flex;align-items:center;gap:7px;
+  margin:0!important;
+  color:#80633e!important;
+  font-size:10px!important;font-weight:850!important;
+  letter-spacing:.11em!important;
+}
+#home .kpi-pump-timing>.label:before{
+  content:"◷";display:inline-grid;place-items:center;
+  width:20px;height:20px;border-radius:7px;
+  background:#ffffffbd;color:#a18b5d;font-size:13px;
+}
+#home .pump-timing-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  flex:1!important;
+  min-height:65px;
+  padding:8px 9px 7px!important;
+  margin-top:8px;
+  border:1px solid #ffffffd9!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#fffdf4c9,#ffffffa8)!important;
+}
+#home .pump-timing-item{
+  min-width:0;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  text-align:center!important;
+  border-radius:10px;
+}
+#home .pump-timing-item span{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:17px;
+  padding:2px 8px;
+  border-radius:20px;
+  background:#ffffffb8;
+  color:#8a7355!important;
+  font-size:8px!important;
+  font-weight:850!important;
+  letter-spacing:.12em!important;
+  white-space:nowrap;
+}
+#home .pump-timing-item strong{
+  display:block;
+  color:#755333!important;
+  font-family:Georgia,serif;
+  font-size:clamp(18px,5vw,22px)!important;
+  line-height:1.05!important;
+  font-weight:750!important;
+  letter-spacing:-.035em!important;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  text-shadow:0 1px 0 #ffffffc9;
+}
+#home .pump-timing-divider{
+  align-self:center;
+  width:1px!important;height:42px!important;
+  background:linear-gradient(180deg,#ffffff00,#d9c9a8 20%,#d9c9a8 80%,#ffffff00)!important;
+}
+@media(max-width:370px){
+  #home .stats>.kpi-pump-timing{min-height:112px!important;padding:12px!important}
+  #home .pump-timing-grid{gap:7px!important;padding:7px 5px!important}
+  #home .pump-timing-item span{font-size:7px!important;letter-spacing:.09em!important;padding:2px 5px}
+  #home .pump-timing-item strong{font-size:17px!important}
+}
+
+
+/* Daily quote keeps the Home screen warm and personal without adding clutter */
+.daily-quote-card{position:relative;isolation:isolate;overflow:hidden;margin:18px 1px 5px;padding:15px 17px 13px;border:1px solid #fff;border-radius:19px;background:linear-gradient(118deg,#fff5ee 0%,#f4edf7 53%,#edf3eb 100%);box-shadow:0 6px 18px #786b7610}
+.daily-quote-card:after{content:"♡";position:absolute;z-index:-1;right:12px;top:15px;color:#d9c4ce;font-family:Georgia,serif;font-size:62px;line-height:1;opacity:.34;transform:rotate(12deg)}
+.daily-quote-kicker{display:flex;align-items:center;gap:7px;color:#987f8a;font-size:9px;font-weight:850;letter-spacing:.12em}
+.quote-sparkle{color:#c59b83;font-size:13px}.quote-korean{margin-left:auto;color:#a18eaa;font-size:10px;letter-spacing:.04em}
+.daily-quote-mark{height:18px;margin-top:7px;color:#c79fae;font-family:Georgia,serif;font-size:35px;line-height:1}
+.daily-quote-text{position:relative;z-index:1;margin:0 18px 9px 0;color:#5d505b;font-family:Georgia,serif;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.daily-quote-foot{display:flex;justify-content:flex-end;align-items:center;gap:5px;color:#9c8d96;font-size:10px;font-weight:650;letter-spacing:.015em}.daily-quote-foot span{color:#c58fa4;font-size:14px}
+@media(max-width:370px){.daily-quote-card{padding:13px 14px}.daily-quote-text{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -849,6 +945,12 @@ nav[aria-label="Main navigation"]>button.active{
    </div>
   </div>
  </div>
+ <section class="daily-quote-card" aria-label="Daily baby quote">
+  <div class="daily-quote-kicker"><span class="quote-sparkle">✦</span> A LITTLE NOTE FOR TODAY <span class="quote-korean">오늘의 사랑</span></div>
+  <div class="daily-quote-mark" aria-hidden="true">“</div>
+  <p id="daily-baby-quote" class="daily-quote-text"></p>
+  <div class="daily-quote-foot">A little love, for your little one <span>♡</span></div>
+ </section>
  <div class="section-head"><h2>Quick actions</h2></div>
  <div class="actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
 </section>
@@ -907,6 +1009,158 @@ nav[aria-label="Main navigation"]>button.active{
 <div class="sheet-backdrop" id="backdrop"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="sheettitle">Add</h2><button class="close" onclick="closeSheet()">×</button></div><div id="sheetbody"></div></div></div>
 <script>
 'use strict';
+/* Daily note: one original, gentle message per calendar day, selected from this built-in quote library. */
+const DAILY_BABY_QUOTES=[
+  "You are growing, and so is the love that surrounds you.",
+  "Tiny hands, big dreams, endless love.",
+  "Today is another page in your beautiful little story.",
+  "You do not have to be perfect. Your love is already enough.",
+  "The smallest moments often become the sweetest memories.",
+  "One cuddle, one smile, one precious day at a time.",
+  "Little by little, you are making a lifetime of memories.",
+  "Your baby does not need a perfect day, just your loving presence.",
+  "There is magic in the ordinary moments you share.",
+  "Every new day brings another reason to fall in love.",
+  "Small steps, sleepy hugs, and a whole lot of wonder.",
+  "You are doing better than you think. Keep loving gently.",
+  "A quiet moment together is a beautiful thing.",
+  "The days may feel long, but these little moments are golden.",
+  "Your arms are your baby's first favourite place.",
+  "A thousand little discoveries begin with one tiny hand.",
+  "You are someone's whole world, in the softest way.",
+  "Let today be filled with gentle moments and warm cuddles.",
+  "Every yawn, stretch, and smile is part of your story.",
+  "There is no such thing as a small moment when love is this big.",
+  "Your little light makes ordinary days glow.",
+  "Some days are for milestones; some are simply for holding close.",
+  "You are learning each other, one beautiful day at a time.",
+  "A little patience, a little rest, and lots of love.",
+  "The best thing you can give today is a piece of your attention.",
+  "Your baby's pace is the perfect pace for your story.",
+  "Soft cheeks, tiny toes, memories that stay forever.",
+  "Even the quietest days are full of growing.",
+  "Love lives in the little routines you share.",
+  "You make the everyday feel extraordinary.",
+  "A gentle beginning can hold a lifetime of wonder.",
+  "Your presence is a comfort no words could ever replace.",
+  "Every little sound is another note in your family's song.",
+  "Today, you are exactly where you need to be: together.",
+  "There is beauty in figuring it out as you go.",
+  "Your love is stitched into every little routine.",
+  "A sleepy snuggle can make the whole world feel calm.",
+  "Celebrate the tiny wins; they are the big things in disguise.",
+  "You don't need to capture every moment to make it meaningful.",
+  "The sweetest chapters are written one ordinary day at a time.",
+  "Your baby is new to the world; you are new to this version of love.",
+  "Take a breath. You and your little one are growing together.",
+  "A warm lap and a loving heart are wonderful places to begin.",
+  "The little things you do are building a safe, loving world.",
+  "Every day together is a gift, even the messy ones.",
+  "Your baby knows the sound of the love that carries you.",
+  "Let the small smiles brighten the middle of a busy day.",
+  "There is room for imperfect days in a beautiful family story.",
+  "You are making memories in moments you might not even notice.",
+  "A little wonder came into your life and changed everything.",
+  "May today bring a soft moment just for the two of you.",
+  "Your care is quiet, constant, and wonderfully powerful.",
+  "Tiny toes remind us how much love can fit in one little life.",
+  "You are not behind; your family is finding its own rhythm.",
+  "A new day, a fresh cuddle, another chance to begin gently.",
+  "The love you give today becomes tomorrow's sense of safety.",
+  "There is no perfect schedule for a heart full of love.",
+  "Your little one makes the world feel new again.",
+  "Keep the memories that make your heart feel warm.",
+  "Some of the best moments happen between the planned ones.",
+  "You are building trust with every comforting touch.",
+  "Let today be gentle with you, too.",
+  "Your baby's first home is the love you wrap around them.",
+  "Every little stretch is a reminder that life keeps unfolding.",
+  "The smallest fingers can hold the biggest place in your heart.",
+  "You are allowed to rest; loving well includes caring for you.",
+  "A familiar voice can make a whole new world feel safe.",
+  "May your day have more cuddles than worries.",
+  "Growing takes time, and love gives it room.",
+  "The ordinary rhythm of care is its own kind of magic.",
+  "Your little one doesn't count the tasks, only the comfort.",
+  "One day you'll miss the tiny details you barely notice today.",
+  "You are creating a home in every loving moment.",
+  "Let the day be what it is; you are doing enough.",
+  "A little hand in yours makes every step meaningful.",
+  "Your baby's world is brighter with you in it.",
+  "The most precious progress is often quiet and unseen.",
+  "Every cuddle says: you belong, you are safe, you are loved.",
+  "May you notice one beautiful little thing today.",
+  "The love in your home grows alongside your little one.",
+  "You don't have to do it all to make today special.",
+  "A slow morning can still be a lovely beginning.",
+  "Your family is writing a story unlike any other.",
+  "Tiny moments, treasured forever.",
+  "Your care matters, even when nobody else sees it.",
+  "Let wonder lead the way through today's little discoveries.",
+  "A peaceful pause can be the sweetest part of the day.",
+  "You are giving your baby roots of love and wings of confidence.",
+  "There is a whole universe in one tiny smile.",
+  "The best memories often begin with 'remember when you were so little?'",
+  "Every feed, nap, change, and cuddle is an act of love.",
+  "Your little one is growing in a world made softer by your care.",
+  "You can begin again at any moment; that's the beauty of today.",
+  "A gentle heart makes even ordinary routines feel special.",
+  "May you find joy in the little things happening right now.",
+  "Your baby is discovering the world; you are discovering new strength.",
+  "Love is in the details: the warm blanket, the quiet song, the embrace.",
+  "Today doesn't need to be perfect to be precious.",
+  "You are the safe harbour in your baby's brand-new world.",
+  "The smallest chapters can leave the biggest imprints on our hearts.",
+  "Breathe in the moment; these little days are full of meaning.",
+  "A little love goes a long way, and you give it every day.",
+  "Your baby's journey is unfolding beautifully, one day at a time.",
+  "May your home be filled with soft mornings and sweeter evenings.",
+  "You are enough for this moment, and this moment is enough.",
+  "The love you share is the loveliest thing your baby will know.",
+  "Every day is a chance to learn, laugh, and love a little more.",
+  "Hold close what matters; let the rest wait until tomorrow.",
+  "Your little miracle makes even the simplest day shine.",
+  "A heart can grow bigger without making a sound.",
+  "The gentle things you do today will echo through their childhood.",
+  "May you always find a reason to pause and admire your little wonder.",
+  "This is your story together; there is no need to rush the pages.",
+  "A thousand ordinary acts become an extraordinary kind of love.",
+  "You are making a difference in ways your baby feels every day.",
+  "Your little one is learning the world through your loving eyes.",
+  "A soft song, a warm hug, and a moment to simply be.",
+  "You are allowed to learn as you love.",
+  "The sweetest routine is the one that brings you close.",
+  "Let your heart keep the moments your camera cannot catch.",
+  "A tiny giggle can turn an ordinary afternoon into magic.",
+  "Your love is a steady light on every kind of day.",
+  "Every new skill begins with a little trying.",
+  "There is no rush; childhood unfolds one moment at a time.",
+  "Your gentle care is part of your baby's first adventures.",
+  "May you find calm in the middle of all the little things.",
+  "You are making a beautiful life out of everyday moments.",
+  "A little hand reaching for yours is a whole kind of happiness.",
+  "The days are made of moments; fill a few with extra cuddles.",
+  "Your baby brings a new kind of sunshine to every season.",
+  "It's okay if today was messy; love still filled it.",
+  "The world is big, but your arms make a lovely beginning.",
+  "You are both growing into this story together.",
+  "A kind word to yourself belongs in every day of parenting.",
+  "Every tiny milestone deserves a moment of celebration.",
+  "Your baby's smile is a little reminder that love is everywhere.",
+  "May tonight bring rest and tomorrow bring fresh wonder.",
+  "The care no one sees is often the love felt most deeply.",
+  "A little patience can make room for a lot of joy.",
+  "You are your baby's familiar melody in a world of new sounds.",
+  "Some days bloom slowly; let yours unfold in its own time.",
+  "Your love makes space for curiosity, comfort, and courage.",
+  "A quiet cuddle is never time wasted.",
+  "The smallest beginnings can lead to the most beautiful stories.",
+  "Today is worth remembering simply because it is yours together.",
+  "Your baby doesn't need all the answers, just your loving presence.",
+  "Keep going gently; you are doing meaningful work.",
+  "May your heart notice the sweetness tucked into today."
+];
+function renderDailyQuote(){const el=$('daily-baby-quote');if(!el)return;const d=localDate();let n=0;for(let i=0;i<d.length;i++)n=(n*31+d.charCodeAt(i))>>>0;el.textContent=DAILY_BABY_QUOTES[n%DAILY_BABY_QUOTES.length]}
 /* 1. CONFIGURATION AND CONSTANTS */
 const KEY='babyTrackerData', VERSION='1.0';
 const $=id=>document.getElementById(id);
@@ -938,7 +1192,7 @@ function feedDesc(r){return r.type==='bottle'?`${r.milkType==='formula'?'Formula
 function diaperDesc(r){return `${({wet:'Wet',dirty:'Dirty',both:'Wet & dirty',dry:'Dry / no output'})[r.type]} diaper`}
 function activityHTML(a,withActions=false){let feed=a.kind==='feeding',pump=a.kind==='pump',desc=pump?`${a.amount} ml · ${a.side} breast${a.endTime?' · ended '+fmtTime(a.endAt||dateTime(a.date,a.endTime)):''} · use by ${fmtTime(a.useBy)}`:feed?feedDesc(a):diaperDesc(a),title=pump?'Breast pumping':feed?(a.type==='bottle'?'Bottle feeding':'Breastfeeding'):'Diaper change',ico=pump?'🧴':feed?(a.type==='bottle'?'🍼':'🤱'):'◌',when=a.when||a.at;return `<div class="activity"><div class="ico">${ico}</div><div class="grow"><div class="activity-title">${title}</div><div class="activity-desc">${esc(desc)}</div><div class="activity-time">${fmtDate(localDate(new Date(when)))} · ${fmtTime(when)}</div></div>${withActions?`<button class="small-action icon-action" aria-label="Edit record" title="Edit" onclick="editRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.8V20h3.2L18.6 8.6l-3.2-3.2L4 16.8Z"/><path d="m13.9 6.1 3.2 3.2M4 20h16"/></svg></button><button class="small-action icon-action danger" aria-label="Delete record" title="Delete" onclick="deleteRecord('${a.kind}','${a.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></button>`:''}</div>`}
 function babyAgeParts(dob){if(!dob)return null;let birth=new Date(dob+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);if(Number.isNaN(birth.getTime())||birth>now)return null;let days=Math.floor((now-birth)/86400000),months=(now.getFullYear()-birth.getFullYear())*12+now.getMonth()-birth.getMonth();if(now.getDate()<birth.getDate())months--;return {days,weeks:Math.floor(days/7),months:Math.max(0,months),years:Math.floor(Math.max(0,months)/12)}}
-function renderHome(){let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
+function renderHome(){renderDailyQuote();let f=todayRecords(state.feedingRecords),d=todayRecords(state.diaperRecords),p=todayRecords(state.pumpRecords),pumped=p.reduce((n,x)=>n+Number(x.amount||0),0);$('s-feeds').textContent=f.length;$('s-pumped').innerHTML=`${pumped} <span class="unit">ml</span>`;let latestPump=[...state.pumpRecords].sort((a,b)=>new Date(b.at)-new Date(a.at))[0];if(latestPump){let start=new Date(latestPump.at),expiry=new Date(start.getTime()+4*60*60*1000);$('s-last-pumped').textContent=fmtTime(latestPump.at);$('s-pump-expires').textContent=fmtTime(expiry.toISOString())}else{$('s-last-pumped').textContent='—';$('s-pump-expires').textContent='—'}$('s-diapers').textContent=d.length;$('s-stock').textContent=state.diaperInventory.currentStock;if(state.diaperInventory.currentStock<=state.settings.lowStockThreshold)$('s-stock').style.color='var(--orange)';else $('s-stock').style.color='var(--ink)';let age=babyAgeParts(state.baby.dateOfBirth),name=(state.baby.name||'').trim(),card=$('baby-home-card');if(age&&name){card.classList.remove('hidden');card.innerHTML=`<div class="baby-card-top"><span class="baby-sparkle">✦</span><div><div class="baby-eyebrow">A LITTLE GROWING STAR</div><div class="baby-card-name">${esc(name)}</div></div><span class="baby-illustration" aria-hidden="true">🧸</span></div><div class="baby-age-main">${age.days} <span>day${age.days===1?'':'s'} old</span></div><div class="baby-age-units"><span><b>${age.weeks}</b> weeks</span><i></i><span><b>${age.months}</b> months</span><i></i><span><b>${age.years}</b> years</span></div><div class="baby-card-foot">Growing beautifully, one day at a time ♡</div>`}else{card.classList.add('hidden');card.innerHTML=''}}
 /* 7. FEEDING TRACKER */
 function openFeeding(id=null){activeEdit=id;let r=id?state.feedingRecords.find(x=>x.id===id):null;feedMode=r?.type||'breast';$('sheettitle').textContent=r?'Edit feeding':'Add feeding';$('sheetbody').innerHTML=`<div class="segment"><button class="${feedMode==='breast'?'sel':''}" onclick="setFeedMode('breast')">Breastfeeding</button><button class="${feedMode==='bottle'?'sel':''}" onclick="setFeedMode('bottle')">Bottle</button><button class="${feedMode==='pump'?'sel':''}" onclick="setFeedMode('pump')">Pump</button></div><div id="feedfields"></div>`;renderFeedFields(r);showSheet()}
 function setFeedMode(m){feedMode=m;document.querySelectorAll('#sheetbody .segment button').forEach((b,i)=>b.classList.toggle('sel',['breast','bottle','pump'][i]===m));renderFeedFields(null)}
