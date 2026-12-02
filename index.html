@@ -954,6 +954,12 @@ header.app-header.is-scrolled{
   #home .kpi-last-time b{font-size:9px;padding:3px 5px}
 }
 
+
+/* Home quick actions sit directly below the app header, with no section title */
+#home .home-quick-actions{margin:0 0 14px;gap:10px}
+#home .home-quick-actions button{min-height:48px;padding:12px 10px}
+#home .home-quick-actions .secondary{font-weight:650}
+
 </style>
 </head>
 <body>
@@ -974,6 +980,7 @@ header.app-header.is-scrolled{
 </header>
 <main>
 <section id="home" class="screen active">
+ <div class="actions home-quick-actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
  <div id="baby-home-card" class="baby-home-card hidden"></div>
  <div class="stats">
   <div class="stat kpi-feeding"><div class="label">FEEDING</div><div class="value" id="s-feeds">0</div><div class="unit">sessions today</div><div class="kpi-last-time"><span>LAST FEED</span><b id="s-last-feed">—</b></div></div>
@@ -995,8 +1002,6 @@ header.app-header.is-scrolled{
   <p id="daily-baby-quote" class="daily-quote-text"></p>
   <div class="daily-quote-foot">A little love, for your little one <span>♡</span></div>
  </section>
- <div class="section-head"><h2>Quick actions</h2></div>
- <div class="actions"><button class="primary" onclick="openFeeding()">＋ Add Feeding</button><button class="secondary" onclick="openDiaper()">＋ Add Diaper</button></div>
 </section>
 <section id="history" class="screen">
  <div class="section-head"><h2>History</h2></div>
@@ -1226,7 +1231,15 @@ function todayRecords(arr){return arr.filter(x=>x.date===localDate())}
 function parseLocal(v){return new Date(v)}
 function ageText(dob){if(!dob)return '';let a=new Date(dob),n=new Date();if(a>n)return '';let months=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())months--;return months<12?`${months} month${months===1?'':'s'} old`:`${Math.floor(months/12)} year${Math.floor(months/12)===1?'':'s'}${months%12?` ${months%12} mo`:''} old`}
 /* 5. NAVIGATION */
-function navigate(page){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='care')setCareTab(activeCareTab,false);render()}
+function navigate(page){
+ document.querySelectorAll('.screen').forEach(x=>{x.classList.toggle('active',x.id===page);x.scrollTop=0});
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ if(page==='care')setCareTab(activeCareTab,false);
+ window.scrollTo(0,0);
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ render();
+}
 let activeCareTab='stock';
 function setCareTab(tab,doRender=true){activeCareTab=tab;document.querySelectorAll('.care-panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.care-tab').forEach(x=>x.classList.toggle('active',x.dataset.care===tab));if(doRender){if(tab==='stock')renderStock();else if(tab==='events')renderEvents();else renderDetails()}}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
