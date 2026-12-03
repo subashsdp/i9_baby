@@ -167,7 +167,7 @@ nav button.active .navico svg{stroke-width:2}
 html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
 button,a,svg{-webkit-user-select:none!important;user-select:none!important}
-.care-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0 17px;padding:5px;border-radius:17px;background:#ffffffa8;border:1px solid #ffffffc9}
+.care-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 17px;padding:5px;border-radius:17px;background:#ffffffa8;border:1px solid #ffffffc9}
 .care-tab{min-width:0;border:0;border-radius:12px;padding:10px 5px;background:transparent;color:#8a818b;font-size:11px;font-weight:750;white-space:nowrap}
 .care-tab.active{background:#fff;color:#7188a8;box-shadow:0 3px 12px #51455b12}
 .care-panel{display:none}.care-panel.active{display:block}
@@ -243,7 +243,7 @@ header.app-header .babyline{margin-top:9px}
 }
 /* Care sub-pages share a consistent content grid and restrained decoration */
 #care{padding:9px 9px 22px;border-radius:25px}
-.care-tabs{margin:3px 0 14px;padding:4px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.care-tabs{margin:3px 0 14px;padding:4px;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .care-tab{min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;line-height:1.1}
 .care-panel{width:100%;min-width:0}
 .care-panel::before,.care-panel::after{content:none!important;display:none!important}
@@ -313,6 +313,30 @@ header.app-header .babyline{margin-top:9px}
 }
 
 
+/* History roll-up statistics and grouping controls */
+.history-search{margin:8px 0 10px}
+.history-groupbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;color:var(--muted);font-size:12px;font-weight:700}
+#history-group-filters{display:flex;gap:5px;flex-wrap:nowrap;margin:0}
+#history-group-filters button{padding:8px 11px;font-size:11px;white-space:nowrap}
+.history-stats{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 12px}
+.history-stat-card{padding:12px 14px;border:1px solid #ffffffd6;border-radius:16px;background:linear-gradient(120deg,#fffaf5,#f4f0f8);box-shadow:0 5px 16px #51455b08}
+.history-stat-head{font-weight:800;color:#64576c;font-size:13px;margin-bottom:8px}
+.history-stat-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.history-stat-metric{padding:8px 5px;border-radius:11px;background:#ffffffa8;text-align:center;min-width:0}
+.history-stat-metric b{display:block;font-size:19px;color:#796b86}
+.history-stat-metric span{font-size:10px;color:var(--muted);font-weight:650}
+.history-stat-total{font-size:10px;color:var(--muted);margin-top:7px}
+.history-results-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 4px 7px}
+@media(max-width:390px){.history-groupbar{align-items:flex-start;flex-direction:column}#history-group-filters{width:100%}#history-group-filters button{flex:1;padding:8px 6px}}
+/* Keep Care content panels at a consistent height with their own scroll area. */
+#stock,#events,#details{
+ height:58vh;min-height:300px;max-height:620px;overflow-y:auto;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;scrollbar-color:#c9c4d8 transparent;padding-bottom:14px;
+}
+#stock::-webkit-scrollbar,#events::-webkit-scrollbar,#details::-webkit-scrollbar{width:5px}
+#stock::-webkit-scrollbar-thumb,#events::-webkit-scrollbar-thumb,#details::-webkit-scrollbar-thumb{background:#c9c4d8;border-radius:10px}
+@media(max-width:600px){#stock,#events,#details{height:56vh;min-height:280px;max-height:none}}
 /* History records stay in a fixed-height, independently scrollable area */
 #historylist{
   height:52vh;
@@ -960,6 +984,40 @@ header.app-header.is-scrolled{
 #home .home-quick-actions button{min-height:48px;padding:12px 10px}
 #home .home-quick-actions .secondary{font-weight:650}
 
+
+/* Health tracker: follows the existing soft pastel Care visual language */
+#health{background:linear-gradient(145deg,#f2edf7 0%,#edf4f0 100%);border-radius:22px;padding:10px 8px}
+.health-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:5px;margin:2px 0 14px;border:1px solid #ffffffd9;border-radius:15px;background:#ffffff9c}
+.health-tab{border:0;border-radius:11px;padding:10px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
+.health-tab.active{background:linear-gradient(135deg,#fff,#f0edf6);color:#705b83;box-shadow:0 3px 10px #6d627313}
+.health-panel{display:none}.health-panel.active{display:block}
+.health-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.health-stat{padding:11px 8px;border:1px solid #ffffffd9;border-radius:14px;background:#ffffffa8;text-align:center}
+.health-stat b{display:block;font-size:21px;line-height:1.2;color:#756783;font-variant-numeric:tabular-nums}
+.health-stat span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700}
+.health-list{display:grid;gap:8px}
+.health-row{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #eee7ed;border-radius:14px;background:#fffdfc}
+.health-row .health-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#f0eaf4;font-size:18px}
+.health-row .grow{min-width:0}
+.health-row .health-title{font-size:13px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.health-row .health-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
+.health-row .health-actions{display:flex;gap:5px;flex:0 0 auto}
+.health-row .health-actions button{width:30px;height:30px;min-width:30px;padding:0;border:1px solid #eee7ed;border-radius:9px;background:#f5f1f6;color:#786d82;font-size:12px}
+.health-row .health-actions button.danger{background:#f8e9e7;color:#b07878}
+.health-section-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 9px}
+.health-section-label h3{margin:0;font-size:15px}
+.health-note{padding:10px 12px;border-radius:12px;background:#f5f0e8;color:#786b5d;font-size:11px;line-height:1.5}
+.health-chip{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:99px;background:#eee9f4;color:#766487;font-size:10px;font-weight:800}
+.health-chip.good{background:#e8f1e8;color:#66816b}
+.health-chip.warn{background:#f8eee1;color:#9b7852}
+.health-chip.danger{background:#f7e8e6;color:#a76d68}
+.health-adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.health-adds button{min-width:0}
+@media(max-width:390px){
+ .care-tabs{gap:3px}.care-tab{font-size:9px;padding:8px 2px;gap:2px}
+ .health-row{padding:9px;gap:7px}.health-row .health-actions{gap:3px}.health-row .health-actions button{width:27px;min-width:27px;height:27px}
+}
+
 </style>
 </head>
 <body>
@@ -1005,14 +1063,18 @@ header.app-header.is-scrolled{
 </section>
 <section id="history" class="screen">
  <div class="section-head"><h2>History</h2></div>
- <div class="toolbar" id="datefilters"><button class="sel" data-range="today">Today</button><button data-range="yesterday">Yesterday</button><button data-range="7">Last 7 days</button><button data-range="30">Last 30 days</button><button data-range="custom">Custom</button></div>
+ <div class="field history-search"><input id="history-search" type="search" placeholder="⌕  Search feeding, diaper notes, dates..." oninput="renderHistory()"></div>
+ <div class="history-groupbar"><span>Group by</span><div class="toolbar" id="history-group-filters"><button class="sel" data-group="date">Date</button><button data-group="week">Week</button><button data-group="month">Month</button><button data-group="year">Year</button></div></div>
+ <div id="history-stats" class="history-stats"></div>
+ <div class="toolbar" id="datefilters"><button data-range="today">Today</button><button data-range="yesterday">Yesterday</button><button data-range="7">Last 7 days</button><button class="sel" data-range="30">Last 30 days</button><button data-range="custom">Custom</button></div>
  <div id="customrange" class="two hidden"><div class="field"><label>From</label><input type="date" id="histfrom"></div><div class="field"><label>To</label><input type="date" id="histto"></div></div>
  <div class="toolbar" id="typefilters"><button class="sel" data-type="all">All</button><button data-type="feeding">Feeding</button><button data-type="diaper">Diaper</button></div>
  <div id="historylist"></div>
 </section>
 <section id="care" class="screen">
  <div class="care-tabs" role="tablist" aria-label="Care sections">
-  <button class="care-tab active" data-care="stock" onclick="setCareTab('stock')">🧷 Diaper Stock</button>
+  <button class="care-tab active" data-care="stock" onclick="setCareTab('stock')">🧷 Stock</button>
+  <button class="care-tab" data-care="health" onclick="setCareTab('health')">💗 Health</button>
   <button class="care-tab" data-care="events" onclick="setCareTab('events')">🗓️ Events</button>
   <button class="care-tab" data-care="details" onclick="setCareTab('details')">✿ Details</button>
  </div>
@@ -1025,6 +1087,35 @@ header.app-header.is-scrolled{
  <div class="actions"><button class="primary" onclick="openStock()">Add Stock</button><button class="secondary" onclick="openAdjust()">Adjust Stock</button></div>
  <div class="section-head"><h2>Transactions</h2></div><div class="card" id="transactions"></div>
 </div>
+
+<div id="health" class="care-panel">
+ <div class="section-head care-section-title"><h2>Health</h2></div>
+ <div class="health-note">Keep vaccination and medication records together. Dates and dose instructions are entered by the parent; this tracker does not generate medical schedules or dosing advice.</div>
+ <div class="health-summary" id="health-summary"></div>
+ <div class="health-tabs" role="tablist" aria-label="Health sections">
+  <button class="health-tab active" data-health="vaccinations" onclick="setHealthTab('vaccinations')">💉 Vaccinations</button>
+  <button class="health-tab" data-health="medications" onclick="setHealthTab('medications')">💊 Medications</button>
+ </div>
+ <div id="vaccinations" class="health-panel active">
+  <div class="health-adds"><button class="primary" onclick="openVaccination()">＋ Add vaccination</button><button class="secondary" onclick="openVaccination()">＋ Add due date</button></div>
+  <div class="health-section-label"><h3>Upcoming &amp; due</h3><span class="pill" id="vaccination-upcoming-count">0</span></div>
+  <div class="card health-list" id="vaccination-upcoming"></div>
+  <div class="health-section-label"><h3>Vaccination history</h3><span class="pill" id="vaccination-history-count">0</span></div>
+  <div class="card health-list" id="vaccination-history"></div>
+ </div>
+ <div id="medications" class="health-panel">
+  <div class="health-adds"><button class="primary" onclick="openMedication()">＋ Add medication</button><button class="secondary" onclick="openMedicationDose()">＋ Log a dose</button></div>
+  <div class="health-section-label"><h3>Current medications</h3><span class="pill" id="medication-active-count">0</span></div>
+  <div class="card health-list" id="medication-active"></div>
+  <div class="health-section-label"><h3>Medication reminders</h3><span class="pill" id="medication-pending-count">0</span></div>
+  <div class="card health-list" id="medication-pending"></div>
+  <div class="health-section-label"><h3>Dose history</h3><span class="pill" id="medication-dose-count">0</span></div>
+  <div class="card health-list" id="medication-dose-history"></div>
+  <div class="health-section-label"><h3>Stopped medications</h3></div>
+  <div class="card health-list" id="medication-stopped"></div>
+ </div>
+</div>
+
 <div id="events" class="care-panel">
  <div class="section-head care-section-title"><h2>Events</h2></div>
  <div class="care-add-action"><button class="primary" onclick="openEvent()">＋ Create event</button></div>
@@ -1044,7 +1135,7 @@ header.app-header.is-scrolled{
  <div class="card"><h3>Baby information</h3><div class="field"><label>Baby name (optional)</label><input id="babyname" placeholder="Baby's name"></div><div class="field"><label>Date of birth (optional)</label><input id="baby dob" type="date"></div><div id="babyage" class="sub"></div><button class="primary" style="width:100%" onclick="saveProfile()">Save information</button></div>
  <div class="card"><h3>Preferences</h3><div class="field"><label>Time format</label><select id="timeformat"><option value="12h">12-hour</option><option value="24h">24-hour</option></select></div><div class="field"><label>Date format</label><select id="dateformat"><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div><div class="field"><label>Low-stock threshold</label><input id="threshold" type="number" min="0" step="1"></div><button class="primary" style="width:100%" onclick="savePrefs()">Save preferences</button></div>
  <div class="card"><h3>Data Management</h3><div class="field"><label>Backup and restore</label><button class="secondary" style="width:100%" onclick="exportJSON()">Export JSON Backup</button></div><div class="field"><input type="file" id="importfile" accept="application/json,.json"><button class="secondary" style="width:100%;margin-top:8px" onclick="importJSON()">Import JSON Backup</button></div><hr>
- <div class="field"><label>CSV exports</label><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('all')">Export All Records CSV</button><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('feeding')">Export Feeding CSV</button><button class="secondary" style="width:100%" onclick="exportCSV('diaper')">Export Diaper CSV</button><button class="secondary" style="width:100%;margin-top:7px" onclick="exportCSV('events')">Export Events CSV</button></div>
+ <div class="field"><label>CSV exports</label><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('all')">Export All Records CSV</button><button class="secondary" style="width:100%;margin-bottom:7px" onclick="exportCSV('feeding')">Export Feeding CSV</button><button class="secondary" style="width:100%" onclick="exportCSV('diaper')">Export Diaper CSV</button><button class="secondary" style="width:100%;margin-top:7px" onclick="exportCSV('events')">Export Events CSV</button><button class="secondary" style="width:100%;margin-top:7px" onclick="exportCSV('vaccinations')">Export Vaccinations CSV</button><button class="secondary" style="width:100%;margin-top:7px" onclick="exportCSV('medications')">Export Medications CSV</button></div>
  <div class="field"><label>Daily report</label><button class="secondary" style="width:100%" onclick="exportTXT()">Export Daily Summary TXT</button></div><hr><button class="secondary danger" style="width:100%" onclick="clearAll()">Clear All Data</button></div>
  <div class="footer-note">Your records are stored in this browser on this device. LocalStorage is not encrypted and is not backed up to the cloud. Export a JSON backup regularly.</div>
 </section>
@@ -1217,11 +1308,11 @@ const isoNow=()=>new Date().toISOString();
 const localDate=(d=new Date())=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fresh=()=>({appVersion:VERSION,baby:{name:'',dateOfBirth:''},settings:{timeFormat:'12h',dateFormat:'DD/MM/YYYY',lowStockThreshold:20},feedingRecords:[],pumpRecords:[],diaperRecords:[],events:[],details:[],diaperInventory:{currentStock:0,totalPurchased:0,totalUsed:0},stockTransactions:[]});
+const fresh=()=>({appVersion:VERSION,baby:{name:'',dateOfBirth:''},settings:{timeFormat:'12h',dateFormat:'DD/MM/YYYY',lowStockThreshold:20},feedingRecords:[],pumpRecords:[],diaperRecords:[],events:[],details:[],vaccinations:[],medications:[],medicationDoses:[],diaperInventory:{currentStock:0,totalPurchased:0,totalUsed:0},stockTransactions:[]});
 /* 2. GLOBAL APPLICATION STATE */
-let state,activeEdit=null,feedMode='breast',diaperMode='wet',histRange='today',histType='all',timer=null,timerStart=null;
+let state,activeEdit=null,feedMode='breast',diaperMode='wet',histRange='30',histType='all',histGroup='date',timer=null,timerStart=null;
 /* 3. LOCAL STORAGE MANAGER */
-function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return fresh();const p=JSON.parse(raw);if(!p||p.appVersion!=='1.0'||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!Array.isArray(p.stockTransactions)||!p.diaperInventory)throw Error('Invalid saved data');return {...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[],details:Array.isArray(p.details)?p.details:[],baby:{...fresh().baby,...p.baby},settings:{...fresh().settings,...p.settings},diaperInventory:{...fresh().diaperInventory,...p.diaperInventory}}}catch(e){alert('Saved data could not be read safely. Your browser data was not overwritten. Export or clear it from Settings if needed.');return fresh()}}
+function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return fresh();const p=JSON.parse(raw);if(!p||p.appVersion!=='1.0'||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!Array.isArray(p.stockTransactions)||!p.diaperInventory)throw Error('Invalid saved data');return {...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[],details:Array.isArray(p.details)?p.details:[],vaccinations:Array.isArray(p.vaccinations)?p.vaccinations:[],medications:Array.isArray(p.medications)?p.medications:[],medicationDoses:Array.isArray(p.medicationDoses)?p.medicationDoses:[],baby:{...fresh().baby,...p.baby},settings:{...fresh().settings,...p.settings},diaperInventory:{...fresh().diaperInventory,...p.diaperInventory}}}catch(e){alert('Saved data could not be read safely. Your browser data was not overwritten. Export or clear it from Settings if needed.');return fresh()}}
 function save(){try{const s=JSON.stringify(state);localStorage.setItem(KEY,s)}catch(e){alert('Could not save. Browser storage may be full. Export a backup and free storage space.');throw e}}
 /* 4. DATE AND TIME UTILITIES */
 function fmtDate(v){if(!v)return '';let [y,m,d]=v.slice(0,10).split('-');return state.settings.dateFormat==='MM/DD/YYYY'?`${m}/${d}/${y}`:state.settings.dateFormat==='YYYY-MM-DD'?`${y}-${m}-${d}`:`${d}/${m}/${y}`}
@@ -1241,7 +1332,9 @@ function navigate(page){
  render();
 }
 let activeCareTab='stock';
-function setCareTab(tab,doRender=true){activeCareTab=tab;document.querySelectorAll('.care-panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.care-tab').forEach(x=>x.classList.toggle('active',x.dataset.care===tab));if(doRender){if(tab==='stock')renderStock();else if(tab==='events')renderEvents();else renderDetails()}}
+let activeHealthTab='vaccinations';
+function setHealthTab(tab){activeHealthTab=tab;document.querySelectorAll('.health-panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.health-tab').forEach(x=>x.classList.toggle('active',x.dataset.health===tab));if(tab==='vaccinations')renderVaccinations();else renderMedications();}
+function setCareTab(tab,doRender=true){activeCareTab=tab;document.querySelectorAll('.care-panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.care-tab').forEach(x=>x.classList.toggle('active',x.dataset.care===tab));if(doRender){if(tab==='stock')renderStock();else if(tab==='health')renderHealth();else if(tab==='events')renderEvents();else renderDetails()}}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 /* 6. DASHBOARD */
 function allActivities(){return [...state.feedingRecords.map(r=>({...r,kind:'feeding',when:r.type==='breast'?r.startAt:r.at})),...state.pumpRecords.map(r=>({...r,kind:'pump',when:r.at})),...state.diaperRecords.map(r=>({...r,kind:'diaper',when:r.at}))].sort((a,b)=>new Date(b.when)-new Date(a.when))}
@@ -1273,8 +1366,29 @@ function renderStock(){let inv=state.diaperInventory,used=todayRecords(state.dia
 /* 10. HISTORY */
 $('datefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-range]');if(!b)return;histRange=b.dataset.range;document.querySelectorAll('#datefilters button').forEach(x=>x.classList.toggle('sel',x===b));$('customrange').classList.toggle('hidden',histRange!=='custom');renderHistory()});
 $('typefilters').addEventListener('click',e=>{let b=e.target.closest('button[data-type]');if(!b)return;histType=b.dataset.type;document.querySelectorAll('#typefilters button').forEach(x=>x.classList.toggle('sel',x===b));renderHistory()});
+$('history-group-filters').addEventListener('click',e=>{let b=e.target.closest('button[data-group]');if(!b)return;histGroup=b.dataset.group;document.querySelectorAll('#history-group-filters button').forEach(x=>x.classList.toggle('sel',x===b));renderHistory()});
 ['histfrom','histto'].forEach(id=>$(id).addEventListener('change',renderHistory));
-function renderHistory(){let arr=allActivities();let now=new Date(),start=null,end=new Date();if(histRange==='today')start=localDate();else if(histRange==='yesterday'){let y=new Date();y.setDate(y.getDate()-1);start=localDate(y);end=new Date(y);end.setHours(23,59,59)}else if(histRange==='7'||histRange==='30'){let x=new Date();x.setDate(x.getDate()-(Number(histRange)-1));start=localDate(x)}else if(histRange==='custom'){start=$('histfrom').value||'0000-01-01';end=new Date(($('histto').value||'9999-12-31')+'T23:59:59')}arr=arr.filter(a=>(histType==='all'||(histType==='feeding'&&(a.kind==='feeding'||a.kind==='pump'))||a.kind===histType)&& (histRange==='yesterday'?a.date===start:(a.date>=start&&new Date(a.when)<=end)));$('historylist').innerHTML=arr.length?arr.map(a=>activityHTML(a,true)).join(''):'<div class="empty">No records for this period</div>'}
+function historyGroupKey(date,mode){
+ let d=new Date(`${date}T12:00:00`);if(Number.isNaN(d.getTime()))return date||'Unknown date';
+ if(mode==='year')return String(d.getFullYear());
+ if(mode==='month')return d.toLocaleDateString('en',{month:'long',year:'numeric'});
+ if(mode==='week'){let x=new Date(d),day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);let e=new Date(x);e.setDate(e.getDate()+6);return `${x.toLocaleDateString('en',{day:'numeric',month:'short'})} – ${e.toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'})}`}
+ return d.toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'});
+}
+function renderHistory(){
+ let arr=allActivities(),now=new Date(),start=null,end=new Date();
+ if(histRange==='today')start=localDate();
+ else if(histRange==='yesterday'){let y=new Date();y.setDate(y.getDate()-1);start=localDate(y);end=new Date(y);end.setHours(23,59,59)}
+ else if(histRange==='7'||histRange==='30'){let x=new Date();x.setDate(x.getDate()-(Number(histRange)-1));start=localDate(x)}
+ else if(histRange==='custom'){start=$('histfrom').value||'0000-01-01';end=new Date(($('histto').value||'9999-12-31')+'T23:59:59')}
+ arr=arr.filter(a=>(histType==='all'||(histType==='feeding'&&(a.kind==='feeding'||a.kind==='pump'))||a.kind===histType)&&(histRange==='yesterday'?a.date===start:(a.date>=start&&new Date(a.when)<=end)));
+ let q=($('history-search')?.value||'').trim().toLowerCase();
+ if(q)arr=arr.filter(a=>[a.date,a.when,a.kind,a.notes,a.type,a.milkType,a.breast,a.urineQty,a.stoolQty,a.consistency,a.stoolColor,a.urineColor].filter(Boolean).join(' ').toLowerCase().includes(q));
+ let groups=new Map();
+ arr.forEach(a=>{let key=historyGroupKey(a.date||localDate(new Date(a.when)),histGroup);if(!groups.has(key))groups.set(key,{items:[],feeds:0,diapers:0,pumps:0});let g=groups.get(key);g.items.push(a);if(a.kind==='feeding')g.feeds++;else if(a.kind==='diaper')g.diapers++;else if(a.kind==='pump')g.pumps++});
+ $('history-stats').innerHTML=groups.size?[...groups.entries()].map(([label,g])=>`<div class="history-stat-card"><div class="history-stat-head">${esc(label)}</div><div class="history-stat-metrics"><div class="history-stat-metric"><b>${g.diapers}</b><span>Diaper changes</span></div><div class="history-stat-metric"><b>${g.feeds}</b><span>Feeds</span></div><div class="history-stat-metric"><b>${g.pumps}</b><span>Pumping</span></div></div><div class="history-stat-total">${g.items.length} total logged activities</div></div>`).join(''):'<div class="empty">No stats for this period</div>';
+ $('historylist').innerHTML=arr.length?`<div class="history-results-label">Activity details</div>${arr.map(a=>activityHTML(a,true)).join('')}`:'<div class="empty">No records for this period</div>';
+}
 function editRecord(kind,id){if(kind==='feeding')openFeeding(id);else if(kind==='pump')openPump(id);else openDiaper(id)}
 function openPump(id){let r=state.pumpRecords.find(x=>x.id===id);if(!r)return;activeEdit=id;feedMode='pump';$('sheettitle').textContent='Edit pump record';let dt=new Date(r.at),tm=`${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;$('sheetbody').innerHTML=`<div class="two"><div class="field"><label>Date</label><input id="fdate" type="date" value="${r.date}"></div><div class="field"><label>Pumping time</label><input id="ptime" type="time" value="${tm}"></div></div><div class="two"><div class="field"><label>End time (optional)</label><input id="pend" type="time" value="${r.endTime||''}"></div><div class="field"><label>Amount pumped (ml)</label><input id="pamount" type="number" min="0" step="1" value="${r.amount}"></div></div><div class="field"><label>Breast side</label><select id="pside"><option ${r.side==='Left'?'selected':''}>Left</option><option ${r.side==='Right'?'selected':''}>Right</option><option ${r.side==='Both'?'selected':''}>Both</option></select></div></div><div class="notice" id="pumpstorage"></div><div class="field"><label>Notes (optional)</label><textarea id="fnotes">${esc(r.notes||'')}</textarea></div><button class="primary" style="width:100%" onclick="saveFeeding()">Save Pump Record</button>`;$('ptime').addEventListener('change',updatePumpDeadline);$('fdate').addEventListener('change',updatePumpDeadline);updatePumpDeadline();showSheet()}
 function deleteRecord(kind,id){if(!confirm('Delete this record? This cannot be undone.'))return;if(kind==='feeding')state.feedingRecords=state.feedingRecords.filter(x=>x.id!==id);else if(kind==='pump')state.pumpRecords=state.pumpRecords.filter(x=>x.id!==id);else{let r=state.diaperRecords.find(x=>x.id===id);if(r?.deductionTxId){let tx=state.stockTransactions.find(x=>x.id===r.deductionTxId);if(tx){state.diaperInventory.currentStock+=1;state.diaperInventory.totalUsed=Math.max(0,state.diaperInventory.totalUsed-1);state.stockTransactions=state.stockTransactions.filter(x=>x.id!==tx.id)}}state.diaperRecords=state.diaperRecords.filter(x=>x.id!==id)}save();render()}
@@ -1287,10 +1401,10 @@ function stamp(){return localDate()}
 function exportJSON(){download(`baby-tracker-backup-${stamp()}.json`,JSON.stringify({...state,exportedAt:isoNow()},null,2),'application/json')}
 function csvCell(v){let s=String(v??'');return `"${s.replace(/"/g,'""')}"`}
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
-function exportCSV(which){let rows=[];if(which==='events'){rows=[['Event ID','Type','Title','Date','Time','Notes'],...state.events.map(e=>[e.id,e.type,e.title,e.date,e.time,e.notes])];download(`baby-tracker-events-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8');return}if(which!=='diaper')rows.push(['Record ID','Type','Date','Start/Time','End','Duration (min)','Breast','Milk type','Offered (ml)','Consumed (ml)','Pumped (ml)','Side','Use by','Notes'],...state.feedingRecords.map(r=>[r.id,r.type,r.date,r.startTime||r.at,r.endTime||'',r.duration||'',r.breast||'',r.milkType||'',r.offered??'',r.consumed??'','','','',r.notes]),...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]));if(which==='diaper')rows=[['Record ID','Type','Date','Time','Urine quantity','Urine color','Stool quantity','Consistency','Stool color','Rash','Notes'],...state.diaperRecords.map(r=>[r.id,r.type,r.date,r.at,r.urineQty,r.urineColor,r.stoolQty,r.consistency,r.stoolColor,r.rash?'Yes':'No',r.notes])];else if(which==='all')rows.push(...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]),...state.diaperRecords.map(r=>[r.id,'diaper',r.date,r.at,'','','','','','',`${r.type}; ${r.notes||''}`]));download(`baby-tracker-${which==='all'?'all-records':which}-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8')}
-function exportTXT(){let d=localDate(),f=todayRecords(state.feedingRecords),pr=todayRecords(state.pumpRecords),di=todayRecords(state.diaperRecords),b=f.filter(x=>x.type==='breast').length,bo=f.filter(x=>x.type==='bottle'),milk=bo.reduce((n,x)=>n+Number(x.consumed||0),0),pumped=pr.reduce((n,x)=>n+Number(x.amount||0),0),count=t=>di.filter(x=>x.type===t).length;let lines=['BABY TRACKER','DAILY SUMMARY','',`Date: ${fmtDate(d)}`,'','FEEDING',`Total sessions: ${f.length}`,`Breastfeeding: ${b}`,`Bottle feeding: ${bo.length}`,`Bottle milk consumed: ${milk} ml`,`Breast milk pumped: ${pumped} ml`,'','DIAPERS',`Total changes: ${di.length}`,`Wet only: ${count('wet')}`,`Dirty only: ${count('dirty')}`,`Both: ${count('both')}`,`Dry: ${count('dry')}`,'','DIAPER STOCK',`Remaining: ${state.diaperInventory.currentStock}`,'','EVENTS',...state.events.filter(x=>x.date===d).map(x=>`${x.time||'Time not set'} - ${x.type==='Other'?x.title:[x.type,x.title].filter(Boolean).join(' · ')}`),'','RECENT ACTIVITIES',...allActivities().filter(x=>x.date===d).slice(0,10).map(x=>`${fmtTime(x.when)} - ${x.kind==='pump'?`Breast pumped - ${x.amount} ml (${x.side})`:x.kind==='feeding'?(x.type==='bottle'?`Bottle feeding - ${x.consumed} ml`:`Breastfeeding - ${x.breast}`):diaperDesc(x)}`)];download(`baby-tracker-daily-summary-${d}.txt`,lines.join('\n'),'text/plain;charset=utf-8')}
-function importJSON(){let file=$('importfile').files[0];if(!file)return alert('Choose a JSON backup file first.');let reader=new FileReader();reader.onload=()=>{try{let p=JSON.parse(reader.result);if(p.appVersion!==VERSION||!p.baby||!p.settings||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!p.diaperInventory||!Array.isArray(p.stockTransactions)||(p.pumpRecords!==undefined&&!Array.isArray(p.pumpRecords)))throw Error('Unsupported or incomplete backup');if(!confirm('Replace all current Baby Tracker data with this backup?'))return;let candidate={...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[]};if(candidate.events.some(x=>!x.id||!x.type||!x.date||!EVENT_TYPES.includes(x.type)||(x.type==='Other'&&!x.title)))throw Error('Invalid events');if(candidate.pumpRecords.some(x=>!x.id||!x.date||!x.at||!Number.isFinite(Number(x.amount))||Number(x.amount)<0||!['Left','Right','Both'].includes(x.side)))throw Error('Invalid pump records');if(candidate.feedingRecords.some(x=>!x.id||!x.date||!['breast','bottle'].includes(x.type))||candidate.diaperRecords.some(x=>!x.id||!x.date||!['wet','dirty','both','dry'].includes(x.type))||!Number.isFinite(candidate.diaperInventory.currentStock)||candidate.diaperInventory.currentStock<0)throw Error('Invalid records');let previous=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(candidate));state=candidate;render();alert('Backup restored.')}catch(e){if(previous===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previous);throw e}}catch(e){alert('Import failed: '+e.message+'. Existing data was not changed.')}};reader.readAsText(file)}
-function clearAll(){if(!confirm('Clear ALL Baby Tracker data from this browser? Export a backup first if needed.'))return;if(!confirm('This permanently deletes all feeding, diaper, stock, and event records. Continue?'))return;state=fresh();save();render();alert('All data cleared.')}
+function exportCSV(which){let rows=[];if(which==='vaccinations'){rows=[['Record ID','Vaccine name','Dose number','Scheduled date','Date administered','Clinic','Doctor','Batch number','Notes'],...state.vaccinations.map(v=>[v.id,v.name,v.doseNumber,v.scheduledDate,v.administeredDate,v.clinic,v.doctor,v.batch,v.notes])];download(`baby-tracker-vaccinations-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8');return}if(which==='medications'){rows=[['Record ID','Record type','Medication','Dose','Frequency','Start date','End date','Prescribed by','Instructions','Status','Scheduled at','Administered at','Dose result','Given by','Reason','Notes'],...state.medications.map(m=>[m.id,'Medication',m.name,m.dose,m.frequency,m.startDate,m.endDate,m.prescribedBy,m.instructions,m.status,'','','','','',m.notes]),...state.medicationDoses.map(d=>[d.id,'Dose history',d.medicationName,'','','','','','','',d.scheduledAt,d.administeredAt,d.status,d.givenBy,d.reason,d.notes])];download(`baby-tracker-medications-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8');return}if(which==='events'){rows=[['Event ID','Type','Title','Date','Time','Notes'],...state.events.map(e=>[e.id,e.type,e.title,e.date,e.time,e.notes])];download(`baby-tracker-events-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8');return}if(which!=='diaper')rows.push(['Record ID','Type','Date','Start/Time','End','Duration (min)','Breast','Milk type','Offered (ml)','Consumed (ml)','Pumped (ml)','Side','Use by','Notes'],...state.feedingRecords.map(r=>[r.id,r.type,r.date,r.startTime||r.at,r.endTime||'',r.duration||'',r.breast||'',r.milkType||'',r.offered??'',r.consumed??'','','','',r.notes]),...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]));if(which==='diaper')rows=[['Record ID','Type','Date','Time','Urine quantity','Urine color','Stool quantity','Consistency','Stool color','Rash','Notes'],...state.diaperRecords.map(r=>[r.id,r.type,r.date,r.at,r.urineQty,r.urineColor,r.stoolQty,r.consistency,r.stoolColor,r.rash?'Yes':'No',r.notes])];else if(which==='all')rows.push(...state.pumpRecords.map(r=>[r.id,'pump',r.date,r.at,r.endTime||'','','','','','',r.amount,r.side,r.useBy,r.notes]),...state.diaperRecords.map(r=>[r.id,'diaper',r.date,r.at,'','','','','','',`${r.type}; ${r.notes||''}`]));download(`baby-tracker-${which==='all'?'all-records':which}-${stamp()}.csv`,csv(rows),'text/csv;charset=utf-8')}
+function exportTXT(){let d=localDate(),f=todayRecords(state.feedingRecords),pr=todayRecords(state.pumpRecords),di=todayRecords(state.diaperRecords),b=f.filter(x=>x.type==='breast').length,bo=f.filter(x=>x.type==='bottle'),milk=bo.reduce((n,x)=>n+Number(x.consumed||0),0),pumped=pr.reduce((n,x)=>n+Number(x.amount||0),0),count=t=>di.filter(x=>x.type===t).length;let lines=['BABY TRACKER','DAILY SUMMARY','',`Date: ${fmtDate(d)}`,'','FEEDING',`Total sessions: ${f.length}`,`Breastfeeding: ${b}`,`Bottle feeding: ${bo.length}`,`Bottle milk consumed: ${milk} ml`,`Breast milk pumped: ${pumped} ml`,'','DIAPERS',`Total changes: ${di.length}`,`Wet only: ${count('wet')}`,`Dirty only: ${count('dirty')}`,`Both: ${count('both')}`,`Dry: ${count('dry')}`,'','DIAPER STOCK',`Remaining: ${state.diaperInventory.currentStock}`,'','HEALTH',...state.vaccinations.filter(x=>x.administeredDate===d).map(x=>`Vaccination - ${x.name}${x.doseNumber?' · '+x.doseNumber:''}`),...state.medicationDoses.filter(x=>x.administeredAt&&localDate(new Date(x.administeredAt))===d).map(x=>`Medication ${x.status} - ${x.medicationName}`),'','EVENTS',...state.events.filter(x=>x.date===d).map(x=>`${x.time||'Time not set'} - ${x.type==='Other'?x.title:[x.type,x.title].filter(Boolean).join(' · ')}`),'','RECENT ACTIVITIES',...allActivities().filter(x=>x.date===d).slice(0,10).map(x=>`${fmtTime(x.when)} - ${x.kind==='pump'?`Breast pumped - ${x.amount} ml (${x.side})`:x.kind==='feeding'?(x.type==='bottle'?`Bottle feeding - ${x.consumed} ml`:`Breastfeeding - ${x.breast}`):diaperDesc(x)}`)];download(`baby-tracker-daily-summary-${d}.txt`,lines.join('\n'),'text/plain;charset=utf-8')}
+function importJSON(){let file=$('importfile').files[0];if(!file)return alert('Choose a JSON backup file first.');let reader=new FileReader();reader.onload=()=>{try{let p=JSON.parse(reader.result);if(p.appVersion!==VERSION||!p.baby||!p.settings||!Array.isArray(p.feedingRecords)||!Array.isArray(p.diaperRecords)||!p.diaperInventory||!Array.isArray(p.stockTransactions)||(p.pumpRecords!==undefined&&!Array.isArray(p.pumpRecords)))throw Error('Unsupported or incomplete backup');if(!confirm('Replace all current Baby Tracker data with this backup?'))return;let candidate={...fresh(),...p,pumpRecords:Array.isArray(p.pumpRecords)?p.pumpRecords:[],events:Array.isArray(p.events)?p.events:[],vaccinations:Array.isArray(p.vaccinations)?p.vaccinations:[],medications:Array.isArray(p.medications)?p.medications:[],medicationDoses:Array.isArray(p.medicationDoses)?p.medicationDoses:[]};if(candidate.events.some(x=>!x.id||!x.type||!x.date||!EVENT_TYPES.includes(x.type)||(x.type==='Other'&&!x.title)))throw Error('Invalid events');if(candidate.pumpRecords.some(x=>!x.id||!x.date||!x.at||!Number.isFinite(Number(x.amount))||Number(x.amount)<0||!['Left','Right','Both'].includes(x.side)))throw Error('Invalid pump records');if(candidate.vaccinations.some(x=>!x.id||!x.name||(x.scheduledDate&&!/^\d{4}-\d{2}-\d{2}$/.test(x.scheduledDate))||(x.administeredDate&&!/^\d{4}-\d{2}-\d{2}$/.test(x.administeredDate))))throw Error('Invalid vaccination records');if(candidate.medications.some(x=>!x.id||!x.name||!['active','stopped'].includes(x.status||'active')))throw Error('Invalid medication records');if(candidate.medicationDoses.some(x=>!x.id||!x.medicationName||!['given','skipped','pending'].includes(x.status)||!x.medicationId))throw Error('Invalid medication dose records');if(candidate.feedingRecords.some(x=>!x.id||!x.date||!['breast','bottle'].includes(x.type))||candidate.diaperRecords.some(x=>!x.id||!x.date||!['wet','dirty','both','dry'].includes(x.type))||!Number.isFinite(candidate.diaperInventory.currentStock)||candidate.diaperInventory.currentStock<0)throw Error('Invalid records');let previous=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(candidate));state=candidate;render();alert('Backup restored.')}catch(e){if(previous===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previous);throw e}}catch(e){alert('Import failed: '+e.message+'. Existing data was not changed.')}};reader.readAsText(file)}
+function clearAll(){if(!confirm('Clear ALL Baby Tracker data from this browser? Export a backup first if needed.'))return;if(!confirm('This permanently deletes all feeding, diaper, stock, event, vaccination, medication, and dose-history records. Continue?'))return;state=fresh();save();render();alert('All data cleared.')}
 /* 13. MODAL AND BOTTOM SHEET HELPERS */
 function showSheet(){$('backdrop').classList.add('show');document.body.style.overflow='hidden'}
 function closeSheet(){$('backdrop').classList.remove('show');document.body.style.overflow='';activeEdit=null;if(timer){clearInterval(timer);timer=null}timerStart=null}
@@ -1313,6 +1427,86 @@ function closeSheet(){$('backdrop').classList.remove('show');document.body.style
 })();
 /* 14. FORM VALIDATION is handled at each save boundary above. */
 /* 15. APPLICATION INITIALIZATION */
+
+/* HEALTH TRACKER: parent-entered vaccination and medication records */
+function dateStatus(date,completed){
+ if(completed)return 'Completed';
+ if(!date)return 'No due date';
+ const today=localDate();
+ return date<today?'Overdue':date===today?'Due today':'Upcoming';
+}
+function healthChip(status){
+ const cls=status==='Completed'||status==='Given'?'good':status==='Overdue'||status==='Skipped'?'danger':status==='Due today'?'warn':'';
+ return `<span class="health-chip ${cls}">${esc(status)}</span>`;
+}
+function renderHealth(){
+ $('health-summary').innerHTML=`<div class="health-stat"><b>${state.vaccinations.filter(v=>!!v.administeredDate).length}</b><span>Vaccines done</span></div><div class="health-stat"><b>${state.vaccinations.filter(v=>!v.administeredDate&&v.scheduledDate).length}</b><span>Upcoming</span></div><div class="health-stat"><b>${state.medications.filter(m=>m.status!=='stopped').length}</b><span>Active meds</span></div><div class="health-stat"><b>${state.medicationDoses.filter(d=>d.status==='pending').length}</b><span>Pending doses</span></div>`;
+ renderVaccinations();renderMedications();setHealthTab(activeHealthTab);
+}
+function renderVaccinations(){
+ const today=localDate();
+ const upcoming=[...state.vaccinations].filter(v=>!v.administeredDate).sort((a,b)=>(a.scheduledDate||'9999').localeCompare(b.scheduledDate||'9999'));
+ const history=[...state.vaccinations].filter(v=>!!v.administeredDate).sort((a,b)=>(b.administeredDate||'').localeCompare(a.administeredDate||''));
+ $('vaccination-upcoming-count').textContent=upcoming.length;$('vaccination-history-count').textContent=history.length;
+ $('vaccination-upcoming').innerHTML=upcoming.length?upcoming.map(v=>`<div class="health-row"><div class="health-icon">💉</div><div class="grow"><div class="health-title">${esc(v.name)}${v.doseNumber?' · '+esc(v.doseNumber):''}</div><div class="health-meta">${v.scheduledDate?'Due: '+fmtDate(v.scheduledDate):'No due date entered'}${v.clinic?' · '+esc(v.clinic):''}</div>${healthChip(dateStatus(v.scheduledDate,false))}</div><div class="health-actions"><button onclick="openVaccination('${v.id}')" aria-label="Edit vaccination">✎</button><button class="danger" onclick="deleteVaccination('${v.id}')" aria-label="Delete vaccination">×</button></div></div>`).join(''):'<div class="empty">No upcoming vaccinations. Add a vaccine and enter its due date if known.</div>';
+ $('vaccination-history').innerHTML=history.length?history.map(v=>`<div class="health-row"><div class="health-icon">💉</div><div class="grow"><div class="health-title">${esc(v.name)}${v.doseNumber?' · '+esc(v.doseNumber):''}</div><div class="health-meta">Given: ${fmtDate(v.administeredDate)}${v.scheduledDate?' · Scheduled: '+fmtDate(v.scheduledDate):''}${v.clinic?' · '+esc(v.clinic):''}${v.doctor?' · '+esc(v.doctor):''}${v.batch?' · Batch: '+esc(v.batch):''}${v.notes?' · '+esc(v.notes):''}</div>${healthChip('Completed')}</div><div class="health-actions"><button onclick="openVaccination('${v.id}')" aria-label="Edit vaccination">✎</button><button class="danger" onclick="deleteVaccination('${v.id}')" aria-label="Delete vaccination">×</button></div></div>`).join(''):'<div class="empty">Completed vaccinations will appear here.</div>';
+}
+function openVaccination(id=null){
+ const r=id?state.vaccinations.find(x=>x.id===id):null;activeEdit=id;$('sheettitle').textContent=r?'Edit vaccination':'Add vaccination';
+ $('sheetbody').innerHTML=`<div class="field"><label>Vaccine name *</label><input id="vname" maxlength="100" value="${esc(r?.name||'')}" placeholder="Enter vaccine name"></div><div class="field"><label>Dose number (optional)</label><input id="vdose" maxlength="50" value="${esc(r?.doseNumber||'')}" placeholder="e.g. Dose 1, Booster"></div><div class="two"><div class="field"><label>Scheduled / due date</label><input id="vscheduled" type="date" value="${r?.scheduledDate||''}"></div><div class="field"><label>Date administered</label><input id="vadministered" type="date" value="${r?.administeredDate||''}"></div></div><div class="field"><label>Hospital / clinic</label><input id="vclinic" maxlength="120" value="${esc(r?.clinic||'')}"></div><div class="field"><label>Doctor name</label><input id="vdoctor" maxlength="100" value="${esc(r?.doctor||'')}"></div><div class="field"><label>Batch number</label><input id="vbatch" maxlength="80" value="${esc(r?.batch||'')}"></div><div class="field"><label>Notes</label><textarea id="vnotes" maxlength="1000">${esc(r?.notes||'')}</textarea></div><div class="health-note">Enter dates based on the vaccination record or advice from your healthcare professional. A date entered under “Date administered” marks the vaccination as completed.</div><button class="primary" style="width:100%;margin-top:12px" onclick="saveVaccination()">${r?'Save changes':'Save vaccination'}</button>`;
+ showSheet();
+}
+function saveVaccination(){
+ const name=$('vname').value.trim(),scheduledDate=$('vscheduled').value,administeredDate=$('vadministered').value;
+ if(!name)return alert('Enter the vaccine name.');
+ const r={id:activeEdit||uid(),name,doseNumber:$('vdose').value.trim(),scheduledDate,administeredDate,clinic:$('vclinic').value.trim(),doctor:$('vdoctor').value.trim(),batch:$('vbatch').value.trim(),notes:$('vnotes').value.trim(),createdAt:state.vaccinations.find(x=>x.id===activeEdit)?.createdAt||isoNow(),updatedAt:isoNow()};
+ const i=state.vaccinations.findIndex(x=>x.id===r.id);if(i>=0)state.vaccinations[i]=r;else state.vaccinations.push(r);save();closeSheet();renderHealth();
+}
+function deleteVaccination(id){if(!confirm('Delete this vaccination record? This cannot be undone.'))return;state.vaccinations=state.vaccinations.filter(x=>x.id!==id);save();renderHealth();}
+
+function renderMedications(){
+ const active=state.medications.filter(m=>m.status!=='stopped').sort((a,b)=>a.name.localeCompare(b.name));
+ const stopped=state.medications.filter(m=>m.status==='stopped').sort((a,b)=>a.name.localeCompare(b.name));
+ const doses=[...state.medicationDoses].sort((a,b)=>(b.administeredAt||b.scheduledAt||'').localeCompare(a.administeredAt||a.scheduledAt||''));
+ const pending=doses.filter(d=>d.status==='pending');$('medication-active-count').textContent=active.length;$('medication-dose-count').textContent=doses.length;$('medication-pending-count').textContent=pending.length;$('medication-pending').innerHTML=pending.length?pending.map(d=>`<div class="health-row"><div class="health-icon">⏰</div><div class="grow"><div class="health-title">${esc(d.medicationName)}</div><div class="health-meta">${d.scheduledAt?'Scheduled: '+fmtDate(d.scheduledAt.slice(0,10))+' '+esc(d.scheduledAt.slice(11,16)):'Scheduled time not entered'}</div>${healthChip(d.scheduledAt&&d.scheduledAt<isoNow()?'Overdue':'Pending')}</div><div class="health-actions"><button onclick="openMedicationDose('${d.id}')" aria-label="Update dose reminder">✎</button><button class="danger" onclick="deleteMedicationDose('${d.id}')" aria-label="Delete dose reminder">×</button></div></div>`).join(''):'<div class="empty">No pending medication reminders. Add a dose reminder manually if needed.</div>';
+ $('medication-active').innerHTML=active.length?active.map(m=>`<div class="health-row"><div class="health-icon">💊</div><div class="grow"><div class="health-title">${esc(m.name)}</div><div class="health-meta">${esc(m.dose||'Dose not entered')}${m.frequency?' · '+esc(m.frequency):''}${m.startDate?' · From '+fmtDate(m.startDate):''}${m.endDate?' · Until '+fmtDate(m.endDate):''}${m.instructions?' · '+esc(m.instructions):''}</div>${healthChip('Active')}</div><div class="health-actions"><button onclick="openMedicationDose(null,'${m.id}')" aria-label="Log dose">＋</button><button onclick="openMedication('${m.id}')" aria-label="Edit medication">✎</button><button class="danger" onclick="stopMedication('${m.id}')" aria-label="Stop medication">■</button></div></div>`).join(''):'<div class="empty">No active medications. Add a medication to begin tracking.</div>';
+ $('medication-stopped').innerHTML=stopped.length?stopped.map(m=>`<div class="health-row"><div class="health-icon">💊</div><div class="grow"><div class="health-title">${esc(m.name)}</div><div class="health-meta">${esc(m.dose||'Dose not entered')}${m.stoppedAt?' · Stopped '+fmtDate(m.stoppedAt.slice(0,10)):''}</div>${healthChip('Stopped')}</div><div class="health-actions"><button onclick="openMedication('${m.id}')" aria-label="Edit medication">✎</button><button class="danger" onclick="deleteMedication('${m.id}')" aria-label="Delete medication">×</button></div></div>`).join(''):'<div class="empty">Stopped medications will appear here.</div>';
+ $('medication-dose-history').innerHTML=doses.length?doses.map(d=>`<div class="health-row"><div class="health-icon">🕒</div><div class="grow"><div class="health-title">${esc(d.medicationName)}</div><div class="health-meta">${d.status==='given'?'Given':d.status==='skipped'?'Skipped':'Pending'} · ${d.administeredAt?fmtDate(d.administeredAt.slice(0,10))+' '+esc(d.administeredAt.slice(11,16)):d.scheduledAt?'Scheduled '+fmtDate(d.scheduledAt.slice(0,10))+' '+esc(d.scheduledAt.slice(11,16)):'Time not entered'}${d.givenBy?' · By '+esc(d.givenBy):''}${d.reason?' · Reason: '+esc(d.reason):''}${d.notes?' · '+esc(d.notes):''}</div>${healthChip(d.status==='given'?'Given':d.status==='skipped'?'Skipped':'Pending')}</div><div class="health-actions"><button onclick="openMedicationDose('${d.id}')" aria-label="Edit dose log">✎</button><button class="danger" onclick="deleteMedicationDose('${d.id}')" aria-label="Delete dose log">×</button></div></div>`).join(''):'<div class="empty">No dose history yet. Dose entries are added manually.</div>';
+}
+function openMedication(id=null){
+ const r=id?state.medications.find(x=>x.id===id):null;activeEdit=id;$('sheettitle').textContent=r?'Edit medication':'Add medication';
+ $('sheetbody').innerHTML=`<div class="field"><label>Medicine name *</label><input id="mname" maxlength="120" value="${esc(r?.name||'')}" placeholder="Enter medicine name"></div><div class="field"><label>Prescribed dose</label><input id="mdose" maxlength="100" value="${esc(r?.dose||'')}" placeholder="As written on prescription"></div><div class="field"><label>Frequency / prescribed schedule</label><input id="mfrequency" maxlength="120" value="${esc(r?.frequency||'')}" placeholder="Enter prescribed instructions"></div><div class="two"><div class="field"><label>Start date</label><input id="mstart" type="date" value="${r?.startDate||''}"></div><div class="field"><label>End date</label><input id="mend" type="date" value="${r?.endDate||''}"></div></div><div class="field"><label>Prescribed by</label><input id="mprescriber" maxlength="120" value="${esc(r?.prescribedBy||'')}"></div><div class="field"><label>Instructions</label><input id="minstructions" maxlength="300" value="${esc(r?.instructions||'')}" placeholder="Instructions from clinician"></div><div class="field"><label>Notes</label><textarea id="mnotes" maxlength="1000">${esc(r?.notes||'')}</textarea></div><div class="field"><label>Medication status</label><select id="mstatus"><option value="active" ${r?.status!=='stopped'?'selected':''}>Active</option><option value="stopped" ${r?.status==='stopped'?'selected':''}>Stopped</option></select></div><div class="health-note">Record the medication and instructions exactly as prescribed. This tracker does not calculate doses or recommend treatment.</div><button class="primary" style="width:100%;margin-top:12px" onclick="saveMedication()">${r?'Save changes':'Save medication'}</button>`;
+ showSheet();
+}
+function saveMedication(){
+ const name=$('mname').value.trim(),startDate=$('mstart').value,endDate=$('mend').value;if(!name)return alert('Enter the medicine name.');if(startDate&&endDate&&endDate<startDate)return alert('End date cannot be earlier than start date.');
+ const old=state.medications.find(x=>x.id===activeEdit);
+ const r={id:activeEdit||uid(),name,dose:$('mdose').value.trim(),frequency:$('mfrequency').value.trim(),startDate,endDate,prescribedBy:$('mprescriber').value.trim(),instructions:$('minstructions').value.trim(),notes:$('mnotes').value.trim(),status:$('mstatus').value,stoppedAt:$('mstatus').value==='stopped'?(old?.stoppedAt||isoNow()):'',createdAt:old?.createdAt||isoNow(),updatedAt:isoNow()};
+ const i=state.medications.findIndex(x=>x.id===r.id);if(i>=0)state.medications[i]=r;else state.medications.push(r);save();closeSheet();renderHealth();
+}
+function stopMedication(id){if(!confirm('Mark this medication as stopped? Its existing dose history will be kept.'))return;const m=state.medications.find(x=>x.id===id);if(!m)return;m.status='stopped';m.stoppedAt=isoNow();m.updatedAt=isoNow();save();renderHealth();}
+function deleteMedication(id){if(!confirm('Delete this medication record? Existing dose history will be kept as history.'))return;state.medications=state.medications.filter(x=>x.id!==id);save();renderHealth();}
+function localDateTimeValue(v){if(!v)return '';const d=new Date(v);return `${localDate(d)}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+function openMedicationDose(id=null,medicationId=''){
+ const r=id?state.medicationDoses.find(x=>x.id===id):null;activeEdit=id;const selected=medicationId||r?.medicationId||'';
+ const opts=state.medications.map(m=>`<option value="${esc(m.id)}" ${m.id===selected?'selected':''}>${esc(m.name)}</option>`).join('');
+ $('sheettitle').textContent=r?'Edit dose history':'Log medication dose';
+ $('sheetbody').innerHTML=`<div class="field"><label>Medication *</label><select id="dmed"><option value="">Choose medication</option>${opts}</select></div><div class="two"><div class="field"><label>Scheduled date &amp; time (optional)</label><input id="dscheduled" type="datetime-local" value="${r?.scheduledAt?localDateTimeValue(r.scheduledAt):''}"></div><div class="field"><label>Actual date &amp; time</label><input id="dadministered" type="datetime-local" value="${r?.administeredAt?localDateTimeValue(r.administeredAt):localDateTimeValue(isoNow())}"></div></div><div class="field"><label>Result</label><select id="dstatus"><option value="pending" ${r?.status==='pending'?'selected':''}>Pending reminder</option><option value="given" ${!r||r?.status==='given'?'selected':''}>Given</option><option value="skipped" ${r?.status==='skipped'?'selected':''}>Skipped</option></select></div><div class="field"><label>Given by</label><input id="dgivenby" maxlength="100" value="${esc(r?.givenBy||'')}" placeholder="Parent / caregiver"></div><div class="field"><label>Reason (optional, especially if skipped)</label><input id="dreason" maxlength="300" value="${esc(r?.reason||'')}"></div><div class="field"><label>Notes</label><textarea id="dnotes" maxlength="1000">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%;margin-top:12px" onclick="saveMedicationDose()">${r?'Save changes':'Save dose record'}</button>`;
+ if(!state.medications.length)$('sheetbody').insertAdjacentHTML('afterbegin','<div class="health-note">Add a medication first, then log its doses.</div>');
+ showSheet();
+}
+function saveMedicationDose(){
+ const medId=$('dmed').value,m=state.medications.find(x=>x.id===medId);if(!m)return alert('Choose a medication.');
+ const scheduledRaw=$('dscheduled').value,adminRaw=$('dadministered').value,status=$('dstatus').value;
+ if(status==='given'&&!adminRaw)return alert('Enter when the dose was given.');if(status==='pending'&&!scheduledRaw)return alert('Enter the scheduled date and time for this reminder.');
+ const toIso=v=>v?new Date(v).toISOString():'';
+ const old=state.medicationDoses.find(x=>x.id===activeEdit);
+ const r={id:activeEdit||uid(),medicationId:medId,medicationName:m.name,scheduledAt:toIso(scheduledRaw),administeredAt:status==='given'?toIso(adminRaw):'',status,givenBy:$('dgivenby').value.trim(),reason:$('dreason').value.trim(),notes:$('dnotes').value.trim(),createdAt:old?.createdAt||isoNow(),updatedAt:isoNow()};
+ const i=state.medicationDoses.findIndex(x=>x.id===r.id);if(i>=0)state.medicationDoses[i]=r;else state.medicationDoses.push(r);save();closeSheet();renderHealth();
+}
+function deleteMedicationDose(id){if(!confirm('Delete this dose history record? This cannot be undone.'))return;state.medicationDoses=state.medicationDoses.filter(x=>x.id!==id);save();renderHealth();}
+
+
 /* FAMILY EVENTS */
 const EVENT_TYPES=["Mother's doctor visit","Baby's doctor visit","Baby vaccination","Mother's vaccination","Other"];
 function openEvent(id=null){activeEdit=id;let r=id?state.events.find(x=>x.id===id):null;$('sheettitle').textContent=r?'Edit event':'Create event';$('sheetbody').innerHTML=`<div class="field"><label>Event type</label><select id="eventtype" onchange="syncEventOther()">${EVENT_TYPES.map(x=>`<option ${r?.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field ${r?.type==='Other'?'':'hidden'}" id="eventotherwrap"><label>Event name</label><input id="eventother" maxlength="80" value="${esc(r?.title||'')}" placeholder="e.g. Family check-up"></div><div class="field"><label>Title / details (optional)</label><input id="eventtitle" maxlength="100" value="${esc(r?.type==='Other'?'':r?.title||'')}" placeholder="e.g. 6-week check-up"></div><div class="two"><div class="field"><label>Date</label><input id="eventdate" type="date" value="${r?.date||localDate()}" required></div><div class="field"><label>Time (optional)</label><input id="eventtime" type="time" value="${r?.time||''}"></div></div><div class="field"><label>Notes (optional)</label><textarea id="eventnotes" maxlength="1000" placeholder="Clinic, doctor, things to bring...">${esc(r?.notes||'')}</textarea></div><button class="primary" style="width:100%;margin-top:8px" onclick="saveEvent()">${r?'Save changes':'Save event'}</button>`;showSheet()}
@@ -1354,7 +1548,7 @@ async function copyDetailValue(id,button){
 function deleteDetail(id){if(!confirm('Delete this detail?'))return;state.details=state.details.filter(x=>x.id!==id);save();renderDetails()}
 
 function renderSettings(){$('babyname').value=state.baby.name||'';$('baby dob').value=state.baby.dateOfBirth||'';$('babyage').textContent=ageText(state.baby.dateOfBirth);$('timeformat').value=state.settings.timeFormat;$('dateformat').value=state.settings.dateFormat;$('threshold').value=state.settings.lowStockThreshold}
-function render(){let n=new Date();$('today').textContent=n.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short',year:'numeric'});renderHome();renderHistory();renderStock();renderEvents();renderSettings();if(activeCareTab==='details')renderDetails()}
+function render(){let n=new Date();$('today').textContent=n.toLocaleDateString('en-GB', {weekday:'short',day:'numeric',month:'short',year:'numeric'});renderHome();renderHistory();renderStock();renderEvents();renderHealth();renderSettings();if(activeCareTab==='details')renderDetails()}
 
 // Keep the shared app header pinned at the top across all tabs and screens.
 (()=>{
