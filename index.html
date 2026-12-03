@@ -1011,6 +1011,10 @@ header.app-header.is-scrolled{
 .health-chip.good{background:#e8f1e8;color:#66816b}
 .health-chip.warn{background:#f8eee1;color:#9b7852}
 .health-chip.danger{background:#f7e8e6;color:#a76d68}
+.health-date{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.health-date.future{background:#f7e4e4;color:#b34343}
+.health-date.past{background:#e4f1e5;color:#477b50}
+.health-date.today{background:#f4efdc;color:#92752d}
 .health-adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .health-adds button{min-width:0}
 @media(max-width:390px){
@@ -1097,7 +1101,7 @@ header.app-header.is-scrolled{
   <button class="health-tab" data-health="medications" onclick="setHealthTab('medications')">💊 Medications</button>
  </div>
  <div id="vaccinations" class="health-panel active">
-  <div class="health-adds"><button class="primary" onclick="openVaccination()">＋ Add vaccination</button><button class="secondary" onclick="openVaccination()">＋ Add due date</button></div>
+  <div class="health-adds"><button class="primary" onclick="openVaccination()">＋ Add vaccination</button></div>
   <div class="health-section-label"><h3>Upcoming &amp; due</h3><span class="pill" id="vaccination-upcoming-count">0</span></div>
   <div class="card health-list" id="vaccination-upcoming"></div>
   <div class="health-section-label"><h3>Vaccination history</h3><span class="pill" id="vaccination-history-count">0</span></div>
@@ -1440,26 +1444,30 @@ function healthChip(status){
  return `<span class="health-chip ${cls}">${esc(status)}</span>`;
 }
 function renderHealth(){
- $('health-summary').innerHTML=`<div class="health-stat"><b>${state.vaccinations.filter(v=>!!v.administeredDate).length}</b><span>Vaccines done</span></div><div class="health-stat"><b>${state.vaccinations.filter(v=>!v.administeredDate&&v.scheduledDate).length}</b><span>Upcoming</span></div><div class="health-stat"><b>${state.medications.filter(m=>m.status!=='stopped').length}</b><span>Active meds</span></div><div class="health-stat"><b>${state.medicationDoses.filter(d=>d.status==='pending').length}</b><span>Pending doses</span></div>`;
+ $('health-summary').innerHTML=`<div class="health-stat"><b>${state.vaccinations.filter(v=>(v.status|| (v.administeredDate?'completed':'upcoming'))==='completed').length}</b><span>Vaccines done</span></div><div class="health-stat"><b>${state.vaccinations.filter(v=>(v.status|| (v.administeredDate?'completed':'upcoming'))==='upcoming').length}</b><span>Upcoming</span></div><div class="health-stat"><b>${state.medications.filter(m=>m.status!=='stopped').length}</b><span>Active meds</span></div><div class="health-stat"><b>${state.medicationDoses.filter(d=>d.status==='pending').length}</b><span>Pending doses</span></div>`;
  renderVaccinations();renderMedications();setHealthTab(activeHealthTab);
 }
+function vaccinationDateClass(date){if(!date)return '';const today=localDate();return date>today?'future':date<today?'past':'today'}
+function vaccinationStatus(v){return v.status||(v.administeredDate?'completed':'upcoming')}
 function renderVaccinations(){
- const today=localDate();
- const upcoming=[...state.vaccinations].filter(v=>!v.administeredDate).sort((a,b)=>(a.scheduledDate||'9999').localeCompare(b.scheduledDate||'9999'));
- const history=[...state.vaccinations].filter(v=>!!v.administeredDate).sort((a,b)=>(b.administeredDate||'').localeCompare(a.administeredDate||''));
+ const upcoming=[...state.vaccinations].filter(v=>vaccinationStatus(v)==='upcoming').sort((a,b)=>(a.date||a.scheduledDate||a.administeredDate||'9999').localeCompare(b.date||b.scheduledDate||b.administeredDate||'9999'));
+ const history=[...state.vaccinations].filter(v=>vaccinationStatus(v)==='completed').sort((a,b)=>(b.date||b.scheduledDate||b.administeredDate||'').localeCompare(a.date||a.scheduledDate||a.administeredDate||''));
  $('vaccination-upcoming-count').textContent=upcoming.length;$('vaccination-history-count').textContent=history.length;
- $('vaccination-upcoming').innerHTML=upcoming.length?upcoming.map(v=>`<div class="health-row"><div class="health-icon">💉</div><div class="grow"><div class="health-title">${esc(v.name)}${v.doseNumber?' · '+esc(v.doseNumber):''}</div><div class="health-meta">${v.scheduledDate?'Due: '+fmtDate(v.scheduledDate):'No due date entered'}${v.clinic?' · '+esc(v.clinic):''}</div>${healthChip(dateStatus(v.scheduledDate,false))}</div><div class="health-actions"><button onclick="openVaccination('${v.id}')" aria-label="Edit vaccination">✎</button><button class="danger" onclick="deleteVaccination('${v.id}')" aria-label="Delete vaccination">×</button></div></div>`).join(''):'<div class="empty">No upcoming vaccinations. Add a vaccine and enter its due date if known.</div>';
- $('vaccination-history').innerHTML=history.length?history.map(v=>`<div class="health-row"><div class="health-icon">💉</div><div class="grow"><div class="health-title">${esc(v.name)}${v.doseNumber?' · '+esc(v.doseNumber):''}</div><div class="health-meta">Given: ${fmtDate(v.administeredDate)}${v.scheduledDate?' · Scheduled: '+fmtDate(v.scheduledDate):''}${v.clinic?' · '+esc(v.clinic):''}${v.doctor?' · '+esc(v.doctor):''}${v.batch?' · Batch: '+esc(v.batch):''}${v.notes?' · '+esc(v.notes):''}</div>${healthChip('Completed')}</div><div class="health-actions"><button onclick="openVaccination('${v.id}')" aria-label="Edit vaccination">✎</button><button class="danger" onclick="deleteVaccination('${v.id}')" aria-label="Delete vaccination">×</button></div></div>`).join(''):'<div class="empty">Completed vaccinations will appear here.</div>';
+ const row=v=>{const date=v.date||v.scheduledDate||v.administeredDate||'';return `<div class="health-row"><div class="health-icon">💉</div><div class="grow"><div class="health-title">${esc(v.name)}${v.doseNumber?' · '+esc(v.doseNumber):''}</div><div class="health-meta">${date?'Date: ': 'Date not entered'}${date?`<span class="health-date ${vaccinationDateClass(date)}">${fmtDate(date)}</span>`:''}${v.clinic?' · '+esc(v.clinic):''}${v.doctor?' · '+esc(v.doctor):''}${v.batch?' · Batch: '+esc(v.batch):''}${v.notes?' · '+esc(v.notes):''}</div>${healthChip(vaccinationStatus(v)==='completed'?'Completed':'Upcoming')}</div><div class="health-actions"><button onclick="openVaccination('${v.id}')" aria-label="Edit vaccination">✎</button><button class="danger" onclick="deleteVaccination('${v.id}')" aria-label="Delete vaccination">×</button></div></div>`};
+ $('vaccination-upcoming').innerHTML=upcoming.length?upcoming.map(row).join(''):'<div class="empty">No upcoming vaccinations. Add a vaccine to track it.</div>';
+ $('vaccination-history').innerHTML=history.length?history.map(row).join(''):'<div class="empty">Vaccinations marked completed will appear here.</div>';
 }
 function openVaccination(id=null){
  const r=id?state.vaccinations.find(x=>x.id===id):null;activeEdit=id;$('sheettitle').textContent=r?'Edit vaccination':'Add vaccination';
- $('sheetbody').innerHTML=`<div class="field"><label>Vaccine name *</label><input id="vname" maxlength="100" value="${esc(r?.name||'')}" placeholder="Enter vaccine name"></div><div class="field"><label>Dose number (optional)</label><input id="vdose" maxlength="50" value="${esc(r?.doseNumber||'')}" placeholder="e.g. Dose 1, Booster"></div><div class="two"><div class="field"><label>Scheduled / due date</label><input id="vscheduled" type="date" value="${r?.scheduledDate||''}"></div><div class="field"><label>Date administered</label><input id="vadministered" type="date" value="${r?.administeredDate||''}"></div></div><div class="field"><label>Hospital / clinic</label><input id="vclinic" maxlength="120" value="${esc(r?.clinic||'')}"></div><div class="field"><label>Doctor name</label><input id="vdoctor" maxlength="100" value="${esc(r?.doctor||'')}"></div><div class="field"><label>Batch number</label><input id="vbatch" maxlength="80" value="${esc(r?.batch||'')}"></div><div class="field"><label>Notes</label><textarea id="vnotes" maxlength="1000">${esc(r?.notes||'')}</textarea></div><div class="health-note">Enter dates based on the vaccination record or advice from your healthcare professional. A date entered under “Date administered” marks the vaccination as completed.</div><button class="primary" style="width:100%;margin-top:12px" onclick="saveVaccination()">${r?'Save changes':'Save vaccination'}</button>`;
+ const date=r?.date||r?.scheduledDate||r?.administeredDate||'',status=vaccinationStatus(r||{});
+ $('sheetbody').innerHTML=`<div class="field"><label>Vaccine name *</label><input id="vname" maxlength="100" value="${esc(r?.name||'')}" placeholder="Enter vaccine name"></div><div class="field"><label>Dose number (optional)</label><input id="vdose" maxlength="50" value="${esc(r?.doseNumber||'')}" placeholder="e.g. Dose 1, Booster"></div><div class="field"><label>Date</label><input id="vdate" type="date" value="${date}"></div><div class="field"><label>Status</label><select id="vstatus"><option value="upcoming" ${status==='upcoming'?'selected':''}>Upcoming</option><option value="completed" ${status==='completed'?'selected':''}>Completed</option></select></div><div class="field"><label>Hospital / clinic</label><input id="vclinic" maxlength="120" value="${esc(r?.clinic||'')}"></div><div class="field"><label>Doctor name</label><input id="vdoctor" maxlength="100" value="${esc(r?.doctor||'')}"></div><div class="field"><label>Batch number</label><input id="vbatch" maxlength="80" value="${esc(r?.batch||'')}"></div><div class="field"><label>Notes</label><textarea id="vnotes" maxlength="1000">${esc(r?.notes||'')}</textarea></div><div class="health-note">The date is highlighted red when it is in the future and green when it has passed. Change the status manually when the vaccination is completed.</div><button class="primary" style="width:100%;margin-top:12px" onclick="saveVaccination()">${r?'Save changes':'Save vaccination'}</button>`;
  showSheet();
 }
 function saveVaccination(){
- const name=$('vname').value.trim(),scheduledDate=$('vscheduled').value,administeredDate=$('vadministered').value;
+ const name=$('vname').value.trim(),date=$('vdate').value,status=$('vstatus').value;
  if(!name)return alert('Enter the vaccine name.');
- const r={id:activeEdit||uid(),name,doseNumber:$('vdose').value.trim(),scheduledDate,administeredDate,clinic:$('vclinic').value.trim(),doctor:$('vdoctor').value.trim(),batch:$('vbatch').value.trim(),notes:$('vnotes').value.trim(),createdAt:state.vaccinations.find(x=>x.id===activeEdit)?.createdAt||isoNow(),updatedAt:isoNow()};
+ const old=state.vaccinations.find(x=>x.id===activeEdit);
+ const r={id:activeEdit||uid(),name,doseNumber:$('vdose').value.trim(),date,status,clinic:$('vclinic').value.trim(),doctor:$('vdoctor').value.trim(),batch:$('vbatch').value.trim(),notes:$('vnotes').value.trim(),createdAt:old?.createdAt||isoNow(),updatedAt:isoNow()};
  const i=state.vaccinations.findIndex(x=>x.id===r.id);if(i>=0)state.vaccinations[i]=r;else state.vaccinations.push(r);save();closeSheet();renderHealth();
 }
 function deleteVaccination(id){if(!confirm('Delete this vaccination record? This cannot be undone.'))return;state.vaccinations=state.vaccinations.filter(x=>x.id!==id);save();renderHealth();}
